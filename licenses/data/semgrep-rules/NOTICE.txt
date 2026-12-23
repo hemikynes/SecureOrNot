@@ -1,0 +1,7 @@
+SecureOrNot? bundled internal Semgrep rule packs
+================================================
+The 13 YAML files under seed/security-data/semgrep/rules/semgrep are
+project-authored internal test/lint rule packs; they are not copied from the
+Semgrep registry. They are covered by the SecureOrNot MIT license in this
+directory. The Semgrep CE engine itself is licensed under LGPL-2.1-or-later; see
+licenses/engines/semgrep/LICENSE.

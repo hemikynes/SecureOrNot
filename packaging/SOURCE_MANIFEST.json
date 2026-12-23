@@ -1,0 +1,988 @@
+{
+  "schema": 1,
+  "product": "SecureOrNot?",
+  "version": "1.1.0-win-native",
+  "generated_at": "2026-12-23T16:43:00.663522+00:00",
+  "license_scope": "GPL/LGPL/AGPL/MPL copyleft components detected in engines, runtimes and embedded libraries.",
+  "corresponding_source_offer": "CORRESPONDING_SOURCE_OFFER.txt",
+  "component_count": 49,
+  "components": [
+    {
+      "id": "shellcheck",
+      "name": "ShellCheck",
+      "version": "0.12.0",
+      "spdx": "GPL-3.0-or-later",
+      "copyleft": true,
+      "family": "engine",
+      "upstream_repo": "https://github.com/koalaman/shellcheck",
+      "upstream_tag": "v0.12.0",
+      "source_archive": "https://github.com/koalaman/shellcheck/archive/refs/tags/v0.12.0.tar.gz",
+      "license_files": [
+        "engines/shellcheck/LICENSE"
+      ],
+      "obligation": "GPL-3.0-or-later; complete corresponding source tag and archive listed."
+    },
+    {
+      "id": "hadolint",
+      "name": "Hadolint",
+      "version": "2.17.0",
+      "spdx": "GPL-3.0-only",
+      "copyleft": true,
+      "family": "engine",
+      "upstream_repo": "https://github.com/hadolint/hadolint",
+      "upstream_tag": "v2.17.0",
+      "source_archive": "https://github.com/hadolint/hadolint/archive/refs/tags/v2.17.0.tar.gz",
+      "license_files": [
+        "engines/hadolint/LICENSE"
+      ],
+      "obligation": "GPL-3.0-only; complete corresponding source tag and archive listed."
+    },
+    {
+      "id": "cppcheck",
+      "name": "Cppcheck",
+      "version": "2.23.0",
+      "spdx": "GPL-3.0-or-later",
+      "copyleft": true,
+      "family": "engine",
+      "upstream_repo": "https://github.com/danmar/cppcheck",
+      "upstream_tag": "2.23.0",
+      "source_archive": "https://github.com/danmar/cppcheck/archive/refs/tags/2.23.0.tar.gz",
+      "license_files": [
+        "engines/cppcheck/GPLv3.txt",
+        "engines/cppcheck/authors.txt",
+        "engines/cppcheck/picojson-license.txt",
+        "engines/cppcheck/simplecpp-license.txt",
+        "engines/cppcheck/tinyxml2-license.txt"
+      ],
+      "obligation": "GPL-3.0-or-later; complete corresponding source tag and archive listed."
+    },
+    {
+      "id": "flawfinder",
+      "name": "Flawfinder",
+      "version": "2.0.20",
+      "spdx": "GPL-2.0-or-later",
+      "copyleft": true,
+      "family": "engine",
+      "upstream_repo": "https://github.com/david-a-wheeler/flawfinder",
+      "upstream_tag": "2.0.20",
+      "source_archive": "https://github.com/david-a-wheeler/flawfinder/archive/refs/tags/2.0.20.tar.gz",
+      "license_files": [
+        "engines/flawfinder/COPYING"
+      ],
+      "obligation": "GPL-2.0-or-later; complete corresponding source tag and archive listed."
+    },
+    {
+      "id": "wapiti",
+      "name": "Wapiti",
+      "version": "3.3.8",
+      "spdx": "GPL-2.0-only",
+      "copyleft": true,
+      "family": "engine",
+      "upstream_repo": "https://github.com/wapiti-scanner/wapiti",
+      "upstream_tag": "3.3.8",
+      "source_archive": "https://github.com/wapiti-scanner/wapiti/archive/refs/tags/3.3.8.tar.gz",
+      "license_files": [
+        "engines/wapiti/LICENSE"
+      ],
+      "obligation": "GPL-2.0-only; complete corresponding source tag and archive listed."
+    },
+    {
+      "id": "sslyze",
+      "name": "SSLyze",
+      "version": "7.0.1",
+      "spdx": "AGPL-3.0-only",
+      "copyleft": true,
+      "family": "engine",
+      "upstream_repo": "https://github.com/nabla-c0d3/sslyze",
+      "upstream_tag": "7.0.1",
+      "source_archive": "https://github.com/nabla-c0d3/sslyze/archive/refs/tags/7.0.1.tar.gz",
+      "license_files": [
+        "engines/sslyze/LICENSE.txt"
+      ],
+      "obligation": "AGPL-3.0-only; isolated subprocess engine, source tag/archive and license supplied."
+    },
+    {
+      "id": "semgrep",
+      "name": "Semgrep CE",
+      "version": "1.190.0",
+      "spdx": "LGPL-2.1-or-later",
+      "copyleft": true,
+      "family": "engine",
+      "upstream_repo": "https://github.com/semgrep/semgrep",
+      "upstream_tag": "v1.190.0",
+      "source_archive": "https://github.com/semgrep/semgrep/archive/refs/tags/v1.190.0.tar.gz",
+      "license_files": [
+        "engines/semgrep/LICENSE"
+      ],
+      "obligation": "LGPL-2.1-or-later; dynamic/isolated engine venv, source tag/archive and license supplied."
+    },
+    {
+      "id": "temurin-jre",
+      "name": "Eclipse Temurin JRE 21.0.13.1+2 (OpenJDK 21u)",
+      "version": "21.0.13.1+2",
+      "spdx": "GPL-2.0-only WITH Classpath-exception-2.0",
+      "copyleft": true,
+      "family": "runtime",
+      "upstream_repo": "https://github.com/adoptium/jdk21u",
+      "upstream_tag": "jdk-21.0.13.1-ga",
+      "source_archive": "https://github.com/adoptium/jdk21u/archive/refs/tags/jdk-21.0.13.1-ga.tar.gz",
+      "binary_release": "https://github.com/adoptium/temurin21-binaries/releases/tag/jdk-21.0.13.1%2B2",
+      "alternate_source_archive": "https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jdk-sources_21.0.13.1_2.tar.gz",
+      "license_files": [
+        "runtimes/jre/NOTICE",
+        "runtimes/jre/legal/java.base/ADDITIONAL_LICENSE_INFO",
+        "runtimes/jre/legal/java.base/aes.md",
+        "runtimes/jre/legal/java.base/asm.md",
+        "runtimes/jre/legal/java.base/ASSEMBLY_EXCEPTION",
+        "runtimes/jre/legal/java.base/c-libutl.md",
+        "runtimes/jre/legal/java.base/cldr.md",
+        "runtimes/jre/legal/java.base/icu.md",
+        "runtimes/jre/legal/java.base/LICENSE",
+        "runtimes/jre/legal/java.base/public_suffix.md",
+        "runtimes/jre/legal/java.base/siphash.md",
+        "runtimes/jre/legal/java.base/unicode.md",
+        "runtimes/jre/legal/java.base/wepoll.md",
+        "runtimes/jre/legal/java.base/zlib.md",
+        "runtimes/jre/legal/java.compiler/ADDITIONAL_LICENSE_INFO",
+        "runtimes/jre/legal/java.compiler/ASSEMBLY_EXCEPTION",
+        "runtimes/jre/legal/java.compiler/LICENSE",
+        "runtimes/jre/legal/java.datatransfer/ADDITIONAL_LICENSE_INFO",
+        "runtimes/jre/legal/java.datatransfer/ASSEMBLY_EXCEPTION",
+        "runtimes/jre/legal/java.datatransfer/LICENSE",
+        "runtimes/jre/legal/java.desktop/ADDITIONAL_LICENSE_INFO",
+        "runtimes/jre/legal/java.desktop/ASSEMBLY_EXCEPTION",
+        "runtimes/jre/legal/java.desktop/colorimaging.md",
+        "runtimes/jre/legal/java.desktop/freetype.md",
+        "runtimes/jre/legal/java.desktop/giflib.md",
+        "runtimes/jre/legal/java.desktop/harfbuzz.md",
+        "runtimes/jre/legal/java.desktop/jpeg.md",
+        "runtimes/jre/legal/java.desktop/lcms.md",
+        "runtimes/jre/legal/java.desktop/libpng.md",
+        "runtimes/jre/legal/java.desktop/LICENSE",
+        "runtimes/jre/legal/java.desktop/mesa3d.md",
+        "runtimes/jre/legal/java.instrument/ADDITIONAL_LICENSE_INFO",
+        "runtimes/jre/legal/java.instrument/ASSEMBLY_EXCEPTION",
+        "runtimes/jre/legal/java.instrument/LICENSE",
+        "runtimes/jre/legal/java.logging/ADDITIONAL_LICENSE_INFO",
+        "runtimes/jre/legal/java.logging/ASSEMBLY_EXCEPTION",
+        "runtimes/jre/legal/java.logging/LICENSE",
+        "runtimes/jre/legal/java.management/ADDITIONAL_LICENSE_INFO",
+        "runtimes/jre/legal/java.management/ASSEMBLY_EXCEPTION",
+        "runtimes/jre/legal/java.management/LICENSE",
+        "runtimes/jre/legal/java.management.rmi/ADDITIONAL_LICENSE_INFO",
+        "runtimes/jre/legal/java.management.rmi/ASSEMBLY_EXCEPTION",
+        "runtimes/jre/legal/java.management.rmi/LICENSE",
+        "runtimes/jre/legal/java.naming/ADDITIONAL_LICENSE_INFO",
+        "runtimes/jre/legal/java.naming/ASSEMBLY_EXCEPTION",
+        "runtimes/jre/legal/java.naming/LICENSE",
+        "runtimes/jre/legal/java.net.http/ADDITIONAL_LICENSE_INFO",
+        "runtimes/jre/legal/java.net.http/ASSEMBLY_EXCEPTION",
+        "runtimes/jre/legal/java.net.http/LICENSE",
+        "runtimes/jre/legal/java.prefs/ADDITIONAL_LICENSE_INFO",
+        "runtimes/jre/legal/java.prefs/ASSEMBLY_EXCEPTION",
+        "runtimes/jre/legal/java.prefs/LICENSE",
+        "runtimes/jre/legal/java.rmi/ADDITIONAL_LICENSE_INFO",
+        "runtimes/jre/legal/java.rmi/ASSEMBLY_EXCEPTION",
+        "runtimes/jre/legal/java.rmi/LICENSE",
+        "runtimes/jre/legal/java.scripting/ADDITIONAL_LICENSE_INFO",
+        "runtimes/jre/legal/java.scripting/ASSEMBLY_EXCEPTION",
+        "runtimes/jre/legal/java.scripting/LICENSE",
+        "runtimes/jre/legal/java.se/ADDITIONAL_LICENSE_INFO",
+        "runtimes/jre/legal/java.se/ASSEMBLY_EXCEPTION",
+        "runtimes/jre/legal/java.se/LICENSE",
+        "runtimes/jre/legal/java.security.jgss/ADDITIONAL_LICENSE_INFO",
+        "runtimes/jre/legal/java.security.jgss/ASSEMBLY_EXCEPTION",
+        "runtimes/jre/legal/java.security.jgss/LICENSE",
+        "runtimes/jre/legal/java.security.sasl/ADDITIONAL_LICENSE_INFO",
+        "runtimes/jre/legal/java.security.sasl/ASSEMBLY_EXCEPTION",
+        "runtimes/jre/legal/java.security.sasl/LICENSE",
+        "runtimes/jre/legal/java.smartcardio/ADDITIONAL_LICENSE_INFO",
+        "runtimes/jre/legal/java.smartcardio/ASSEMBLY_EXCEPTION",
+        "runtimes/jre/legal/java.smartcardio/LICENSE",
+        "runtimes/jre/legal/java.sql/ADDITIONAL_LICENSE_INFO",
+        "runtimes/jre/legal/java.sql/ASSEMBLY_EXCEPTION",
+        "runtimes/jre/legal/java.sql/LICENSE",
+        "runtimes/jre/legal/java.sql.rowset/ADDITIONAL_LICENSE_INFO",
+        "runtimes/jre/legal/java.sql.rowset/ASSEMBLY_EXCEPTION",
+        "runtimes/jre/legal/java.sql.rowset/LICENSE",
+        "runtimes/jre/legal/java.transaction.xa/ADDITIONAL_LICENSE_INFO",
+        "runtimes/jre/legal/java.transaction.xa/ASSEMBLY_EXCEPTION",
+        "runtimes/jre/legal/java.transaction.xa/LICENSE",
+        "runtimes/jre/legal/java.xml/ADDITIONAL_LICENSE_INFO",
+        "runtimes/jre/legal/java.xml/ASSEMBLY_EXCEPTION",
+        "runtimes/jre/legal/java.xml/bcel.md",
+        "runtimes/jre/legal/java.xml/dom.md",
+        "runtimes/jre/legal/java.xml/jcup.md",
+        "runtimes/jre/legal/java.xml/LICENSE",
+        "runtimes/jre/legal/java.xml/xalan.md",
+        "runtimes/jre/legal/java.xml/xerces.md",
+        "runtimes/jre/legal/java.xml.crypto/ADDITIONAL_LICENSE_INFO",
+        "runtimes/jre/legal/java.xml.crypto/ASSEMBLY_EXCEPTION",
+        "runtimes/jre/legal/java.xml.crypto/LICENSE",
+        "runtimes/jre/legal/java.xml.crypto/santuario.md",
+        "runtimes/jre/legal/jdk.accessibility/ADDITIONAL_LICENSE_INFO",
+        "runtimes/jre/legal/jdk.accessibility/ASSEMBLY_EXCEPTION",
+        "runtimes/jre/legal/jdk.accessibility/LICENSE",
+        "runtimes/jre/legal/jdk.charsets/ADDITIONAL_LICENSE_INFO",
+        "runtimes/jre/legal/jdk.charsets/ASSEMBLY_EXCEPTION",
+        "runtimes/jre/legal/jdk.charsets/LICENSE",
+        "runtimes/jre/legal/jdk.crypto.cryptoki/ADDITIONAL_LICENSE_INFO",
+        "runtimes/jre/legal/jdk.crypto.cryptoki/ASSEMBLY_EXCEPTION",
+        "runtimes/jre/legal/jdk.crypto.cryptoki/LICENSE",
+        "runtimes/jre/legal/jdk.crypto.cryptoki/pkcs11cryptotoken.md",
+        "runtimes/jre/legal/jdk.crypto.cryptoki/pkcs11wrapper.md",
+        "runtimes/jre/legal/jdk.crypto.ec/ADDITIONAL_LICENSE_INFO",
+        "runtimes/jre/legal/jdk.crypto.ec/ASSEMBLY_EXCEPTION",
+        "runtimes/jre/legal/jdk.crypto.ec/LICENSE",
+        "runtimes/jre/legal/jdk.crypto.mscapi/ADDITIONAL_LICENSE_INFO",
+        "runtimes/jre/legal/jdk.crypto.mscapi/ASSEMBLY_EXCEPTION",
+        "runtimes/jre/legal/jdk.crypto.mscapi/LICENSE",
+        "runtimes/jre/legal/jdk.dynalink/ADDITIONAL_LICENSE_INFO",
+        "runtimes/jre/legal/jdk.dynalink/ASSEMBLY_EXCEPTION",
+        "runtimes/jre/legal/jdk.dynalink/dynalink.md",
+        "runtimes/jre/legal/jdk.dynalink/LICENSE",
+        "runtimes/jre/legal/jdk.httpserver/ADDITIONAL_LICENSE_INFO",
+        "runtimes/jre/legal/jdk.httpserver/ASSEMBLY_EXCEPTION",
+        "runtimes/jre/legal/jdk.httpserver/LICENSE",
+        "runtimes/jre/legal/jdk.incubator.vector/ADDITIONAL_LICENSE_INFO",
+        "runtimes/jre/legal/jdk.incubator.vector/ASSEMBLY_EXCEPTION",
+        "runtimes/jre/legal/jdk.incubator.vector/LICENSE",
+        "runtimes/jre/legal/jdk.internal.vm.ci/ADDITIONAL_LICENSE_INFO",
+        "runtimes/jre/legal/jdk.internal.vm.ci/ASSEMBLY_EXCEPTION",
+        "runtimes/jre/legal/jdk.internal.vm.ci/LICENSE",
+        "runtimes/jre/legal/jdk.internal.vm.compiler/ADDITIONAL_LICENSE_INFO",
+        "runtimes/jre/legal/jdk.internal.vm.compiler/ASSEMBLY_EXCEPTION",
+        "runtimes/jre/legal/jdk.internal.vm.compiler/LICENSE",
+        "runtimes/jre/legal/jdk.internal.vm.compiler.management/ADDITIONAL_LICENSE_INFO",
+        "runtimes/jre/legal/jdk.internal.vm.compiler.management/ASSEMBLY_EXCEPTION",
+        "runtimes/jre/legal/jdk.internal.vm.compiler.management/LICENSE",
+        "runtimes/jre/legal/jdk.jdwp.agent/ADDITIONAL_LICENSE_INFO",
+        "runtimes/jre/legal/jdk.jdwp.agent/ASSEMBLY_EXCEPTION",
+        "runtimes/jre/legal/jdk.jdwp.agent/LICENSE",
+        "runtimes/jre/legal/jdk.jfr/ADDITIONAL_LICENSE_INFO",
+        "runtimes/jre/legal/jdk.jfr/ASSEMBLY_EXCEPTION",
+        "runtimes/jre/legal/jdk.jfr/LICENSE",
+        "runtimes/jre/legal/jdk.jsobject/ADDITIONAL_LICENSE_INFO",
+        "runtimes/jre/legal/jdk.jsobject/ASSEMBLY_EXCEPTION",
+        "runtimes/jre/legal/jdk.jsobject/LICENSE",
+        "runtimes/jre/legal/jdk.localedata/ADDITIONAL_LICENSE_INFO",
+        "runtimes/jre/legal/jdk.localedata/ASSEMBLY_EXCEPTION",
+        "runtimes/jre/legal/jdk.localedata/cldr.md",
+        "runtimes/jre/legal/jdk.localedata/LICENSE",
+        "runtimes/jre/legal/jdk.localedata/thaidict.md",
+        "runtimes/jre/legal/jdk.management/ADDITIONAL_LICENSE_INFO",
+        "runtimes/jre/legal/jdk.management/ASSEMBLY_EXCEPTION",
+        "runtimes/jre/legal/jdk.management/LICENSE",
+        "runtimes/jre/legal/jdk.management.agent/ADDITIONAL_LICENSE_INFO",
+        "runtimes/jre/legal/jdk.management.agent/ASSEMBLY_EXCEPTION",
+        "runtimes/jre/legal/jdk.management.agent/LICENSE",
+        "runtimes/jre/legal/jdk.management.jfr/ADDITIONAL_LICENSE_INFO",
+        "runtimes/jre/legal/jdk.management.jfr/ASSEMBLY_EXCEPTION",
+        "runtimes/jre/legal/jdk.management.jfr/LICENSE",
+        "runtimes/jre/legal/jdk.naming.dns/ADDITIONAL_LICENSE_INFO",
+        "runtimes/jre/legal/jdk.naming.dns/ASSEMBLY_EXCEPTION",
+        "runtimes/jre/legal/jdk.naming.dns/LICENSE",
+        "runtimes/jre/legal/jdk.naming.rmi/ADDITIONAL_LICENSE_INFO",
+        "runtimes/jre/legal/jdk.naming.rmi/ASSEMBLY_EXCEPTION",
+        "runtimes/jre/legal/jdk.naming.rmi/LICENSE",
+        "runtimes/jre/legal/jdk.net/ADDITIONAL_LICENSE_INFO",
+        "runtimes/jre/legal/jdk.net/ASSEMBLY_EXCEPTION",
+        "runtimes/jre/legal/jdk.net/LICENSE",
+        "runtimes/jre/legal/jdk.nio.mapmode/ADDITIONAL_LICENSE_INFO",
+        "runtimes/jre/legal/jdk.nio.mapmode/ASSEMBLY_EXCEPTION",
+        "runtimes/jre/legal/jdk.nio.mapmode/LICENSE",
+        "runtimes/jre/legal/jdk.sctp/ADDITIONAL_LICENSE_INFO",
+        "runtimes/jre/legal/jdk.sctp/ASSEMBLY_EXCEPTION",
+        "runtimes/jre/legal/jdk.sctp/LICENSE",
+        "runtimes/jre/legal/jdk.security.auth/ADDITIONAL_LICENSE_INFO",
+        "runtimes/jre/legal/jdk.security.auth/ASSEMBLY_EXCEPTION",
+        "runtimes/jre/legal/jdk.security.auth/LICENSE",
+        "runtimes/jre/legal/jdk.security.jgss/ADDITIONAL_LICENSE_INFO",
+        "runtimes/jre/legal/jdk.security.jgss/ASSEMBLY_EXCEPTION",
+        "runtimes/jre/legal/jdk.security.jgss/LICENSE",
+        "runtimes/jre/legal/jdk.unsupported/ADDITIONAL_LICENSE_INFO",
+        "runtimes/jre/legal/jdk.unsupported/ASSEMBLY_EXCEPTION",
+        "runtimes/jre/legal/jdk.unsupported/LICENSE",
+        "runtimes/jre/legal/jdk.xml.dom/ADDITIONAL_LICENSE_INFO",
+        "runtimes/jre/legal/jdk.xml.dom/ASSEMBLY_EXCEPTION",
+        "runtimes/jre/legal/jdk.xml.dom/LICENSE",
+        "runtimes/jre/legal/jdk.zipfs/ADDITIONAL_LICENSE_INFO",
+        "runtimes/jre/legal/jdk.zipfs/ASSEMBLY_EXCEPTION",
+        "runtimes/jre/legal/jdk.zipfs/LICENSE"
+      ],
+      "obligation": "GPL-2.0 with Classpath Exception; source archive and binary release tag supplied. Classpath exception does not cover code linked into the JVM itself."
+    },
+    {
+      "id": "pyinstaller",
+      "name": "PyInstaller",
+      "version": "6.22.3",
+      "spdx": "GPL-2.0-or-later WITH Bootloader-exception",
+      "copyleft": true,
+      "family": "runtime-library",
+      "upstream_repo": "https://github.com/pyinstaller/pyinstaller",
+      "upstream_tag": "v6.22.3",
+      "source_archive": "https://github.com/pyinstaller/pyinstaller/archive/refs/tags/v6.22.3.tar.gz",
+      "license_files": [
+        "runtimes/python314/site-packages/pyinstaller-6.22.3/COPYING.txt"
+      ],
+      "obligation": "GPL-2.0-or-later with bootloader exception; PyInstaller does not impose GPL on bundled applications, source archive supplied."
+    },
+    {
+      "id": "pyinstaller-hooks-contrib",
+      "name": "PyInstaller Community Hooks",
+      "version": "2026.11",
+      "spdx": "GPL-2.0-or-later AND Apache-2.0",
+      "copyleft": true,
+      "family": "runtime-library",
+      "upstream_repo": "https://github.com/pyinstaller/pyinstaller-hooks-contrib",
+      "upstream_tag": "2026.11",
+      "source_archive": "https://github.com/pyinstaller/pyinstaller-hooks-contrib/archive/refs/tags/2026.11.tar.gz",
+      "license_files": [
+        "runtimes/python314/site-packages/pyinstaller_hooks_contrib-2026.11/LICENSE"
+      ],
+      "obligation": "Standard hooks GPL-2.0-or-later; runtime hooks Apache-2.0. Source archive supplied."
+    },
+    {
+      "id": "pyphen",
+      "name": "Pyphen",
+      "version": "0.19.0",
+      "spdx": "GPL-2.0-or-later OR LGPL-2.1-or-later OR MPL-1.1",
+      "copyleft": true,
+      "family": "runtime-library",
+      "upstream_repo": "https://github.com/Kozea/Pyphen",
+      "upstream_tag": "0.19.0",
+      "source_archive": "https://github.com/Kozea/Pyphen/archive/refs/tags/0.19.0.tar.gz",
+      "license_files": [
+        "runtimes/pdf/python/pyphen-0.19.0/LICENSE"
+      ],
+      "obligation": "Tri-licensed GPL-2.0+/LGPL-2.1+/MPL-1.1; source archive supplied; hyphenation dictionaries are separately published by upstream."
+    },
+    {
+      "id": "certifi",
+      "name": "certifi (Mozilla CA bundle)",
+      "version": "2026.11.20",
+      "spdx": "MPL-2.0",
+      "copyleft": true,
+      "family": "runtime-library",
+      "upstream_repo": "https://github.com/certifi/python-certifi",
+      "upstream_tag": "2026.11.20",
+      "source_archive": "https://github.com/certifi/python-certifi/archive/refs/tags/2026.11.20.tar.gz",
+      "license_files": [
+        "runtimes/python314/site-packages/certifi-2026.11.20/LICENSE"
+      ],
+      "obligation": "MPL-2.0 file-level weak copyleft; source of the covered files is available at the listed archive."
+    },
+    {
+      "id": "msys2-brotli",
+      "name": "MSYS2 UCRT64 brotli",
+      "version": "1.2.1-2",
+      "spdx": "MIT",
+      "copyleft": false,
+      "family": "msys2-ucrt64",
+      "upstream_repo": "https://github.com/google/brotli",
+      "upstream_tag": "1.2.1-2",
+      "source_archive": "https://repo.msys2.org/mingw/sources/mingw-w64-brotli-1.2.1-2.src.tar.zst",
+      "binary_package": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-brotli-1.2.1-2-any.pkg.tar.zst",
+      "license_files": [
+        "runtimes/pdf/msys2/brotli/brotli/LICENSE"
+      ],
+      "obligation": "MSYS2 UCRT64 package; exact source package archive URL and verbatim package license supplied."
+    },
+    {
+      "id": "msys2-bzip2",
+      "name": "MSYS2 UCRT64 bzip2",
+      "version": "1.0.8-4",
+      "spdx": "bzip2-1.0.6",
+      "copyleft": false,
+      "family": "msys2-ucrt64",
+      "upstream_repo": "https://sourceware.org/bzip2/",
+      "upstream_tag": "1.0.8-4",
+      "source_archive": "https://repo.msys2.org/mingw/sources/mingw-w64-bzip2-1.0.8-4.src.tar.zst",
+      "binary_package": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-bzip2-1.0.8-4-any.pkg.tar.zst",
+      "license_files": [
+        "runtimes/pdf/msys2/bzip2/bzip2/LICENSE"
+      ],
+      "obligation": "MSYS2 UCRT64 package; exact source package archive URL and verbatim package license supplied."
+    },
+    {
+      "id": "msys2-cairo",
+      "name": "MSYS2 UCRT64 cairo",
+      "version": "1.18.6-2",
+      "spdx": "LGPL-2.1-or-later OR MPL-1.1",
+      "copyleft": true,
+      "family": "msys2-ucrt64",
+      "upstream_repo": "https://gitlab.freedesktop.org/cairo/cairo",
+      "upstream_tag": "1.18.6-2",
+      "source_archive": "https://repo.msys2.org/mingw/sources/mingw-w64-cairo-1.18.6-2.src.tar.zst",
+      "binary_package": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-cairo-1.18.6-2-any.pkg.tar.zst",
+      "license_files": [
+        "runtimes/pdf/msys2/cairo/cairo/COPYING",
+        "runtimes/pdf/msys2/cairo/cairo/COPYING-LGPL-2.1",
+        "runtimes/pdf/msys2/cairo/cairo/COPYING-MPL-1.1"
+      ],
+      "obligation": "MSYS2 UCRT64 package; exact source package archive URL and verbatim package license supplied."
+    },
+    {
+      "id": "msys2-cc-libs",
+      "name": "MSYS2 UCRT64 cc-libs",
+      "version": "16.2.0-7",
+      "spdx": "GPL-3.0-or-later WITH GCC-exception-3.1 AND GFDL-1.3-or-later",
+      "copyleft": true,
+      "family": "msys2-ucrt64",
+      "upstream_repo": "https://github.com/gcc-mirror/gcc",
+      "upstream_tag": "16.2.0-7",
+      "source_archive": "https://repo.msys2.org/mingw/sources/mingw-w64-gcc-16.2.0-7.src.tar.zst",
+      "binary_package": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-cc-libs-16.2.0-7-any.pkg.tar.zst",
+      "license_files": [
+        "runtimes/pdf/msys2/cc-libs/cc-libs/COPYING3",
+        "runtimes/pdf/msys2/cc-libs/cc-libs/COPYING.RUNTIME"
+      ],
+      "obligation": "MSYS2 UCRT64 package; exact source package archive URL and verbatim package license supplied."
+    },
+    {
+      "id": "msys2-expat",
+      "name": "MSYS2 UCRT64 expat",
+      "version": "2.11.0-1",
+      "spdx": "MIT",
+      "copyleft": false,
+      "family": "msys2-ucrt64",
+      "upstream_repo": "https://github.com/libexpat/libexpat",
+      "upstream_tag": "2.11.0-1",
+      "source_archive": "https://repo.msys2.org/mingw/sources/mingw-w64-expat-2.11.0-1.src.tar.zst",
+      "binary_package": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-expat-2.11.0-1-any.pkg.tar.zst",
+      "license_files": [
+        "runtimes/pdf/msys2/expat/expat/COPYING"
+      ],
+      "obligation": "MSYS2 UCRT64 package; exact source package archive URL and verbatim package license supplied."
+    },
+    {
+      "id": "msys2-fontconfig",
+      "name": "MSYS2 UCRT64 fontconfig",
+      "version": "2.18.4-1",
+      "spdx": "MIT",
+      "copyleft": false,
+      "family": "msys2-ucrt64",
+      "upstream_repo": "https://gitlab.freedesktop.org/fontconfig/fontconfig",
+      "upstream_tag": "2.18.4-1",
+      "source_archive": "https://repo.msys2.org/mingw/sources/mingw-w64-fontconfig-2.18.4-1.src.tar.zst",
+      "binary_package": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-fontconfig-2.18.4-1-any.pkg.tar.zst",
+      "license_files": [
+        "runtimes/pdf/msys2/fontconfig/fontconfig/COPYING"
+      ],
+      "obligation": "MSYS2 UCRT64 package; exact source package archive URL and verbatim package license supplied."
+    },
+    {
+      "id": "msys2-freetype",
+      "name": "MSYS2 UCRT64 freetype",
+      "version": "2.15.0-1",
+      "spdx": "GPL-2.0-or-later OR FTL",
+      "copyleft": true,
+      "family": "msys2-ucrt64",
+      "upstream_repo": "https://gitlab.freedesktop.org/freetype/freetype",
+      "upstream_tag": "2.15.0-1",
+      "source_archive": "https://repo.msys2.org/mingw/sources/mingw-w64-freetype-2.15.0-1.src.tar.zst",
+      "binary_package": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-freetype-2.15.0-1-any.pkg.tar.zst",
+      "license_files": [
+        "runtimes/pdf/msys2/freetype/freetype/FTL.TXT",
+        "runtimes/pdf/msys2/freetype/freetype/GPLv2.TXT"
+      ],
+      "obligation": "MSYS2 UCRT64 package; exact source package archive URL and verbatim package license supplied."
+    },
+    {
+      "id": "msys2-fribidi",
+      "name": "MSYS2 UCRT64 fribidi",
+      "version": "1.0.18-1",
+      "spdx": "LGPL-2.1-or-later",
+      "copyleft": true,
+      "family": "msys2-ucrt64",
+      "upstream_repo": "https://github.com/fribidi/fribidi",
+      "upstream_tag": "1.0.18-1",
+      "source_archive": "https://repo.msys2.org/mingw/sources/mingw-w64-fribidi-1.0.18-1.src.tar.zst",
+      "binary_package": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-fribidi-1.0.18-1-any.pkg.tar.zst",
+      "license_files": [
+        "runtimes/pdf/msys2/fribidi/fribidi/COPYING"
+      ],
+      "obligation": "MSYS2 UCRT64 package; exact source package archive URL and verbatim package license supplied."
+    },
+    {
+      "id": "msys2-gdk-pixbuf2",
+      "name": "MSYS2 UCRT64 gdk-pixbuf2",
+      "version": "2.44.8-1",
+      "spdx": "LGPL-2.1-or-later",
+      "copyleft": true,
+      "family": "msys2-ucrt64",
+      "upstream_repo": "https://gitlab.gnome.org/GNOME/gdk-pixbuf",
+      "upstream_tag": "2.44.8-1",
+      "source_archive": "https://repo.msys2.org/mingw/sources/mingw-w64-gdk-pixbuf2-2.44.8-1.src.tar.zst",
+      "binary_package": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-gdk-pixbuf2-2.44.8-1-any.pkg.tar.zst",
+      "license_files": [
+        "runtimes/pdf/msys2/gdk-pixbuf2/gdk-pixbuf2/COPYING"
+      ],
+      "obligation": "MSYS2 UCRT64 package; exact source package archive URL and verbatim package license supplied."
+    },
+    {
+      "id": "msys2-gettext-runtime",
+      "name": "MSYS2 UCRT64 gettext-runtime",
+      "version": "1.0-1",
+      "spdx": "GPL-3.0-or-later AND LGPL-2.1-or-later",
+      "copyleft": true,
+      "family": "msys2-ucrt64",
+      "upstream_repo": "https://git.savannah.gnu.org/cgit/gettext.git",
+      "upstream_tag": "1.0-1",
+      "source_archive": "https://repo.msys2.org/mingw/sources/mingw-w64-gettext-1.0-1.src.tar.zst",
+      "binary_package": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-gettext-runtime-1.0-1-any.pkg.tar.zst",
+      "license_files": [
+        "runtimes/pdf/msys2/gettext-runtime/gettext-runtime/COPYING",
+        "runtimes/pdf/msys2/gettext-runtime/gettext-runtime/intl/COPYING.LIB",
+        "runtimes/pdf/msys2/gettext-runtime/gettext-runtime/libasprintf/COPYING",
+        "runtimes/pdf/msys2/gettext-runtime/gettext-runtime/libasprintf/COPYING.LIB"
+      ],
+      "obligation": "MSYS2 UCRT64 package; exact source package archive URL and verbatim package license supplied."
+    },
+    {
+      "id": "msys2-giflib",
+      "name": "MSYS2 UCRT64 giflib",
+      "version": "6.1.3-2",
+      "spdx": "MIT",
+      "copyleft": false,
+      "family": "msys2-ucrt64",
+      "upstream_repo": "https://sourceforge.net/projects/giflib/",
+      "upstream_tag": "6.1.3-2",
+      "source_archive": "https://repo.msys2.org/mingw/sources/mingw-w64-giflib-6.1.3-2.src.tar.zst",
+      "binary_package": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-giflib-6.1.3-2-any.pkg.tar.zst",
+      "license_files": [
+        "runtimes/pdf/msys2/giflib/COPYING"
+      ],
+      "obligation": "MSYS2 UCRT64 package; exact source package archive URL and verbatim package license supplied."
+    },
+    {
+      "id": "msys2-glib2",
+      "name": "MSYS2 UCRT64 glib2",
+      "version": "2.90.3-1",
+      "spdx": "LGPL-2.1-or-later",
+      "copyleft": true,
+      "family": "msys2-ucrt64",
+      "upstream_repo": "https://gitlab.gnome.org/GNOME/glib",
+      "upstream_tag": "2.90.3-1",
+      "source_archive": "https://repo.msys2.org/mingw/sources/mingw-w64-glib2-2.90.3-1.src.tar.zst",
+      "binary_package": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-glib2-2.90.3-1-any.pkg.tar.zst",
+      "license_files": [
+        "runtimes/pdf/msys2/glib2/glib2/COPYING"
+      ],
+      "obligation": "MSYS2 UCRT64 package; exact source package archive URL and verbatim package license supplied."
+    },
+    {
+      "id": "msys2-graphite2",
+      "name": "MSYS2 UCRT64 graphite2",
+      "version": "1.3.15-1",
+      "spdx": "LGPL-2.1-or-later",
+      "copyleft": true,
+      "family": "msys2-ucrt64",
+      "upstream_repo": "https://github.com/silnrsi/graphite",
+      "upstream_tag": "1.3.15-1",
+      "source_archive": "https://repo.msys2.org/mingw/sources/mingw-w64-graphite2-1.3.15-1.src.tar.zst",
+      "binary_package": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-graphite2-1.3.15-1-any.pkg.tar.zst",
+      "license_files": [
+        "runtimes/pdf/msys2/graphite2/graphite2/COPYING",
+        "runtimes/pdf/msys2/graphite2/graphite2/LICENSE"
+      ],
+      "obligation": "MSYS2 UCRT64 package; exact source package archive URL and verbatim package license supplied."
+    },
+    {
+      "id": "msys2-harfbuzz",
+      "name": "MSYS2 UCRT64 harfbuzz",
+      "version": "15.2.0-2",
+      "spdx": "MIT",
+      "copyleft": false,
+      "family": "msys2-ucrt64",
+      "upstream_repo": "https://github.com/harfbuzz/harfbuzz",
+      "upstream_tag": "15.2.0-2",
+      "source_archive": "https://repo.msys2.org/mingw/sources/mingw-w64-harfbuzz-15.2.0-2.src.tar.zst",
+      "binary_package": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-harfbuzz-15.2.0-2-any.pkg.tar.zst",
+      "license_files": [
+        "runtimes/pdf/msys2/harfbuzz/harfbuzz/COPYING"
+      ],
+      "obligation": "MSYS2 UCRT64 package; exact source package archive URL and verbatim package license supplied."
+    },
+    {
+      "id": "msys2-jbigkit",
+      "name": "MSYS2 UCRT64 jbigkit",
+      "version": "2.2-1",
+      "spdx": "GPL-2.0-only",
+      "copyleft": true,
+      "family": "msys2-ucrt64",
+      "upstream_repo": "https://www.cl.cam.ac.uk/~mgk25/jbigkit/",
+      "upstream_tag": "2.2-1",
+      "source_archive": "https://repo.msys2.org/mingw/sources/mingw-w64-jbigkit-2.2-1.src.tar.zst",
+      "binary_package": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-jbigkit-2.2-1-any.pkg.tar.zst",
+      "license_files": [
+        "runtimes/pdf/msys2/jbigkit/jbigkit/COPYING"
+      ],
+      "obligation": "MSYS2 UCRT64 package; exact source package archive URL and verbatim package license supplied."
+    },
+    {
+      "id": "msys2-lerc",
+      "name": "MSYS2 UCRT64 lerc",
+      "version": "4.3.1-1",
+      "spdx": "Apache-2.0",
+      "copyleft": false,
+      "family": "msys2-ucrt64",
+      "upstream_repo": "https://github.com/Esri/lerc",
+      "upstream_tag": "4.3.1-1",
+      "source_archive": "https://repo.msys2.org/mingw/sources/mingw-w64-lerc-4.3.1-1.src.tar.zst",
+      "binary_package": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-lerc-4.3.1-1-any.pkg.tar.zst",
+      "license_files": [
+        "runtimes/pdf/msys2/lerc/lerc/LICENSE"
+      ],
+      "obligation": "MSYS2 UCRT64 package; exact source package archive URL and verbatim package license supplied."
+    },
+    {
+      "id": "msys2-libdatrie",
+      "name": "MSYS2 UCRT64 libdatrie",
+      "version": "0.2.14-1",
+      "spdx": "LGPL-2.1-or-later",
+      "copyleft": true,
+      "family": "msys2-ucrt64",
+      "upstream_repo": "https://github.com/tlwg/libdatrie",
+      "upstream_tag": "0.2.14-1",
+      "source_archive": "https://repo.msys2.org/mingw/sources/mingw-w64-libdatrie-0.2.14-1.src.tar.zst",
+      "binary_package": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-libdatrie-0.2.14-1-any.pkg.tar.zst",
+      "license_files": [
+        "runtimes/pdf/msys2/libdatrie/libdatrie/COPYING"
+      ],
+      "obligation": "MSYS2 UCRT64 package; exact source package archive URL and verbatim package license supplied."
+    },
+    {
+      "id": "msys2-libdeflate",
+      "name": "MSYS2 UCRT64 libdeflate",
+      "version": "1.27-1",
+      "spdx": "MIT",
+      "copyleft": false,
+      "family": "msys2-ucrt64",
+      "upstream_repo": "https://github.com/ebiggers/libdeflate",
+      "upstream_tag": "1.27-1",
+      "source_archive": "https://repo.msys2.org/mingw/sources/mingw-w64-libdeflate-1.27-1.src.tar.zst",
+      "binary_package": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-libdeflate-1.27-1-any.pkg.tar.zst",
+      "license_files": [
+        "runtimes/pdf/msys2/libdeflate/libdeflate/COPYING"
+      ],
+      "obligation": "MSYS2 UCRT64 package; exact source package archive URL and verbatim package license supplied."
+    },
+    {
+      "id": "msys2-libffi",
+      "name": "MSYS2 UCRT64 libffi",
+      "version": "3.8.3-1",
+      "spdx": "MIT",
+      "copyleft": false,
+      "family": "msys2-ucrt64",
+      "upstream_repo": "https://github.com/libffi/libffi",
+      "upstream_tag": "3.8.3-1",
+      "source_archive": "https://repo.msys2.org/mingw/sources/mingw-w64-libffi-3.8.3-1.src.tar.zst",
+      "binary_package": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-libffi-3.8.3-1-any.pkg.tar.zst",
+      "license_files": [
+        "runtimes/pdf/msys2/libffi/libffi/LICENSE"
+      ],
+      "obligation": "MSYS2 UCRT64 package; exact source package archive URL and verbatim package license supplied."
+    },
+    {
+      "id": "msys2-libgcc",
+      "name": "MSYS2 UCRT64 libgcc",
+      "version": "16.2.0-7",
+      "spdx": "GPL-3.0-or-later WITH GCC-exception-3.1 AND GFDL-1.3-or-later",
+      "copyleft": true,
+      "family": "msys2-ucrt64",
+      "upstream_repo": "https://github.com/gcc-mirror/gcc",
+      "upstream_tag": "16.2.0-7",
+      "source_archive": "https://repo.msys2.org/mingw/sources/mingw-w64-gcc-16.2.0-7.src.tar.zst",
+      "binary_package": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-libgcc-16.2.0-7-any.pkg.tar.zst",
+      "license_files": [
+        "runtimes/pdf/msys2/libgcc/libgcc/COPYING.RUNTIME",
+        "runtimes/pdf/msys2/libgcc/libgcc/COPYING3"
+      ],
+      "obligation": "MSYS2 UCRT64 package; exact source package archive URL and verbatim package license supplied."
+    },
+    {
+      "id": "msys2-libiconv",
+      "name": "MSYS2 UCRT64 libiconv",
+      "version": "1.19.1-1",
+      "spdx": "LGPL-2.1-or-later",
+      "copyleft": true,
+      "family": "msys2-ucrt64",
+      "upstream_repo": "https://git.savannah.gnu.org/cgit/libiconv.git",
+      "upstream_tag": "1.19.1-1",
+      "source_archive": "https://repo.msys2.org/mingw/sources/mingw-w64-libiconv-1.19.1-1.src.tar.zst",
+      "binary_package": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-libiconv-1.19.1-1-any.pkg.tar.zst",
+      "license_files": [
+        "runtimes/pdf/msys2/libiconv/libiconv/COPYING",
+        "runtimes/pdf/msys2/libiconv/libiconv/COPYING.LIB",
+        "runtimes/pdf/msys2/libiconv/libiconv/libcharset/COPYING.LIB",
+        "runtimes/pdf/msys2/libiconv/libiconv/README"
+      ],
+      "obligation": "MSYS2 UCRT64 package; exact source package archive URL and verbatim package license supplied."
+    },
+    {
+      "id": "msys2-libjpeg-turbo",
+      "name": "MSYS2 UCRT64 libjpeg-turbo",
+      "version": "3.2.2-1",
+      "spdx": "BSD-3-Clause",
+      "copyleft": false,
+      "family": "msys2-ucrt64",
+      "upstream_repo": "https://github.com/libjpeg-turbo/libjpeg-turbo",
+      "upstream_tag": "3.2.2-1",
+      "source_archive": "https://repo.msys2.org/mingw/sources/mingw-w64-libjpeg-turbo-3.2.2-1.src.tar.zst",
+      "binary_package": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-libjpeg-turbo-3.2.2-1-any.pkg.tar.zst",
+      "license_files": [
+        "runtimes/pdf/msys2/libjpeg-turbo/libjpeg-turbo/LICENSE.md",
+        "runtimes/pdf/msys2/libjpeg-turbo/libjpeg-turbo/README.ijg",
+        "runtimes/pdf/msys2/libjpeg-turbo/libjpeg-turbo/README.md",
+        "runtimes/pdf/msys2/libjpeg-turbo/libjpeg-turbo/simd/jsimdext.inc"
+      ],
+      "obligation": "MSYS2 UCRT64 package; exact source package archive URL and verbatim package license supplied."
+    },
+    {
+      "id": "msys2-libpng",
+      "name": "MSYS2 UCRT64 libpng",
+      "version": "1.6.59-2",
+      "spdx": "libpng-2.0",
+      "copyleft": false,
+      "family": "msys2-ucrt64",
+      "upstream_repo": "https://github.com/pnggroup/libpng",
+      "upstream_tag": "1.6.59-2",
+      "source_archive": "https://repo.msys2.org/mingw/sources/mingw-w64-libpng-1.6.59-2.src.tar.zst",
+      "binary_package": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-libpng-1.6.59-2-any.pkg.tar.zst",
+      "license_files": [
+        "runtimes/pdf/msys2/libpng/libpng/LICENSE"
+      ],
+      "obligation": "MSYS2 UCRT64 package; exact source package archive URL and verbatim package license supplied."
+    },
+    {
+      "id": "msys2-libstdc++",
+      "name": "MSYS2 UCRT64 libstdc++",
+      "version": "16.2.0-7",
+      "spdx": "GPL-3.0-or-later WITH GCC-exception-3.1 AND GFDL-1.3-or-later",
+      "copyleft": true,
+      "family": "msys2-ucrt64",
+      "upstream_repo": "https://github.com/gcc-mirror/gcc",
+      "upstream_tag": "16.2.0-7",
+      "source_archive": "https://repo.msys2.org/mingw/sources/mingw-w64-gcc-16.2.0-7.src.tar.zst",
+      "binary_package": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-libstdc++-16.2.0-7-any.pkg.tar.zst",
+      "license_files": [
+        "runtimes/pdf/msys2/libstdc++/libstdc++/COPYING.RUNTIME",
+        "runtimes/pdf/msys2/libstdc++/libstdc++/COPYING3"
+      ],
+      "obligation": "MSYS2 UCRT64 package; exact source package archive URL and verbatim package license supplied."
+    },
+    {
+      "id": "msys2-libthai",
+      "name": "MSYS2 UCRT64 libthai",
+      "version": "0.1.30-1",
+      "spdx": "LGPL-2.1-or-later",
+      "copyleft": true,
+      "family": "msys2-ucrt64",
+      "upstream_repo": "https://github.com/tlwg/libthai",
+      "upstream_tag": "0.1.30-1",
+      "source_archive": "https://repo.msys2.org/mingw/sources/mingw-w64-libthai-0.1.30-1.src.tar.zst",
+      "binary_package": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-libthai-0.1.30-1-any.pkg.tar.zst",
+      "license_files": [
+        "runtimes/pdf/msys2/libthai/libthai/COPYING"
+      ],
+      "obligation": "MSYS2 UCRT64 package; exact source package archive URL and verbatim package license supplied."
+    },
+    {
+      "id": "msys2-libtiff",
+      "name": "MSYS2 UCRT64 libtiff",
+      "version": "4.7.2-2",
+      "spdx": "MIT",
+      "copyleft": false,
+      "family": "msys2-ucrt64",
+      "upstream_repo": "https://gitlab.com/libtiff/libtiff",
+      "upstream_tag": "4.7.2-2",
+      "source_archive": "https://repo.msys2.org/mingw/sources/mingw-w64-libtiff-4.7.2-2.src.tar.zst",
+      "binary_package": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-libtiff-4.7.2-2-any.pkg.tar.zst",
+      "license_files": [
+        "runtimes/pdf/msys2/libtiff/libtiff/LICENSE.md"
+      ],
+      "obligation": "MSYS2 UCRT64 package; exact source package archive URL and verbatim package license supplied."
+    },
+    {
+      "id": "msys2-libwebp",
+      "name": "MSYS2 UCRT64 libwebp",
+      "version": "1.6.0-1",
+      "spdx": "BSD-3-Clause",
+      "copyleft": false,
+      "family": "msys2-ucrt64",
+      "upstream_repo": "https://chromium.googlesource.com/webm/libwebp",
+      "upstream_tag": "1.6.0-1",
+      "source_archive": "https://repo.msys2.org/mingw/sources/mingw-w64-libwebp-1.6.0-1.src.tar.zst",
+      "binary_package": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-libwebp-1.6.0-1-any.pkg.tar.zst",
+      "license_files": [
+        "runtimes/pdf/msys2/libwebp/libwebp/COPYING"
+      ],
+      "obligation": "MSYS2 UCRT64 package; exact source package archive URL and verbatim package license supplied."
+    },
+    {
+      "id": "msys2-libwinpthread",
+      "name": "MSYS2 UCRT64 libwinpthread",
+      "version": "14.0.0.r777.g38da246f8-2",
+      "spdx": "MIT AND BSD-3-Clause",
+      "copyleft": false,
+      "family": "msys2-ucrt64",
+      "upstream_repo": "https://github.com/gcc-mirror/gcc",
+      "upstream_tag": "14.0.0.r777.g38da246f8-2",
+      "source_archive": "https://repo.msys2.org/mingw/sources/mingw-w64-winpthreads-14.0.0.r777.g38da246f8-2.src.tar.zst",
+      "binary_package": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-libwinpthread-14.0.0.r777.g38da246f8-2-any.pkg.tar.zst",
+      "license_files": [
+        "runtimes/pdf/msys2/libwinpthread/libwinpthread/COPYING"
+      ],
+      "obligation": "MSYS2 UCRT64 package; exact source package archive URL and verbatim package license supplied."
+    },
+    {
+      "id": "msys2-lzo2",
+      "name": "MSYS2 UCRT64 lzo2",
+      "version": "2.10-3",
+      "spdx": "GPL-2.0-or-later",
+      "copyleft": true,
+      "family": "msys2-ucrt64",
+      "upstream_repo": "https://www.oberhumer.com/opensource/lzo/",
+      "upstream_tag": "2.10-3",
+      "source_archive": "https://repo.msys2.org/mingw/sources/mingw-w64-lzo2-2.10-3.src.tar.zst",
+      "binary_package": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-lzo2-2.10-3-any.pkg.tar.zst",
+      "license_files": [
+        "runtimes/pdf/msys2/lzo2/lzo2/LICENSE"
+      ],
+      "obligation": "MSYS2 UCRT64 package; exact source package archive URL and verbatim package license supplied."
+    },
+    {
+      "id": "msys2-pango",
+      "name": "MSYS2 UCRT64 pango",
+      "version": "1.59.0-1",
+      "spdx": "LGPL-2.1-or-later",
+      "copyleft": true,
+      "family": "msys2-ucrt64",
+      "upstream_repo": "https://gitlab.gnome.org/GNOME/pango",
+      "upstream_tag": "1.59.0-1",
+      "source_archive": "https://repo.msys2.org/mingw/sources/mingw-w64-pango-1.59.0-1.src.tar.zst",
+      "binary_package": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-pango-1.59.0-1-any.pkg.tar.zst",
+      "license_files": [
+        "runtimes/pdf/msys2/pango/pango/COPYING"
+      ],
+      "obligation": "MSYS2 UCRT64 package; exact source package archive URL and verbatim package license supplied."
+    },
+    {
+      "id": "msys2-pcre2",
+      "name": "MSYS2 UCRT64 pcre2",
+      "version": "10.50-2",
+      "spdx": "BSD-3-Clause",
+      "copyleft": false,
+      "family": "msys2-ucrt64",
+      "upstream_repo": "https://github.com/PCRE2Project/pcre2",
+      "upstream_tag": "10.50-2",
+      "source_archive": "https://repo.msys2.org/mingw/sources/mingw-w64-pcre2-10.50-2.src.tar.zst",
+      "binary_package": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-pcre2-10.50-2-any.pkg.tar.zst",
+      "license_files": [
+        "runtimes/pdf/msys2/pcre2/pcre2/LICENSE.md"
+      ],
+      "obligation": "MSYS2 UCRT64 package; exact source package archive URL and verbatim package license supplied."
+    },
+    {
+      "id": "msys2-pixman",
+      "name": "MSYS2 UCRT64 pixman",
+      "version": "0.46.4-3",
+      "spdx": "MIT",
+      "copyleft": false,
+      "family": "msys2-ucrt64",
+      "upstream_repo": "https://gitlab.freedesktop.org/pixman/pixman",
+      "upstream_tag": "0.46.4-3",
+      "source_archive": "https://repo.msys2.org/mingw/sources/mingw-w64-pixman-0.46.4-3.src.tar.zst",
+      "binary_package": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-pixman-0.46.4-3-any.pkg.tar.zst",
+      "license_files": [
+        "runtimes/pdf/msys2/pixman/pixman/COPYING"
+      ],
+      "obligation": "MSYS2 UCRT64 package; exact source package archive URL and verbatim package license supplied."
+    },
+    {
+      "id": "msys2-tzdata",
+      "name": "MSYS2 UCRT64 tzdata",
+      "version": "2026f-1",
+      "spdx": "LicenseRef-Public-Domain",
+      "copyleft": false,
+      "family": "msys2-ucrt64",
+      "upstream_repo": "https://www.iana.org/time-zones",
+      "upstream_tag": "2026f-1",
+      "source_archive": "https://repo.msys2.org/mingw/sources/mingw-w64-tzdata-2026f-1.src.tar.zst",
+      "binary_package": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-tzdata-2026f-1-any.pkg.tar.zst",
+      "license_files": [
+        "runtimes/pdf/msys2/tzdata/tzdata/LICENSE"
+      ],
+      "obligation": "MSYS2 UCRT64 package; exact source package archive URL and verbatim package license supplied."
+    },
+    {
+      "id": "msys2-wineditline",
+      "name": "MSYS2 UCRT64 wineditline",
+      "version": "2.208-1",
+      "spdx": "BSD-3-Clause",
+      "copyleft": false,
+      "family": "msys2-ucrt64",
+      "upstream_repo": "https://github.com/mattn/wineditline",
+      "upstream_tag": "2.208-1",
+      "source_archive": "https://repo.msys2.org/mingw/sources/mingw-w64-wineditline-2.208-1.src.tar.zst",
+      "binary_package": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-wineditline-2.208-1-any.pkg.tar.zst",
+      "license_files": [
+        "runtimes/pdf/msys2/wineditline/wineditline/LICENSE"
+      ],
+      "obligation": "MSYS2 UCRT64 package; exact source package archive URL and verbatim package license supplied."
+    },
+    {
+      "id": "msys2-xz",
+      "name": "MSYS2 UCRT64 xz",
+      "version": "5.8.5-1",
+      "spdx": "0BSD AND LGPL-2.1-or-later AND GPL-2.0-or-later",
+      "copyleft": true,
+      "family": "msys2-ucrt64",
+      "upstream_repo": "https://github.com/tukaani-project/xz",
+      "upstream_tag": "5.8.5-1",
+      "source_archive": "https://repo.msys2.org/mingw/sources/mingw-w64-xz-5.8.5-1.src.tar.zst",
+      "binary_package": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-xz-5.8.5-1-any.pkg.tar.zst",
+      "license_files": [
+        "runtimes/pdf/msys2/xz/xz/COPYING",
+        "runtimes/pdf/msys2/xz/xz/COPYING.0BSD",
+        "runtimes/pdf/msys2/xz/xz/COPYING.GPLv2",
+        "runtimes/pdf/msys2/xz/xz/COPYING.GPLv3",
+        "runtimes/pdf/msys2/xz/xz/COPYING.LGPLv2.1"
+      ],
+      "obligation": "MSYS2 UCRT64 package; exact source package archive URL and verbatim package license supplied."
+    },
+    {
+      "id": "msys2-zlib",
+      "name": "MSYS2 UCRT64 zlib",
+      "version": "1.4-3",
+      "spdx": "Zlib",
+      "copyleft": false,
+      "family": "msys2-ucrt64",
+      "upstream_repo": "https://github.com/madler/zlib",
+      "upstream_tag": "1.4-3",
+      "source_archive": "https://repo.msys2.org/mingw/sources/mingw-w64-zlib-1.4-3.src.tar.zst",
+      "binary_package": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-zlib-1.4-3-any.pkg.tar.zst",
+      "license_files": [
+        "runtimes/pdf/msys2/zlib/zlib/LICENSE"
+      ],
+      "obligation": "MSYS2 UCRT64 package; exact source package archive URL and verbatim package license supplied."
+    },
+    {
+      "id": "msys2-zstd",
+      "name": "MSYS2 UCRT64 zstd",
+      "version": "1.6.0-1",
+      "spdx": "BSD-3-Clause OR GPL-2.0-or-later",
+      "copyleft": true,
+      "family": "msys2-ucrt64",
+      "upstream_repo": "https://github.com/facebook/zstd",
+      "upstream_tag": "1.6.0-1",
+      "source_archive": "https://repo.msys2.org/mingw/sources/mingw-w64-zstd-1.6.0-1.src.tar.zst",
+      "binary_package": "https://repo.msys2.org/mingw/ucrt64/mingw-w64-ucrt-x86_64-zstd-1.6.0-1-any.pkg.tar.zst",
+      "license_files": [
+        "runtimes/pdf/msys2/zstd/zstd/LICENSE"
+      ],
+      "obligation": "MSYS2 UCRT64 package; exact source package archive URL and verbatim package license supplied."
+    }
+  ]
+}

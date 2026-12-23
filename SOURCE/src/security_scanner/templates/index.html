@@ -1,0 +1,238 @@
+{% extends "base.html" %}
+{% block title %}{{ product_name }}{% endblock %}
+{% block navigation %}
+<nav class="nav nav-tabs mt-3 menu" aria-label="{% if lang == 'en' %}Main navigation{% else %}Ana gezinme{% endif %}">
+  <a href="#new-scan" class="nav-link" data-view="new-scan" onclick="showView('new-scan');return false;"><i class="ti ti-scan me-2"></i>{% if lang == 'en' %}New scan{% else %}Yeni tarama{% endif %}</a>
+  <a href="#scan-history" class="nav-link" data-view="scan-history" onclick="showView('scan-history');return false;"><i class="ti ti-history me-2"></i>{% if lang == 'en' %}History{% else %}Geçmiş{% endif %}</a>
+  <a href="#engines" class="nav-link" data-view="engines" onclick="showView('engines');return false;"><i class="ti ti-tool me-2"></i>{% if lang == 'en' %}Engines{% else %}Motorlar{% endif %}</a>
+  <a href="#settings" class="nav-link" data-view="settings" onclick="showView('settings');return false;"><i class="ti ti-adjustments me-2"></i>{% if lang == 'en' %}Settings{% else %}Ayarlar{% endif %}</a>
+</nav>
+{% endblock %}
+{% block content %}
+{% if isolated_preview %}<div class="alert alert-info mt-3" role="status">{% if lang == 'en' %}Isolated preview: select a Windows folder or import a public GitHub repository. New scans are saved only in this preview; existing records and engine settings are protected.{% else %}İzole önizleme: Bir Windows klasörü seçin veya herkese açık bir GitHub deposu aktarın. Yeni taramalar yalnızca bu önizlemeye kaydedilir; mevcut kayıtlar ve motor ayarları korunur.{% endif %}</div>{% endif %}
+<section id="new-scan" class="view-section"><div class="alert alert-secondary d-flex align-items-center flex-wrap gap-2 mb-3"><span id="engine-home-status">{% if lang=="en" %}Engine updates{% else %}Motor güncellemeleri{% endif %}: {{ engine_state.available }}{% if not engine_state.checked_at %} · {% if lang=="en" %}Not checked{% else %}Kontrol edilmedi{% endif %}{% endif %}</span><button class="btn btn-sm btn-outline-secondary ms-auto" type="button" onclick="showView('engine-settings')">{% if lang=="en" %}Manage engines{% else %}Motorları yönetin{% endif %}</button></div>
+  {% if mandatory_warnings %}<div id="mandatory-data-warning" class="alert alert-warning py-2 mb-3 small" role="alert"><i class="ti ti-alert-triangle me-1"></i><strong>{% if lang=="en" %}Security data warning:{% else %}Güvenlik verisi uyarısı:{% endif %}</strong> {% if settings.stale_data_warnings %}{% for w in mandatory_warnings %}<span class="me-2">{{ "Trivy DB" if w.engine=="trivy" else ("Semgrep rules" if w.engine=="semgrep" else ("Nuclei templates" if w.engine=="nuclei" else w.engine)) }}: {{ w.label_en if lang=="en" else w.label_tr }}{% if w.valid_until %} ({{ "valid until" if lang=="en" else "geçerlilik sonu" }} {{ w.valid_until[:10] }}){% endif %}</span>{% endfor %}{% else %}<span>{% if lang=="en" %}{{ mandatory_warnings|length }} engine data source(s) are stale or missing; mandatory pre-scan confirmation and report warnings remain active.{% else %}{{ mandatory_warnings|length }} motor veri kaynağı eski veya eksik; tarama öncesi zorunlu onay ve rapor uyarıları etkin kalır.{% endif %}</span>{% endif %}<div class="text-secondary mt-1">{% if lang=="en" %}Stale data does not produce a current/full security assessment; you will be asked to continue consciously with offline data.{% else %}Eski veriyle elde edilen sonuç güncel ve eksiksiz güvenlik değerlendirmesi sayılmaz; tarama öncesi çevrimdışı veriyle bilinçli devam onayı istenir.{% endif %}</div></div>{% endif %}
+  <div class="row row-cards">
+    <div class="col-12 col-xl-8">
+      <div class="card">
+        <div class="card-header"><div><h2 class="card-title">{% if lang == 'en' %}New security scan{% else %}Yeni güvenlik taraması{% endif %}</h2><div class="text-secondary">{% if lang == 'en' %}Scan a local project or a GitHub repository{% else %}Yerel bir projeyi veya GitHub deposunu tarayın{% endif %}</div></div></div>
+        <div class="card-body">
+          <div class="btn-group mb-3" role="group" aria-label="{% if lang == 'en' %}Project source{% else %}Proje kaynağı{% endif %}">
+            <button type="button" class="btn btn-outline-primary active" id="tab-local" onclick="setMode('local')"><i class="ti ti-folder me-1"></i>{% if lang == 'en' %}Local project{% else %}Yerel proje{% endif %}</button>
+            <button type="button" class="btn btn-outline-primary" id="tab-gh" onclick="setMode('gh')"><i class="ti ti-brand-github me-1"></i>GitHub</button>
+          </div>
+          <form id="scan-form" method="post" action="/scan" enctype="application/x-www-form-urlencoded">
+            <input type="hidden" name="lang" value="{{ lang }}">
+            <input type="hidden" name="accept_data_risk" value="0">
+            <div id="local-picker" class="mb-3">
+              <input type="file" id="dir-input" name="files" webkitdirectory directory multiple class="visually-hidden" onchange="pickDir(this)">
+              <button type="button" class="btn btn-outline-secondary" onclick="document.getElementById('dir-input').click()"><i class="ti ti-folder-open me-1"></i>{% if lang == 'en' %}Choose folder…{% else %}Klasör seçin…{% endif %}</button>
+              <span id="dir-hint" class="ms-2 text-secondary small"></span>
+            </div>
+            <div id="scan-progress-hint" class="mb-3" aria-live="polite"></div>
+            <div class="mb-3"><label id="source-label" for="source" class="form-label">{% if lang == 'en' %}Project path or GitHub URL{% else %}Proje klasör yolu veya GitHub adresi{% endif %}</label><input id="source" class="form-control" type="text" name="source" required placeholder="{% if lang == 'en' %}Select a project folder{% else %}Bir proje klasörü seçin{% endif %}"></div>
+            <div class="mb-3"><label for="profile" class="form-label">{% if lang == 'en' %}Scan profile{% else %}Tarama profili{% endif %}</label><select id="profile" class="form-select" name="profile" onchange="syncProfile();resetDataRisk()"><option value="quick"{% if settings.default_profile=='quick' %} selected{% endif %}>{% if lang == 'en' %}Quick (secrets + Python AST){% else %}Hızlı (gizli anahtar + Python AST){% endif %}</option><option value="standard"{% if settings.default_profile=='standard' %} selected{% endif %}>{% if lang == 'en' %}Standard (recommended){% else %}Standart (önerilen){% endif %}</option><option value="deep"{% if settings.default_profile=='deep' %} selected{% endif %}>{% if lang == 'en' %}Deep (applicable source engines){% else %}Derinlemesine (uygun kaynak kodu motorları){% endif %}</option><option value="custom">{% if lang == 'en' %}Custom{% else %}Özel{% endif %}</option></select></div>
+            <p class="text-secondary small mb-2">{% if lang == 'en' %}Source code scans use local files or a GitHub repository. Dynamic engines need a running web or TLS target. This build does not run them; they are listed in the report with the reason.{% else %}Kaynak kodu taraması yerel dosyaları veya GitHub deposunu inceler. Dinamik motorlar çalışan bir web veya TLS hedefi gerektirir. Bu sürüm onları çalıştırmaz; rapor bunun nedenini gösterir.{% endif %} <span class="text-nowrap">Wapiti · SSLyze · Nuclei · ZAP</span></p><fieldset id="custom-box" class="hidden mb-3" disabled><div class="form-label">{% if lang == 'en' %}Select engines{% else %}Motorları seçin{% endif %}</div><div class="d-flex flex-wrap gap-3">{% for name in tools_status.keys() %}<label class="form-check"><input class="form-check-input" type="checkbox" name="custom_tools" value="{{ name }}"><span class="form-check-label">{{ name|tool_label }}</span></label>{% endfor %}{% for name in target_tools %}<label class="form-check"><input class="form-check-input" type="checkbox" name="custom_tools" value="{{ name }}"><span class="form-check-label">{{ name|tool_label }} ({% if lang == 'en' %}status only{% else %}yalnız durum{% endif %})</span></label>{% endfor %}</div></fieldset>
+            <details class="mb-3"><summary class="text-primary mb-2">{% if lang == 'en' %}Advanced options{% else %}Gelişmiş seçenekler{% endif %}</summary><div class="mt-3"><label class="form-check"><input class="form-check-input" type="checkbox" name="enable_optional" value="true"><span class="form-check-label">{% if lang == 'en' %}Enable optional source engines (including offline pip-audit){% else %}İsteğe bağlı kaynak motorlarını etkinleştir (çevrimdışı pip-audit dahil){% endif %}</span></label></div></details>
+            <button type="submit" class="btn btn-primary"><i class="ti ti-player-play me-1"></i>{% if lang == 'en' %}Start scan{% else %}Taramayı başlatın{% endif %}</button>
+          </form>
+        </div>
+      </div>
+    </div>
+    <aside class="col-12 col-xl-4"><div class="card"><div class="card-header"><h3 class="card-title">{% if lang == 'en' %}Available engines{% else %}Kullanılabilir motorlar{% endif %}</h3></div><div class="card-body"><div class="d-flex flex-wrap gap-2">{% for name, st in tools_status.items() %}<span class="badge {% if st[0] %}bg-green-lt text-green{% else %}bg-secondary-lt text-secondary{% endif %}"><i class="ti {% if st[0] %}ti-circle-check{% else %}ti-alert-triangle{% endif %} me-1"></i>{{ name|tool_label }}</span>{% endfor %}</div></div></div></aside>
+  </div>
+</section>
+<section id="scan-history" class="view-section hidden">
+  <div class="card"><div class="card-header"><h2 class="card-title">{% if lang == 'en' %}Scan history{% else %}Tarama geçmişi{% endif %}</h2><div class="ms-auto"><div class="input-icon"><span class="input-icon-addon"><i class="ti ti-search"></i></span><input type="search" id="history-search" class="form-control" placeholder="{% if lang == 'en' %}Filter history…{% else %}Geçmişte arayın…{% endif %}" oninput="filterHistory(this.value)"></div></div></div>
+    <div class="table-responsive"><table id="scan-history-table" class="table table-vcenter table-hover card-table"><thead><tr><th>{% if lang == 'en' %}Project{% else %}Proje{% endif %}</th><th>{% if lang == 'en' %}Date{% else %}Tarih{% endif %}</th><th>{% if lang == 'en' %}Duration{% else %}Süre{% endif %}</th><th>{% if lang == 'en' %}Status{% else %}Durum{% endif %}</th><th>{% if lang == 'en' %}Actions{% else %}İşlemler{% endif %}</th></tr></thead><tbody>
+    {% for s in scans %}<tr><td><a class="fw-semibold" href="/scans/{{ s.id }}?lang={{ lang }}" title="{{ s.project_source }}">{{ s|scan_name }}</a><div class="text-secondary small">{{ s.id }}</div></td><td>{{ s.started_at | local_time }}</td><td>{{ "%.1f"|format(s.duration_sec or 0) }}s</td><td><span class="badge {% if s.status == 'COMPLETED' %}bg-green-lt text-green{% elif s.status == 'PARTIAL' %}bg-yellow-lt text-yellow{% elif s.status == 'FAILED' %}bg-red-lt text-red{% elif s.status == 'RUNNING' %}bg-blue-lt text-blue{% else %}bg-secondary-lt text-secondary{% endif %}">{{ s.status | status_label(lang) }}</span><span class="text-secondary ms-1">{{ s.summary.get('total_findings', 0) }} {% if lang == 'en' %}{{ 'finding' if s.summary.get('total_findings', 0) == 1 else 'findings' }}{% else %}bulgu{% endif %}</span></td><td class="text-nowrap"><a class="btn btn-sm btn-outline-secondary" href="/reports/{{ s.id }}.html" aria-label="{{ 'HTML report' if lang == 'en' else 'HTML raporu' }}"><i class="ti ti-file-type-html"></i></a> <a class="btn btn-sm btn-outline-secondary" href="/reports/{{ s.id }}.json" aria-label="{{ 'JSON report' if lang == 'en' else 'JSON raporu' }}"><i class="ti ti-braces"></i></a> <button type="button" class="btn btn-sm btn-outline-primary" data-source="{{ s|rescan_source }}" onclick="rescan(this.dataset.source)"><i class="ti ti-refresh"></i><span class="visually-hidden">{% if lang == 'en' %}Rescan{% else %}Yeniden tarayın{% endif %}</span></button> <button type="button" class="btn btn-sm btn-outline-danger" onclick="delScan('{{ s.id }}')"><i class="ti ti-trash"></i><span class="visually-hidden">{% if lang == 'en' %}Delete{% else %}Silin{% endif %}</span></button></td></tr>{% endfor %}
+    </tbody></table></div><div class="card-footer d-flex align-items-center"><p class="m-0 text-secondary"><span id="hist-page-info">1/1</span></p><ul class="pagination m-0 ms-auto"><li class="page-item"><button type="button" class="page-link" onclick="histPage--;renderHistPage()" aria-label="{% if lang == 'en' %}Previous page{% else %}Önceki sayfa{% endif %}"><i class="ti ti-chevron-left"></i></button></li><li class="page-item"><button type="button" class="page-link" onclick="histPage++;renderHistPage()" aria-label="{% if lang == 'en' %}Next page{% else %}Sonraki sayfa{% endif %}"><i class="ti ti-chevron-right"></i></button></li></ul></div>
+  </div>
+</section>
+<section id="engines" class="view-section hidden">
+  <div class="card mb-3"><div class="card-header py-2 d-flex flex-wrap align-items-center gap-2"><div><h2 class="card-title mb-0">{% if lang == 'en' %}Scan engines{% else %}Tarama motorları{% endif %}</h2><div class="text-secondary small">{% if lang == 'en' %}Installed engines, applicability to this scan type and data freshness are shown separately. "Not installed" is not the same as "not suitable for this scan".{% else %}Kurulu motor, bu tarama türüne uygunluk ve veri güncelliği ayrı gösterilir. "Kurulu değil" ile "bu tarama türüne uygun değil" farklıdır.{% endif %}</div></div><button class="btn btn-sm btn-outline-primary ms-auto" type="button" onclick="showView('engine-settings')"><i class="ti ti-adjust me-1"></i>{% if lang == 'en' %}Manage engines{% else %}Motor yönetimi{% endif %}</button></div>
+  <div class="table-responsive"><table class="table table-sm table-vcenter card-table engine-overview-table"><thead><tr><th>{% if lang == 'en' %}Engine{% else %}Motor{% endif %}</th><th>{% if lang == 'en' %}Type{% else %}Tür{% endif %}</th><th>{% if lang == 'en' %}Availability{% else %}Kullanılabilirlik{% endif %}</th><th>{% if lang == 'en' %}Suitability for this scan{% else %}Bu tarama türüne uygunluk{% endif %}</th><th>{% if lang == 'en' %}Data freshness{% else %}Veri güncelliği{% endif %}</th></tr></thead><tbody>
+  {% for name, e in engine_state.engines.items() %}{% set st = tools_status.get(name, (false, '')) %}{% set h = data_health.get(name, e.data_health) %}
+  <tr data-engine="{{ name }}">
+    <td><span class="fw-semibold">{{ e.display_name }}</span><div class="text-secondary small">{{ name }}</div></td>
+    <td><span class="badge bg-secondary-lt">{{ ('Dinamik' if lang != 'en' else 'Dynamic') if e.dynamic else ('Statik' if lang != 'en' else 'Static') }}</span></td>
+    <td>{% if st[0] %}<span class="badge bg-green-lt text-green">{{ ('Kurulu' if lang != 'en' else 'Installed') }} {{ e.installed }}</span>{% else %}<span class="badge bg-red-lt text-red">{{ 'Kurulu değil' if lang != 'en' else 'Not installed' }}</span><div class="text-secondary small">{{ e.installed|reason_label(lang) }}</div>{% endif %}{% if not st[0] %}<div class="text-secondary small" title="{{ st[1] }}">{% if e.dynamic %}{% if lang == 'en' %}Limited functional scope was verified separately in the Security-Lab; it is not installed in this UAT engine home and no target scan is offered here.{% else %}Sınırlı işlevsel kapsam Security-Lab'da ayrı doğrulandı; bu UAT motor dizininde kurulu değil ve burada hedef taraması sunulmaz.{% endif %}{% else %}{% if lang == 'en' %}Install from Engine Management with a verified offline package.{% else %}Motor yönetiminden doğrulanmış çevrimdışı paketle kurulabilir.{% endif %}{% endif %}</div>{% endif %}</td>
+    <td>{% if e.dynamic %}<span class="badge bg-yellow-lt text-yellow">{{ 'Hedef URL gerekir' if lang != 'en' else 'Requires target URL' }}</span><div class="text-secondary small">{% if lang == 'en' %}Static source scans skip it; dynamic target scans are out of this UI scope.{% else %}Statik kaynak taramasında atlanır; dinamik hedef taraması bu arayüz kapsamında değildir.{% endif %}</div>{% elif st[0] %}<span class="badge bg-azure-lt text-azure">{{ 'Uygun dil/veri varsa çalışır' if lang != 'en' else 'Runs when language/data applies' }}</span>{% else %}<span class="text-secondary small">{{ 'Kurulum gerekli' if lang != 'en' else 'Installation required' }}</span>{% endif %}</td>
+    <td><span class="badge {% if h.status == 'current' %}bg-green-lt text-green{% elif h.status == 'stale' %}bg-yellow-lt text-yellow{% elif h.status == 'missing' %}bg-red-lt text-red{% elif h.status == 'unverifiable' %}bg-azure-lt text-azure{% else %}bg-secondary-lt text-secondary{% endif %}">{{ h.status_en if lang == 'en' else h.status_tr }}</span>{% if h.valid_until %}<div class="text-secondary small">{{ 'Valid until' if lang == 'en' else 'Geçerlilik sonu' }}: {{ h.valid_until[:10] }}</div>{% elif h.data_date and h.status != 'not_applicable' %}<div class="text-secondary small">{{ 'Data date' if lang == 'en' else 'Veri tarihi' }}: {{ h.data_date[:10] }}</div>{% endif %}{% if h.status != 'not_applicable' %}<div class="text-secondary small">{{ h.detail_en if lang == 'en' else h.detail_tr }}</div>{% endif %}</td>
+  </tr>
+  {% endfor %}</tbody></table></div></div>
+  <div class="card"><div class="card-header py-2"><h3 class="card-title mb-0">{% if lang == 'en' %}Data freshness summary{% else %}Veri güncelliği özeti{% endif %}</h3></div><div class="table-responsive"><table class="table table-sm table-vcenter card-table engine-overview-table"><thead><tr><th>{% if lang == 'en' %}Source{% else %}Kaynak{% endif %}</th><th>{% if lang == 'en' %}Model{% else %}Model{% endif %}</th><th>{% if lang == 'en' %}State{% else %}Durum{% endif %}</th><th>{% if lang == 'en' %}Detail{% else %}Ayrıntı{% endif %}</th></tr></thead><tbody>
+  {% for name in ['trivy','semgrep','nuclei','osv','pip_audit','retire'] %}{% set h = data_health.get(name) %}{% if h %}<tr><td>{{ 'Trivy DB' if name == 'trivy' else (('Semgrep kuralları' if lang != 'en' else 'Semgrep rules') if name == 'semgrep' else (('Nuclei şablonları' if lang != 'en' else 'Nuclei templates') if name == 'nuclei' else (('pip-audit anlık görüntüsü' if lang != 'en' else 'pip-audit snapshot') if name == 'pip_audit' else (('OSV anlık görüntüsü' if lang != 'en' else 'OSV snapshot') if name == 'osv' else ('Retire.js verisi' if lang != 'en' else 'Retire.js data'))))) }}</td><td class="text-secondary small">{{ h.model }}</td><td><span class="badge {% if h.status == 'current' %}bg-green-lt text-green{% elif h.status == 'stale' %}bg-yellow-lt text-yellow{% elif h.status == 'missing' %}bg-red-lt text-red{% else %}bg-azure-lt text-azure{% endif %}">{{ h.status_en if lang == 'en' else h.status_tr }}</span></td><td class="small">{{ h.detail_en if lang == 'en' else h.detail_tr }}{% if h.valid_until %}<div class="text-secondary">{{ 'Valid until' if lang == 'en' else 'Geçerlilik sonu' }}: {{ h.valid_until }}</div>{% elif h.data_date %}<div class="text-secondary">{{ 'Data date' if lang == 'en' else 'Veri tarihi' }}: {{ h.data_date }}</div>{% endif %}</td></tr>{% endif %}{% endfor %}</tbody></table></div></div>
+</section>
+<section id="settings" class="view-section hidden"><div class="card"><div class="card-header py-2"><h2 class="card-title mb-0">{% if lang == 'en' %}Settings{% else %}Ayarlar{% endif %}</h2></div><div class="card-body">
+<form id="settings-form" onsubmit="saveSettings(event)">
+<div class="row g-3">
+<div class="col-md-6"><label class="form-label" for="set-language">{% if lang == 'en' %}Default interface language{% else %}Varsayılan arayüz dili{% endif %}</label><select id="set-language" name="default_language" class="form-select"><option value="tr"{% if settings.default_language=='tr' %} selected{% endif %}>Türkçe</option><option value="en"{% if settings.default_language=='en' %} selected{% endif %}>English</option></select></div>
+<div class="col-md-6"><label class="form-label" for="set-theme">{% if lang == 'en' %}Default theme{% else %}Varsayılan tema{% endif %}</label><select id="set-theme" name="default_theme" class="form-select"><option value="light"{% if settings.default_theme=='light' %} selected{% endif %}>{% if lang == 'en' %}Light{% else %}Açık{% endif %}</option><option value="dark"{% if settings.default_theme=='dark' %} selected{% endif %}>{% if lang == 'en' %}Dark{% else %}Koyu{% endif %}</option><option value="system"{% if settings.default_theme=='system' %} selected{% endif %}>{% if lang == 'en' %}System{% else %}Sistem{% endif %}</option></select></div>
+<div class="col-md-6"><label class="form-label" for="set-profile">{% if lang == 'en' %}Default scan profile{% else %}Varsayılan tarama profili{% endif %}</label><select id="set-profile" name="default_profile" class="form-select"><option value="quick"{% if settings.default_profile=='quick' %} selected{% endif %}>{% if lang == 'en' %}Quick{% else %}Hızlı{% endif %}</option><option value="standard"{% if settings.default_profile=='standard' %} selected{% endif %}>{% if lang == 'en' %}Standard{% else %}Standart{% endif %}</option><option value="deep"{% if settings.default_profile=='deep' %} selected{% endif %}>{% if lang == 'en' %}Deep{% else %}Derinlemesine{% endif %}</option></select></div>
+<div class="col-md-6"><label class="form-label" for="set-report-language">{% if lang == 'en' %}Default report language{% else %}Varsayılan rapor dili{% endif %}</label><select id="set-report-language" name="default_report_language" class="form-select"><option value="tr"{% if settings.default_report_language=='tr' %} selected{% endif %}>Türkçe</option><option value="en"{% if settings.default_report_language=='en' %} selected{% endif %}>English</option></select></div>
+<div class="col-md-6"><label class="form-label" for="set-timezone">{% if lang == 'en' %}Display / report timezone{% else %}Gösterim / rapor saat dilimi{% endif %}</label><input id="set-timezone" name="timezone" class="form-control" list="timezone-list" value="{{ settings.timezone }}" required pattern="[A-Za-z0-9_+./-]{1,80}"><datalist id="timezone-list"><option value="Europe/Istanbul"><option value="UTC"><option value="Europe/London"><option value="Europe/Berlin"><option value="America/New_York"><option value="Asia/Tokyo"></datalist></div>
+<div class="col-md-6 d-flex flex-column justify-content-end gap-2">
+<label class="form-check mb-1"><input class="form-check-input" type="checkbox" id="set-optional" name="optional_engines_default" value="true"{% if settings.optional_engines_default %} checked{% endif %}><span class="form-check-label">{% if lang == 'en' %}Enable optional source engines by default{% else %}İsteğe bağlı kaynak motorlarını varsayılan olarak açın{% endif %}</span></label>
+<label class="form-check mb-1"><input class="form-check-input" type="checkbox" id="set-auto" name="auto_update_check" value="true"{% if settings.auto_update_check %} checked{% endif %}><span class="form-check-label">{% if lang == 'en' %}Automatic update check (when app is open){% else %}Otomatik güncelleme kontrolü (uygulama açıkken){% endif %}</span></label>
+<label class="form-check mb-0"><input class="form-check-input" type="checkbox" id="set-stale" name="stale_data_warnings" value="true"{% if settings.stale_data_warnings %} checked{% endif %}><span class="form-check-label">{% if lang == 'en' %}Detailed stale-data warnings (mandatory warnings always stay visible){% else %}Ayrıntılı eski veri uyarıları (zorunlu uyarılar her zaman görünür kalır){% endif %}</span></label>
+</div>
+</div>
+<p class="text-secondary small mt-3 mb-2">{% if lang == 'en' %}Settings apply to new scans, default page language/theme and reports, and persist across restarts. Mandatory security warnings cannot be fully hidden. Version: v{{ product_release }} · Internal timestamps: UTC.{% else %}Ayarlar yeni taramalara, varsayılan sayfa dili/temaya ve raporlara uygulanır; yeniden başlatmada korunur. Zorunlu güvenlik uyarıları tamamen gizlenemez. Sürüm: v{{ product_release }} · Dahili zaman damgaları: UTC.{% endif %}</p>
+<div class="d-flex flex-wrap gap-2"><button type="submit" class="btn btn-primary" id="save-settings"><i class="ti ti-device-floppy me-1"></i>{% if lang == 'en' %}Save settings{% else %}Ayarları kaydedin{% endif %}</button><button type="button" class="btn btn-outline-secondary" id="reset-settings" onclick="resetSettings()">{% if lang == 'en' %}Restore defaults{% else %}Varsayılanlara dönün{% endif %}</button><span id="settings-status" class="small align-self-center" role="status"></span></div>
+</form></div></div></section>
+<div id="engine-settings-link" class="hidden mt-3"><button class="btn btn-outline-primary" type="button" onclick="showView('engine-settings')">{% if lang=="en" %}Security Engines{% else %}Güvenlik Motorları{% endif %}</button></div>{% include "engine_settings.html" %}
+{% endblock %}
+
+{% block scripts %}  <script>
+    function syncProfile(){
+      const custom=document.getElementById('profile').value==='custom';
+      const fields=document.getElementById('custom-box');
+      fields.classList.toggle('hidden', !custom);
+      fields.disabled=!custom;
+    }
+    syncProfile();
+    function setMode(m){
+      document.getElementById('tab-local').classList.toggle('active', m==='local');
+      document.getElementById('tab-gh').classList.toggle('active', m==='gh');
+      document.getElementById('local-picker').classList.toggle('hidden', m!=='local');
+      if(m==='gh'){
+        const form = document.getElementById('scan-form');
+        form.action = '/scan';
+        form.enctype = 'application/x-www-form-urlencoded';
+        document.getElementById('dir-input').value = '';
+        document.getElementById('dir-hint').textContent = '';
+        resetDataRisk();
+      }
+      document.getElementById('source-label').textContent = m==='gh' ? ({% if lang == 'en' %}'GitHub Repository URL'{% else %}'GitHub Depo Adresi'{% endif %}) : ({% if lang == 'en' %}'Project Folder'{% else %}'Proje Klasörü'{% endif %});
+      document.getElementById('source').placeholder = m==='gh' ? ({% if lang == 'en' %}'Enter GitHub repository URL'{% else %}'GitHub depo adresini girin'{% endif %}) : ({% if lang == 'en' %}'Select a project folder'{% else %}'Bir proje klasörü seçin'{% endif %});
+    }
+    function pickDir(inp){
+      const form = document.getElementById('scan-form');
+      if(inp.files && inp.files.length){
+        const rel = (inp.files[0].webkitRelativePath || inp.files[0].name).split('/')[0];
+        document.getElementById('dir-hint').textContent = rel + ' (' + inp.files.length + ')';
+        document.getElementById('source').value = rel;
+        form.action = '/scan-upload';
+        form.enctype = 'multipart/form-data';
+      } else {
+        form.action = '/scan';
+        form.enctype = 'application/x-www-form-urlencoded';
+      }
+    }
+    function resetDataRisk(){const a=document.querySelector('#scan-form input[name="accept_data_risk"]');if(a)a.value='0';}
+    async function fetchDataWarnings(){
+      const p=document.getElementById('profile');const fd=new URLSearchParams();
+      fd.set('profile',p.value);fd.set('lang',document.documentElement.lang==='en'?'en':'tr');
+      document.querySelectorAll('#custom-box input[name="custom_tools"]:checked').forEach(c=>fd.append('custom_tools',c.value));
+      const opt=document.querySelector('input[name="enable_optional"]');if(opt&&opt.checked)fd.set('enable_optional','true');
+      const r=await fetch('/api/data-warnings',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:fd});
+      return r.ok?((await r.json()).warnings||[]):[];
+    }
+    async function confirmDataRisk(form){
+      const en=document.documentElement.lang==='en';const ack=form.querySelector('input[name="accept_data_risk"]');
+      if(ack&&ack.value==='1')return true;
+      let warnings=[];try{warnings=await fetchDataWarnings();}catch(_){}
+      if(warnings.length){
+        const lines=warnings.map(w=>`${w.engine}: ${en?w.label_en:w.label_tr} — ${en?w.detail_en:w.detail_tr}`).join(' | ');
+        const ok=await scannerConfirm((en?'Stale or missing security data. ':'Eski veya eksik güvenlik verisi. ')+lines+' '+(en?'Continue consciously with offline data? Results will not be a current/complete security assessment.':'Mevcut çevrimdışı verilerle bilinçli olarak devam edilsin mi? Sonuç güncel ve eksiksiz güvenlik değerlendirmesi sayılmaz.'));
+        if(!ok)return false;
+      }
+      if(ack)ack.value='1';return true;
+    }
+    document.getElementById('scan-form').addEventListener('submit', async function(e){
+      e.preventDefault();
+      const src = document.getElementById('source');
+      const val = (src.value || '').trim();
+      const isGh = document.getElementById('tab-gh').classList.contains('active') || /^https:\/\/github\.com\//i.test(val);
+      if(!val && !(document.getElementById('dir-input').files||[]).length){src.reportValidity();return;}
+      if(!(await confirmDataRisk(this)))return;
+      if(!isGh){
+        const input=document.getElementById('dir-input');
+        if(input.files && input.files.length){
+          e.preventDefault(); const btn=this.querySelector('button[type="submit"]'); if(btn) btn.disabled=true;
+          const hint=document.getElementById('dir-hint');
+          {% if isolated_preview %}
+          if(input.files.length>1000 || Array.from(input.files).reduce((n,f)=>n+f.size,0)>127*1048576){
+            hint.textContent={% if lang=='en' %}'Choose a smaller folder (up to 1,000 files and 127 MiB).'{% else %}'Daha küçük bir klasör seçin (en fazla 1.000 dosya ve 127 MiB).'{% endif %}; if(btn) btn.disabled=false; return;
+          }
+          {% endif %}
+          const xhr=new XMLHttpRequest();
+          const selectedName=(input.files[0].webkitRelativePath || input.files[0].name).split('/')[0];
+          const title=document.querySelector('#new-scan .card-title'); const originalTitle=title.textContent; title.textContent=selectedName;
+          const resetTitle=()=>{title.textContent=originalTitle;};
+          xhr.upload.onprogress=ev=>{if(ev.lengthComputable) hint.textContent=({% if lang == 'en' %}'Uploading '{% else %}'Aktarılıyor '{% endif %})+{% if lang == 'en' %}Math.round(ev.loaded*100/ev.total)+'% ('{% else %}'%'+Math.round(ev.loaded*100/ev.total)+' ('{% endif %}+(ev.loaded/1048576).toFixed(1)+'/'+(ev.total/1048576).toFixed(1)+' MiB)';};
+          xhr.onload=()=>{if(xhr.status>=200 && xhr.status<400 && xhr.responseURL){hint.textContent={% if lang == 'en' %}'Analysis starting...'{% else %}'Analiz başlatılıyor...'{% endif %}; location.assign(xhr.responseURL);}else{hint.textContent=({% if lang == 'en' %}'Upload failed: '{% else %}'Aktarım başarısız: '{% endif %}) +(xhr.status===413?{% if lang == 'en' %}'preview limit exceeded (128 MiB)'{% else %}'önizleme sınırı aşıldı (128 MiB)'{% endif %}:xhr.status); resetTitle(); if(btn) btn.disabled=false;}};
+          xhr.onerror=()=>{showToast({% if lang == 'en' %}'Upload connection failed'{% else %}'Aktarım bağlantısı başarısız'{% endif %},'danger'); resetTitle(); if(btn) btn.disabled=false;}; xhr.open('POST','/scan-upload'); xhr.send(new FormData(this)); return;
+        }
+        {% if isolated_preview %}
+        e.preventDefault(); showToast({% if lang == 'en' %}'Use Choose folder to attach the Windows project.'{% else %}'Windows projesini eklemek için Klasör seçin düğmesini kullanın.'{% endif %}, 'warning'); return;
+        {% endif %}
+        const btn=this.querySelector('button[type="submit"]'); if(btn) btn.disabled=true; document.querySelector('#new-scan .card-title').textContent=val.replace(/\\/g,'/').replace(/\/$/,'').split('/').pop()||val; document.getElementById('dir-hint').textContent={% if lang == 'en' %}'Starting scan...'{% else %}'Tarama başlatılıyor...'{% endif %}; this.submit(); return;
+      }
+      e.preventDefault();
+      const btn=this.querySelector('button[type="submit"]'), hint=document.getElementById('scan-progress-hint');
+      const en=document.documentElement.lang==='en', lang=en?'en':'tr';
+      const labels={complete:en?'Transfer verified. Preparing scan...':'Aktarım doğrulandı. Tarama hazırlanıyor...',checking:en?'Checking repository metadata...':'Depo bilgileri doğrulanıyor...',downloading:en?'Downloading repository from GitHub...':'Depo GitHub’dan indiriliyor...',transferring:en?'Transferring repository to scanner...':'Depo tarayıcıya aktarılıyor...',verifying:en?'Verifying transferred files...':'Aktarılan dosyalar doğrulanıyor...',analyzing:en?'Analyzing project...':'Proje analiz ediliyor...',scanning:en?'Scanning with selected engines...':'Seçili motorlarla taranıyor...',deduplicating:en?'Combining findings...':'Bulgular birleştiriliyor...',reporting:en?'Generating reports...':'Raporlar oluşturuluyor...'};
+      const mainTitle=document.querySelector('#new-scan .card-title'), initialTitle=mainTitle.textContent;let projectTitle=val; try{const u=new URL(val);projectTitle=u.pathname.split('/').filter(Boolean).slice(0,2).join('/').replace(/\.git$/,'')||val;}catch(_){};
+      let scanId='', elapsedTimer=null, cancelled=false, fetchController=null; const started=performance.now();
+      const render=(stage,extra='')=>{document.querySelector('#new-scan .card-title').textContent=projectTitle;const elapsed=Math.floor((performance.now()-started)/1000);let panel=document.getElementById('github-progress');if(!panel){panel=document.createElement('div');panel.id='github-progress';panel.setAttribute('role','status');panel.className='card card-sm border-primary';hint.replaceChildren(panel);}panel.innerHTML=`<div class="card-body py-3"><h3 class="h3 mb-1" id="github-project-title"></h3><div class="small text-secondary mb-2" id="github-scan-id"></div><div class="d-flex align-items-center gap-2 mb-2"><span class="spinner-border spinner-border-sm text-primary" role="status"><span class="visually-hidden">${en?'Loading':'Yükleniyor'}</span></span><strong>${labels[stage]||stage}</strong></div><div class="small text-secondary mb-2">${en?'Elapsed':'Geçen süre'}: <span id="github-elapsed">${elapsed}s</span> ${extra}</div><div class="progress progress-sm mb-3"><div class="progress-bar progress-bar-indeterminate"></div></div><button type="button" id="github-cancel" class="btn btn-sm btn-outline-danger"><i class="ti ti-player-stop me-1"></i>${en?'Cancel scan':'Taramayı iptal edin'}</button></div>`;document.getElementById('github-project-title').textContent=projectTitle;document.getElementById('github-scan-id').textContent=scanId;document.getElementById('github-cancel')?.addEventListener('click',cancel,{once:true});};
+      const cancel=async()=>{cancelled=true;if(fetchController)fetchController.abort();if(elapsedTimer)clearInterval(elapsedTimer);if(scanId)try{await fetch('/scans/'+scanId+'/cancel',{method:'POST'});}catch(_){}hint.innerHTML='';mainTitle.textContent=initialTitle;showToast(en?'Scan cancelled.':'Tarama iptal edildi.','warning');if(btn)btn.disabled=false;};
+      try{
+        if(btn)btn.disabled=true;render('checking');elapsedTimer=setInterval(()=>{const n=document.getElementById('github-elapsed');if(n)n.textContent=Math.floor((performance.now()-started)/1000)+'s';},500);
+        const ir=await fetch('/scan-init',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams({source:val,lang})});const init=await ir.json().catch(()=>({}));if(!ir.ok)throw new Error(typeof init.detail==='string'?init.detail:('HTTP '+ir.status));scanId=init.scan_id;projectTitle=init.project||projectTitle;render('checking');if(cancelled){fetch('/scans/'+scanId+'/cancel',{method:'POST'}).catch(()=>{});return;}
+        const fr=await fetch('/api/github/fetch',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({url:val,scan_id:scanId})});const fetchStart=await fr.json().catch(()=>({}));if(!fr.ok)throw new Error(typeof fetchStart.detail==='string'?fetchStart.detail:('HTTP '+fr.status));if(cancelled){fetch('/scans/'+scanId+'/cancel',{method:'POST'}).catch(()=>{});return;}
+        let data=null;const deadline=performance.now()+180000;
+        while(!cancelled){
+          if(performance.now()>deadline)throw new Error(en?'Repository transfer timed out.':'Depo aktarımı zaman aşımına uğradı.');
+          fetchController=new AbortController();
+          const sr=await fetch('/api/github/fetch/status?scan_id='+encodeURIComponent(scanId),{signal:fetchController.signal});if(!sr.ok)throw new Error('HTTP '+sr.status);const st=await sr.json();if(cancelled)return;
+          if(st.status==='failed')throw new Error(st.error||(en?'Repository transfer failed.':'Depo aktarımı başarısız.'));
+          if(st.status==='cancelled')return;
+          if(labels[st.stage]){const stage=st.stage==='complete'?'verifying':st.stage;render(stage,st.files?`(${st.files} ${en?'files':'dosya'}, ${(st.bytes/1048576).toFixed(1)} MiB)`:'');}
+          if(st.status==='done'&&st.workspace&&st.verified===true){data=st;break;}
+          await new Promise(res=>setTimeout(res,300));
+        }
+        if(cancelled||!data)return;
+        if(elapsedTimer)clearInterval(elapsedTimer);render('analyzing');src.value=data.workspace;this.action='/scan';this.enctype='application/x-www-form-urlencoded';const f=document.createElement('input');f.type='hidden';f.name='scan_id';f.value=scanId;this.appendChild(f);this.submit();
+      }catch(err){if(cancelled)return;if(elapsedTimer)clearInterval(elapsedTimer);hint.replaceChildren();const gp=document.getElementById('github-progress');if(gp)gp.remove();const pw=document.getElementById('scan-progress-wrap')||document.getElementById('scan-progress');if(pw)pw.classList.add('hidden','d-none');const pb=document.querySelector('.progress-bar-indeterminate');if(pb)pb.classList.remove('progress-bar-indeterminate');showToast((en?'GitHub error: ':'GitHub hatası: ')+err.message,'danger');mainTitle.textContent=initialTitle;if(scanId)try{await fetch('/scans/'+scanId+'/cancel',{method:'POST'});}catch(_){}if(btn)btn.disabled=false;}
+    });
+    function filterHistory(q){q=(q||'').toLowerCase();document.querySelectorAll('#scan-history-table tbody tr').forEach(r=>{r.dataset.filtered=r.textContent.toLowerCase().includes(q)?'':'1';});histPage=1;renderHistPage();}
+    async function delScan(id){if(!await scannerConfirm({% if lang == 'en' %}'Delete this scan record?'{% else %}'Bu tarama kaydı silinsin mi?'{% endif %})) return;const r=await fetch('/scans/'+id+'/delete',{method:'POST'});if(r.ok) location.reload();}
+    function rescan(src){const input=document.getElementById('dir-input');input.value='';pickDir(input);setMode(/^https:\/\/github\.com\//i.test(src)?'gh':'local');document.getElementById('source').value=src;location.hash='#new-scan';showView('new-scan');document.getElementById('source').focus();}
+    let histPage=1;const histPer=10;
+    function renderHistPage(){const all=Array.from(document.querySelectorAll('#scan-history-table tbody tr'));const rows=all.filter(r=>!r.dataset.filtered);const maxP=Math.max(1,Math.ceil(rows.length/histPer));histPage=Math.min(Math.max(1,histPage),maxP);all.forEach(r=>r.style.display='none');rows.forEach((r,i)=>{r.style.display=(i>=(histPage-1)*histPer&&i<histPage*histPer)?'':'none';});const el=document.getElementById('hist-page-info');if(el)el.textContent=histPage+'/'+maxP;}
+    function showView(id){
+      ['new-scan','scan-history','engines','settings','engine-settings'].forEach(v=>{
+        const el=document.getElementById(v);
+        if(el) el.classList.toggle('hidden', v!==id);
+      });
+      document.getElementById('engine-settings-link').classList.toggle('hidden',id!=='settings');
+      if(id==='engine-settings'&&window.refreshEngineState)window.refreshEngineState();
+      document.querySelectorAll('nav.menu a[data-view]').forEach(a=>{
+        a.classList.toggle('active', a.dataset.view===(id==='engine-settings'?'settings':id));
+      });
+    }
+    async function saveSettings(e){
+      e.preventDefault();const en=document.documentElement.lang==='en';const st=document.getElementById('settings-status');
+      const data=new URLSearchParams();
+      data.set('default_language',document.getElementById('set-language').value);
+      data.set('default_theme',document.getElementById('set-theme').value);
+      data.set('default_profile',document.getElementById('set-profile').value);
+      data.set('default_report_language',document.getElementById('set-report-language').value);
+      data.set('timezone',document.getElementById('set-timezone').value.trim());
+      data.set('optional_engines_default',document.getElementById('set-optional').checked?'true':'false');
+      data.set('auto_update_check',document.getElementById('set-auto').checked?'true':'false');
+      data.set('stale_data_warnings',document.getElementById('set-stale').checked?'true':'false');
+      st.textContent=en?'Saving…':'Kaydediliyor…';
+      try{const r=await fetch('/api/settings',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:data});const j=await r.json();if(!r.ok)throw Error(typeof j.detail==='string'?j.detail:JSON.stringify(j.detail||r.status));st.textContent=en?'Saved. Reloading…':'Kaydedildi. Yeniden yükleniyor…';showToast(en?'Settings saved.':'Ayarlar kaydedildi.','success');setTimeout(()=>{location.href='/';},450);}catch(err){st.textContent=(en?'Invalid settings: ':'Geçersiz ayar: ')+err.message;showToast((en?'Settings could not be saved: ':'Ayarlar kaydedilemedi: ')+err.message,'danger');}
+    }
+    async function resetSettings(){
+      const en=document.documentElement.lang==='en';if(!await scannerConfirm(en?'Restore all settings to defaults?':'Tüm ayarlar varsayılanlara döndürülsün mü?'))return;
+      try{const r=await fetch('/api/settings/reset',{method:'POST'});if(!r.ok)throw Error(r.status);location.href='/';}catch(err){showToast((en?'Reset failed: ':'Sıfırlama başarısız: ')+err.message,'danger');}
+    }
+    document.querySelector('input[name="enable_optional"]')?.addEventListener('change',resetDataRisk);
+    document.querySelectorAll('#custom-box input[name="custom_tools"]').forEach(c=>c.addEventListener('change',resetDataRisk));
+    showView((location.hash||'').replace('#','')||'new-scan');
+  </script><script src="/static/engine-admin.js"></script>
+{% endblock %}

@@ -1,0 +1,7 @@
+SecureOrNot? bundled safe Nuclei template
+=========================================
+The bundled local-safe YAML template is project-authored for the isolated
+loopback test fixture and is covered by the SecureOrNot MIT license in this
+directory. Nuclei itself is MIT licensed; see licenses/engines/nuclei/LICENSE.md.
+Upstream nuclei-templates is separately licensed under MIT and is not bundled
+beyond this locally authored template.

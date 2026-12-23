@@ -1,0 +1,37 @@
+<section id="engine-settings" class="view-section hidden">
+<div class="card mb-3"><div class="card-header py-2"><div><h2 class="card-title">{% if lang=='en' %}Security Engine Management{% else %}Güvenlik Motoru Yönetimi{% endif %}</h2><div class="text-secondary small">{% if lang=='en' %}Offline-first, manual installation, verified updates only. Engine version updates and rules/database updates are separate operations.{% else %}Çevrimdışı öncelikli, manuel kurulum, yalnızca doğrulanmış güncellemeler. Motor sürümü güncellemesi ile kural/veritabanı güncellemesi ayrı işlemlerdir.{% endif %}</div></div><button class="btn btn-sm ms-auto" type="button" onclick="showView('settings')">{% if lang=='en' %}Settings{% else %}Ayarlar{% endif %}</button></div>
+<div class="card-body py-2">
+<div class="d-flex flex-wrap align-items-center gap-2 mb-2">
+<button type="button" class="btn btn-sm btn-primary" id="check-engines">{% if lang=='en' %}Check updates{% else %}Güncellemeleri kontrol edin{% endif %}</button>
+<button type="button" class="btn btn-sm btn-outline-primary" id="bulk-engines" disabled>{% if lang=='en' %}Update selected{% else %}Seçilenleri güncelleyin{% endif %}</button>
+<button type="button" class="btn btn-sm btn-outline-secondary" id="clear-engines" disabled>{% if lang=='en' %}Clear selection{% else %}Seçimi temizleyin{% endif %}</button>
+<button type="button" class="btn btn-sm btn-outline-danger d-none" id="stop-engine-queue">{% if lang=='en' %}Stop after current update{% else %}Geçerli işlemden sonra durdurun{% endif %}</button>
+<label class="form-check form-switch ms-2 mb-0"><input id="auto-engines" class="form-check-input" type="checkbox"><span class="form-check-label small">{% if lang=='en' %}Daily automatic check (when app is open){% else %}Günlük otomatik kontrol (uygulama açıkken){% endif %}</span></label>
+</div>
+<div id="engine-update-status" role="status" aria-live="polite" class="alert alert-info py-2 mb-2 small">{% if lang=='en' %}Waiting for manual action. Updates are blocked during scans.{% else %}Manuel işlem bekleniyor. Tarama sırasında güncelleme engellenir.{% endif %}</div>
+<div class="d-flex flex-wrap gap-3 small text-secondary mb-2"><span id="engine-admin-home-status"></span><span id="engine-check-time"></span><span id="engine-selection-status" class="fw-semibold"></span></div>
+<div class="table-responsive"><table class="table table-sm table-vcenter card-table engine-admin-table"><thead><tr>
+<th class="col-check"><input id="select-all-engines" type="checkbox" class="form-check-input" aria-label="{% if lang=='en' %}Select all selectable engines{% else %}Seçilebilir tüm motorları seçin{% endif %}"></th>
+<th>{% if lang=='en' %}Engine{% else %}Motor{% endif %}</th>
+<th>{% if lang=='en' %}Type{% else %}Tür{% endif %}</th>
+<th>{% if lang=='en' %}Installed / Latest{% else %}Kurulu / Son{% endif %}</th>
+<th>{% if lang=='en' %}Data freshness{% else %}Veri güncelliği{% endif %}</th>
+<th>{% if lang=='en' %}Update / status{% else %}Güncelleme / durum{% endif %}</th>
+<th>{% if lang=='en' %}Actions{% else %}İşlemler{% endif %}</th>
+</tr></thead><tbody id="engine-admin-table"></tbody></table></div>
+</div></div>
+<div class="card"><div class="card-header py-2"><h3 class="card-title">{% if lang=='en' %}Import independently verified offline package{% else %}Bağımsız doğrulanmış çevrimdışı paketi içe aktarın{% endif %}</h3></div><div class="card-body">
+<form id="engine-import" enctype="multipart/form-data"><div class="row g-2">
+<div class="col-6 col-md-3"><label class="form-label small" for="engine-import-id">{% if lang=='en' %}Engine{% else %}Motor{% endif %}</label><select id="engine-import-id" name="id" class="form-select form-select-sm">{% for id, e in engine_state.engines.items() %}<option value="{{ id }}">{{ e.display_name }}</option>{% endfor %}</select></div>
+<div class="col-6 col-md-3"><label class="form-label small" for="engine-import-kind">{% if lang=='en' %}Package type{% else %}Paket türü{% endif %}</label><select id="engine-import-kind" name="kind" class="form-select form-select-sm">
+<option value="native">{% if lang=='en' %}Native engine release archive{% else %}Yerel motor sürüm arşivi{% endif %}</option>
+<option value="python">{% if lang=='en' %}Verified prepared package (Python / Node / Java){% else %}Doğrulanmış hazır paket (Python / Node / Java){% endif %}</option>
+<option value="prepared">{% if lang=='en' %}Prepared native package (Cppcheck){% else %}Hazır yerel paket (Cppcheck){% endif %}</option>
+<option value="data">{% if lang=='en' %}Verified rules / database ZIP{% else %}Doğrulanmış kural / veritabanı ZIP paketi{% endif %}</option>
+</select></div>
+<div class="col-6 col-md-2"><label class="form-label small" for="engine-import-version">{% if lang=='en' %}Release version{% else %}Sürüm{% endif %}</label><input id="engine-import-version" name="version" class="form-control form-control-sm" placeholder="8.30.1"></div>
+<div class="col-6 col-md-4"><label class="form-label small" for="engine-import-sha256">SHA-256</label><input id="engine-import-sha256" name="sha256" class="form-control form-control-sm" pattern="[a-fA-F0-9]{64}" required></div>
+<div class="col-12"><label class="form-label small" for="engine-import-file">{% if lang=='en' %}Official or prepared offline archive{% else %}Resmî veya hazırlanmış çevrimdışı arşiv{% endif %}</label><input id="engine-import-file" type="file" name="file" class="form-control form-control-sm" required></div>
+</div><p class="text-secondary small mt-2 mb-2">{% if lang=='en' %}Use only a digest verified independently from the official publisher or an approved offline build. The archive's own hash does not establish provenance. Do not import unknown executables.{% else %}Yalnızca resmî yayıncıdan veya onaylı çevrimdışı hazırlıktan bağımsız doğruladığınız özeti girin. Paketin kendi içindeki hash kaynağı doğrulamaz. Bilinmeyen çalıştırılabilir dosyaları içe aktarmayın.{% endif %}</p>
+<button type="submit" class="btn btn-sm btn-outline-primary">{% if lang=='en' %}Verify and install{% else %}Doğrulayın ve kurun{% endif %}</button></form></div></div>
+</section>

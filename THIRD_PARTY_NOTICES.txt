@@ -1,0 +1,182 @@
+SecureOrNot? 1.1.0-win-native — Third-Party Notices / Üçüncü Parti Bildirimleri
+================================================================================
+This file summarizes third-party components bundled with SecureOrNot?.
+Complete verbatim license/NOTICE texts are under licenses/ (index: licenses/INDEX.json).
+All components are installed from official upstream sources and verified during release acceptance.
+Bu dosya SecureOrNot? ile paketlenen üçüncü parti bileşenleri özetler.
+Tam ve kısaltılmamış lisans/NOTICE metinleri licenses/ altındadır (dizin: licenses/INDEX.json).
+
+0) Proje lisansı kapsamı / Project license scope
+------------------------------------------------
+- SecureOrNot? özgün kodu MIT lisanslıdır: LICENSE (kaynak SOURCE/LICENSE). LICENSE yalnızca
+  SecureOrNot? özgün kodunu kapsar; üçüncü parti bileşenleri kapsamaz. Ayrıntı: NOTICE.txt,
+  CORRESPONDING_SOURCE_OFFER.txt, SOURCE_MANIFEST.json ve licenses/INDEX.json.
+
+1) Güvenlik motorları / Security engines (21/21)
+-----------------------------------------------------------------------
+- Gitleaks (gitleaks) 8.30.1 — MIT — lisans: licenses/engines/gitleaks/LICENSE — kaynak: https://github.com/gitleaks/gitleaks (v8.30.1)
+- Trivy (trivy) 0.77.0 — Apache-2.0 — lisans: licenses/engines/trivy/LICENSE, licenses/engines/trivy/NOTICE — kaynak: https://github.com/aquasecurity/trivy (v0.77.0)
+- Bandit (bandit) 1.9.4 — Apache-2.0 — lisans: licenses/engines/bandit/LICENSE — kaynak: https://github.com/PyCQA/bandit (1.9.4)
+- Semgrep CE (semgrep) 1.190.0 — LGPL-2.1-or-later — lisans: licenses/engines/semgrep/LICENSE — kaynak: https://github.com/semgrep/semgrep (v1.190.0)
+- Wapiti (wapiti) 3.3.8 — GPL-2.0-only — lisans: licenses/engines/wapiti/LICENSE — kaynak: https://github.com/wapiti-scanner/wapiti (3.3.8)
+- OWASP ZAP (zap) 2.17.1 — Apache-2.0 — lisans: licenses/engines/zap/ApacheLicense-2.0.txt, licenses/engines/zap/RSyntaxTextArea.License.txt, licenses/engines/zap/TheClarifiedArtisticLicense.htm, licenses/engines/zap/TheClarifiedArtisticLicense.rtf — kaynak: https://github.com/zaproxy/zaproxy (v2.17.1)
+- pip-audit (pip_audit) 2.10.1 — Apache-2.0 — lisans: licenses/engines/pip_audit/LICENSE — kaynak: https://github.com/pypa/pip-audit (v2.10.1)
+- Nuclei (nuclei) 3.11.1 — MIT — lisans: licenses/engines/nuclei/LICENSE.md — kaynak: https://github.com/projectdiscovery/nuclei (v3.11.1)
+- OSV-Scanner (osv) 2.8.0 — Apache-2.0 — lisans: licenses/engines/osv/LICENSE — kaynak: https://github.com/google/osv-scanner (v2.8.0)
+- Syft (syft) 1.58.0 — Apache-2.0 — lisans: licenses/engines/syft/LICENSE — kaynak: https://github.com/anchore/syft (v1.58.0)
+- Zizmor (zizmor) 1.33.1 — MIT — lisans: licenses/engines/zizmor/LICENSE — kaynak: https://github.com/zizmorcore/zizmor (v1.33.1)
+- Hadolint (hadolint) 2.17.0 — GPL-3.0-only — lisans: licenses/engines/hadolint/LICENSE — kaynak: https://github.com/hadolint/hadolint (v2.17.0)
+- ShellCheck (shellcheck) 0.12.0 — GPL-3.0-or-later — lisans: licenses/engines/shellcheck/LICENSE — kaynak: https://github.com/koalaman/shellcheck (v0.12.0)
+- Retire.js (retire) 6.1.3 — Apache-2.0 — lisans: licenses/engines/retire/LICENSE.md, licenses/engines/retire/NOTICE.md — kaynak: https://github.com/RetireJS/retire.js (6.1.3)
+- Checkov (checkov) 3.4.15 — Apache-2.0 — lisans: licenses/engines/checkov/LICENSE — kaynak: https://github.com/bridgecrewio/checkov (3.4.15)
+- actionlint (actionlint) 1.7.12 — MIT — lisans: licenses/engines/actionlint/LICENSE.txt — kaynak: https://github.com/rhysd/actionlint (v1.7.12)
+- Cppcheck (cppcheck) 2.23.0 — GPL-3.0-or-later — lisans: licenses/engines/cppcheck/GPLv3.txt, licenses/engines/cppcheck/authors.txt, licenses/engines/cppcheck/picojson-license.txt, licenses/engines/cppcheck/simplecpp-license.txt, licenses/engines/cppcheck/tinyxml2-license.txt — kaynak: https://github.com/danmar/cppcheck (2.23.0)
+- SSLyze (sslyze) 7.0.1 — AGPL-3.0-only — lisans: licenses/engines/sslyze/LICENSE.txt — kaynak: https://github.com/nabla-c0d3/sslyze (7.0.1)
+- Flawfinder (flawfinder) 2.0.20 — GPL-2.0-or-later — lisans: licenses/engines/flawfinder/COPYING — kaynak: https://github.com/david-a-wheeler/flawfinder (2.0.20)
+- gosec (gosec) 2.30.0 — Apache-2.0 — lisans: licenses/engines/gosec/LICENSE.txt — kaynak: https://github.com/securego/gosec (v2.30.0)
+- Foxguard (foxguard) 0.15.0 — Apache-2.0 — lisans: licenses/engines/foxguard/LICENSE, licenses/engines/foxguard/THIRD-PARTY-LICENSES.md — kaynak: https://github.com/0sec-labs/foxguard (foxguard-v0.15.0)
+
+2) Masaüstü kabuğu ve uygulama bağımlılıkları / Desktop shell and application dependencies (desktop-shell)
+---------------------------------------------------------------------------------------------
+- annotated_types 0.8.0 — lisans: licenses/runtimes/python314/site-packages/annotated_types-0.8.0/LICENSE
+- anyio 4.16.0 — lisans: licenses/runtimes/python314/site-packages/anyio-4.16.0/LICENSE
+- bottle 0.13.5 — lisans: licenses/runtimes/python314/site-packages/bottle-0.13.5/LICENSE
+- certifi 2026.11.20 — lisans: licenses/runtimes/python314/site-packages/certifi-2026.11.20/LICENSE
+- cffi 2.1.1 — lisans: licenses/runtimes/python314/site-packages/cffi-2.1.1/LICENSE
+- click 8.5.1 — lisans: licenses/runtimes/python314/site-packages/click-8.5.1/LICENSE.txt
+- clr_loader 0.3.1 — lisans: licenses/runtimes/python314/site-packages/clr_loader-0.3.1/LICENSE
+- colorama 0.4.6 — lisans: licenses/runtimes/python314/site-packages/colorama-0.4.6/LICENSE.txt
+- fastapi 0.168.3 — lisans: licenses/runtimes/python314/site-packages/fastapi-0.168.3/LICENSE
+- h11 0.16.0 — lisans: licenses/runtimes/python314/site-packages/h11-0.16.0/LICENSE.txt
+- httpcore 1.0.9 — lisans: licenses/runtimes/python314/site-packages/httpcore-1.0.9/LICENSE.md
+- httpx 0.29.0 — lisans: licenses/runtimes/python314/site-packages/httpx-0.29.0/LICENSE.md
+- idna 3.22 — lisans: licenses/runtimes/python314/site-packages/idna-3.22/LICENSE.md
+- iniconfig 2.3.1 — lisans: licenses/runtimes/python314/site-packages/iniconfig-2.3.1/LICENSE
+- jinja2 3.1.6 — lisans: licenses/runtimes/python314/site-packages/jinja2-3.1.6/LICENSE.txt
+- markupsafe 3.0.4 — lisans: licenses/runtimes/python314/site-packages/markupsafe-3.0.4/LICENSE.txt
+- opentelemetry_api 1.46.2 — lisans: licenses/runtimes/python314/site-packages/opentelemetry_api-1.46.2/LICENSE
+- packaging 26.4 — lisans: licenses/runtimes/python314/site-packages/packaging-26.4/LICENSE
+- pip 26.3 — lisans: licenses/runtimes/python314/site-packages/pip-26.3/LICENSE.txt
+- pluggy 1.7.0 — lisans: licenses/runtimes/python314/site-packages/pluggy-1.7.0/LICENSE
+- pycparser 3.12 — lisans: licenses/runtimes/python314/site-packages/pycparser-3.12/LICENSE
+- pydantic 2.14.4 — lisans: licenses/runtimes/python314/site-packages/pydantic-2.14.4/LICENSE
+- pydantic_core 2.50.5 — lisans: licenses/runtimes/python314/site-packages/pydantic_core-2.50.5/LICENSE
+- pygments 2.21.1 — lisans: licenses/runtimes/python314/site-packages/pygments-2.21.1/LICENSE
+- pyinstaller 6.22.3 — lisans: licenses/runtimes/python314/site-packages/pyinstaller-6.22.3/COPYING.txt
+- pyinstaller_hooks_contrib 2026.11 — lisans: licenses/runtimes/python314/site-packages/pyinstaller_hooks_contrib-2026.11/LICENSE
+- pytest 9.2.0 — lisans: licenses/runtimes/python314/site-packages/pytest-9.2.0/LICENSE
+- python_multipart 0.0.37 — lisans: licenses/runtimes/python314/site-packages/python_multipart-0.0.37/LICENSE.txt
+- pythonnet 3.2.1 — lisans: licenses/runtimes/python314/site-packages/pythonnet-3.2.1/LICENSE
+- pywebview 6.2.1 — lisans: licenses/runtimes/python314/site-packages/pywebview-6.2.1/LICENSE
+- setuptools 84.2.1 — lisans: licenses/runtimes/python314/site-packages/setuptools-84.2.1/LICENSE
+- starlette 1.11.0 — lisans: licenses/runtimes/python314/site-packages/starlette-1.11.0/LICENSE.md
+- typing_extensions 4.16.0 — lisans: licenses/runtimes/python314/site-packages/typing_extensions-4.16.0/LICENSE
+- tzdata 2026.6 — lisans: licenses/runtimes/python314/site-packages/tzdata-2026.6/LICENSE
+- uvicorn 0.58.0 — lisans: licenses/runtimes/python314/site-packages/uvicorn-0.58.0/LICENSE.md
+  (Tüm 3.14 paket lisansları ve gömülü pip lisansları: licenses/runtimes/python314/site-packages/...)
+- PyInstaller 6.22.3 bootloader + hooks — GPL-2.0-or-later WITH bootloader exception — lisans: licenses/desktop/pyinstaller/COPYING.txt
+- Inno Setup 7.1.1 (kurulum derleyicisi) — Inno Setup License (ticari kullanım için ayrı lisans gerekir; bkz. bölüm 8).
+
+3) Özel çalışma zamanları / Private runtimes
+-----------------------------------------------
+- CPython 3.14.11 (Windows x64) — PSF-2.0 — lisans: licenses/runtimes/python314/LICENSE.txt
+- CPython 3.13.17 (Windows x64, izole motor venv'leri) — PSF-2.0 — lisans: licenses/runtimes/python313/LICENSE.txt
+- Node.js 26.15.1 LTS (Windows x64) — MIT + gömülü üçüncü parti lisanslar — lisans: licenses/runtimes/node/LICENSE
+- Eclipse Temurin JRE 21.0.13.1+2 — GPL-2.0-only WITH Classpath-exception-2.0 — lisans: licenses/runtimes/jre/NOTICE, licenses/runtimes/jre/legal/java.base/LICENSE, licenses/runtimes/jre/legal/java.base/ADDITIONAL_LICENSE_INFO
+- Go 1.27.5 (windows-amd64, gosec için) — BSD-3-Clause — lisans: licenses/runtimes/go1.27.5/LICENSE, licenses/runtimes/go1.27.5/PATENTS
+
+4) PDF runtime (runtime\pdf) (pdf-runtime)
+--------------------------------
+- WeasyPrint 70.0 — BSD-3-Clause — lisans: licenses/pdf/weasyprint/LICENSE, licenses/runtimes/pdf/python/weasyprint-70.0/LICENSE
+- brotli 1.2.1 — lisans: licenses/runtimes/pdf/python/brotli-1.2.1/LICENSE
+- cffi 2.1.1 — lisans: licenses/runtimes/pdf/python/cffi-2.1.1/LICENSE
+- cssselect2 0.10.1 — lisans: licenses/runtimes/pdf/python/cssselect2-0.10.1/LICENSE
+- fonttools 4.69.1 — lisans: licenses/runtimes/pdf/python/fonttools-4.69.1/LICENSE
+- pillow 13.0.0 — lisans: licenses/runtimes/pdf/python/pillow-13.0.0/LICENSE
+- pycparser 3.12 — lisans: licenses/runtimes/pdf/python/pycparser-3.12/LICENSE
+- pydyf 0.13.0 — lisans: licenses/runtimes/pdf/python/pydyf-0.13.0/LICENSE
+- pyphen 0.19.0 — lisans: licenses/runtimes/pdf/python/pyphen-0.19.0/LICENSE
+- tinycss2 1.5.1 — lisans: licenses/runtimes/pdf/python/tinycss2-1.5.1/LICENSE
+- tinyhtml5 2.1.0 — lisans: licenses/runtimes/pdf/python/tinyhtml5-2.1.0/LICENSE
+- weasyprint 70.0 — lisans: licenses/runtimes/pdf/python/weasyprint-70.0/LICENSE
+- webencodings 0.6.1 — lisans: licenses/runtimes/pdf/python/webencodings-0.6.1/LICENSE
+- zopfli 0.4.3 — lisans: licenses/runtimes/pdf/python/zopfli-0.4.3/COPYING
+- pip 26.3 (PDF venv içinde) — MIT + gömülü lisanslar — lisans: licenses/runtimes/pdf/python/pip-26.3/LICENSE.txt
+- DejaVu fonts 2.37 — Bitstream Vera Fonts License + Arev Fonts License — lisans: licenses/runtimes/pdf/fonts/DejaVu-LICENSE.txt
+
+5) MSYS2 UCRT64 yerel kütüphaneleri / native libraries (37 paket)
+-----------------------------------------------------------------------------------
+Kaynak arşivleri SOURCE_MANIFEST.json içindeki tam URL'lerdedir; her satırdaki lisans dosyası
+licenses/ altında birebir mevcuttur (kaynak: runtime\pdf\licenses).
+- mingw-w64-ucrt-x86_64-brotli 1.2.1-2 — MIT — lisans: licenses/runtimes/pdf/msys2/brotli/brotli/LICENSE — kaynak: https://repo.msys2.org/mingw/sources/mingw-w64-brotli-1.2.1-2.src.tar.zst
+- mingw-w64-ucrt-x86_64-bzip2 1.0.8-4 — bzip2-1.0.6 — lisans: licenses/runtimes/pdf/msys2/bzip2/bzip2/LICENSE — kaynak: https://repo.msys2.org/mingw/sources/mingw-w64-bzip2-1.0.8-4.src.tar.zst
+- mingw-w64-ucrt-x86_64-cairo 1.18.6-2 — LGPL-2.1-or-later OR MPL-1.1 — lisans: licenses/runtimes/pdf/msys2/cairo/cairo/COPYING — kaynak: https://repo.msys2.org/mingw/sources/mingw-w64-cairo-1.18.6-2.src.tar.zst
+- mingw-w64-ucrt-x86_64-cc-libs 16.2.0-7 — GPL-3.0-or-later WITH GCC-exception-3.1 AND GFDL-1.3-or-later — lisans: licenses/runtimes/pdf/msys2/cc-libs/cc-libs/COPYING3 — kaynak: https://repo.msys2.org/mingw/sources/mingw-w64-gcc-16.2.0-7.src.tar.zst
+- mingw-w64-ucrt-x86_64-expat 2.11.0-1 — MIT — lisans: licenses/runtimes/pdf/msys2/expat/expat/COPYING — kaynak: https://repo.msys2.org/mingw/sources/mingw-w64-expat-2.11.0-1.src.tar.zst
+- mingw-w64-ucrt-x86_64-fontconfig 2.18.4-1 — MIT — lisans: licenses/runtimes/pdf/msys2/fontconfig/fontconfig/COPYING — kaynak: https://repo.msys2.org/mingw/sources/mingw-w64-fontconfig-2.18.4-1.src.tar.zst
+- mingw-w64-ucrt-x86_64-freetype 2.15.0-1 — GPL-2.0-or-later OR FTL — lisans: licenses/runtimes/pdf/msys2/freetype/freetype/FTL.TXT — kaynak: https://repo.msys2.org/mingw/sources/mingw-w64-freetype-2.15.0-1.src.tar.zst
+- mingw-w64-ucrt-x86_64-fribidi 1.0.18-1 — LGPL-2.1-or-later — lisans: licenses/runtimes/pdf/msys2/fribidi/fribidi/COPYING — kaynak: https://repo.msys2.org/mingw/sources/mingw-w64-fribidi-1.0.18-1.src.tar.zst
+- mingw-w64-ucrt-x86_64-gdk-pixbuf2 2.44.8-1 — LGPL-2.1-or-later — lisans: licenses/runtimes/pdf/msys2/gdk-pixbuf2/gdk-pixbuf2/COPYING — kaynak: https://repo.msys2.org/mingw/sources/mingw-w64-gdk-pixbuf2-2.44.8-1.src.tar.zst
+- mingw-w64-ucrt-x86_64-gettext-runtime 1.0-1 — GPL-3.0-or-later AND LGPL-2.1-or-later — lisans: licenses/runtimes/pdf/msys2/gettext-runtime/gettext-runtime/COPYING — kaynak: https://repo.msys2.org/mingw/sources/mingw-w64-gettext-1.0-1.src.tar.zst
+- mingw-w64-ucrt-x86_64-giflib 6.1.3-2 — MIT — lisans: licenses/runtimes/pdf/msys2/giflib/COPYING — kaynak: https://repo.msys2.org/mingw/sources/mingw-w64-giflib-6.1.3-2.src.tar.zst
+- mingw-w64-ucrt-x86_64-glib2 2.90.3-1 — LGPL-2.1-or-later — lisans: licenses/runtimes/pdf/msys2/glib2/glib2/COPYING — kaynak: https://repo.msys2.org/mingw/sources/mingw-w64-glib2-2.90.3-1.src.tar.zst
+- mingw-w64-ucrt-x86_64-graphite2 1.3.15-1 — LGPL-2.1-or-later — lisans: licenses/runtimes/pdf/msys2/graphite2/graphite2/COPYING — kaynak: https://repo.msys2.org/mingw/sources/mingw-w64-graphite2-1.3.15-1.src.tar.zst
+- mingw-w64-ucrt-x86_64-harfbuzz 15.2.0-2 — MIT — lisans: licenses/runtimes/pdf/msys2/harfbuzz/harfbuzz/COPYING — kaynak: https://repo.msys2.org/mingw/sources/mingw-w64-harfbuzz-15.2.0-2.src.tar.zst
+- mingw-w64-ucrt-x86_64-jbigkit 2.2-1 — GPL-2.0-only — lisans: licenses/runtimes/pdf/msys2/jbigkit/jbigkit/COPYING — kaynak: https://repo.msys2.org/mingw/sources/mingw-w64-jbigkit-2.2-1.src.tar.zst
+- mingw-w64-ucrt-x86_64-lerc 4.3.1-1 — Apache-2.0 — lisans: licenses/runtimes/pdf/msys2/lerc/lerc/LICENSE — kaynak: https://repo.msys2.org/mingw/sources/mingw-w64-lerc-4.3.1-1.src.tar.zst
+- mingw-w64-ucrt-x86_64-libdatrie 0.2.14-1 — LGPL-2.1-or-later — lisans: licenses/runtimes/pdf/msys2/libdatrie/libdatrie/COPYING — kaynak: https://repo.msys2.org/mingw/sources/mingw-w64-libdatrie-0.2.14-1.src.tar.zst
+- mingw-w64-ucrt-x86_64-libdeflate 1.27-1 — MIT — lisans: licenses/runtimes/pdf/msys2/libdeflate/libdeflate/COPYING — kaynak: https://repo.msys2.org/mingw/sources/mingw-w64-libdeflate-1.27-1.src.tar.zst
+- mingw-w64-ucrt-x86_64-libffi 3.8.3-1 — MIT — lisans: licenses/runtimes/pdf/msys2/libffi/libffi/LICENSE — kaynak: https://repo.msys2.org/mingw/sources/mingw-w64-libffi-3.8.3-1.src.tar.zst
+- mingw-w64-ucrt-x86_64-libgcc 16.2.0-7 — GPL-3.0-or-later WITH GCC-exception-3.1 AND GFDL-1.3-or-later — lisans: licenses/runtimes/pdf/msys2/libgcc/libgcc/COPYING.RUNTIME — kaynak: https://repo.msys2.org/mingw/sources/mingw-w64-gcc-16.2.0-7.src.tar.zst
+- mingw-w64-ucrt-x86_64-libiconv 1.19.1-1 — LGPL-2.1-or-later — lisans: licenses/runtimes/pdf/msys2/libiconv/libiconv/COPYING — kaynak: https://repo.msys2.org/mingw/sources/mingw-w64-libiconv-1.19.1-1.src.tar.zst
+- mingw-w64-ucrt-x86_64-libjpeg-turbo 3.2.2-1 — BSD-3-Clause — lisans: licenses/runtimes/pdf/msys2/libjpeg-turbo/libjpeg-turbo/LICENSE.md — kaynak: https://repo.msys2.org/mingw/sources/mingw-w64-libjpeg-turbo-3.2.2-1.src.tar.zst
+- mingw-w64-ucrt-x86_64-libpng 1.6.59-2 — libpng-2.0 — lisans: licenses/runtimes/pdf/msys2/libpng/libpng/LICENSE — kaynak: https://repo.msys2.org/mingw/sources/mingw-w64-libpng-1.6.59-2.src.tar.zst
+- mingw-w64-ucrt-x86_64-libstdc++ 16.2.0-7 — GPL-3.0-or-later WITH GCC-exception-3.1 AND GFDL-1.3-or-later — lisans: licenses/runtimes/pdf/msys2/libstdc++/libstdc++/COPYING.RUNTIME — kaynak: https://repo.msys2.org/mingw/sources/mingw-w64-gcc-16.2.0-7.src.tar.zst
+- mingw-w64-ucrt-x86_64-libthai 0.1.30-1 — LGPL-2.1-or-later — lisans: licenses/runtimes/pdf/msys2/libthai/libthai/COPYING — kaynak: https://repo.msys2.org/mingw/sources/mingw-w64-libthai-0.1.30-1.src.tar.zst
+- mingw-w64-ucrt-x86_64-libtiff 4.7.2-2 — MIT — lisans: licenses/runtimes/pdf/msys2/libtiff/libtiff/LICENSE.md — kaynak: https://repo.msys2.org/mingw/sources/mingw-w64-libtiff-4.7.2-2.src.tar.zst
+- mingw-w64-ucrt-x86_64-libwebp 1.6.0-1 — BSD-3-Clause — lisans: licenses/runtimes/pdf/msys2/libwebp/libwebp/COPYING — kaynak: https://repo.msys2.org/mingw/sources/mingw-w64-libwebp-1.6.0-1.src.tar.zst
+- mingw-w64-ucrt-x86_64-libwinpthread 14.0.0.r777.g38da246f8-2 — MIT AND BSD-3-Clause — lisans: licenses/runtimes/pdf/msys2/libwinpthread/libwinpthread/COPYING — kaynak: https://repo.msys2.org/mingw/sources/mingw-w64-winpthreads-14.0.0.r777.g38da246f8-2.src.tar.zst
+- mingw-w64-ucrt-x86_64-lzo2 2.10-3 — GPL-2.0-or-later — lisans: licenses/runtimes/pdf/msys2/lzo2/lzo2/LICENSE — kaynak: https://repo.msys2.org/mingw/sources/mingw-w64-lzo2-2.10-3.src.tar.zst
+- mingw-w64-ucrt-x86_64-pango 1.59.0-1 — LGPL-2.1-or-later — lisans: licenses/runtimes/pdf/msys2/pango/pango/COPYING — kaynak: https://repo.msys2.org/mingw/sources/mingw-w64-pango-1.59.0-1.src.tar.zst
+- mingw-w64-ucrt-x86_64-pcre2 10.50-2 — BSD-3-Clause — lisans: licenses/runtimes/pdf/msys2/pcre2/pcre2/LICENSE.md — kaynak: https://repo.msys2.org/mingw/sources/mingw-w64-pcre2-10.50-2.src.tar.zst
+- mingw-w64-ucrt-x86_64-pixman 0.46.4-3 — MIT — lisans: licenses/runtimes/pdf/msys2/pixman/pixman/COPYING — kaynak: https://repo.msys2.org/mingw/sources/mingw-w64-pixman-0.46.4-3.src.tar.zst
+- mingw-w64-ucrt-x86_64-tzdata 2026f-1 — LicenseRef-Public-Domain — lisans: licenses/runtimes/pdf/msys2/tzdata/tzdata/LICENSE — kaynak: https://repo.msys2.org/mingw/sources/mingw-w64-tzdata-2026f-1.src.tar.zst
+- mingw-w64-ucrt-x86_64-wineditline 2.208-1 — BSD-3-Clause — lisans: licenses/runtimes/pdf/msys2/wineditline/wineditline/LICENSE — kaynak: https://repo.msys2.org/mingw/sources/mingw-w64-wineditline-2.208-1.src.tar.zst
+- mingw-w64-ucrt-x86_64-xz 5.8.5-1 — 0BSD AND LGPL-2.1-or-later AND GPL-2.0-or-later — lisans: licenses/runtimes/pdf/msys2/xz/xz/COPYING — kaynak: https://repo.msys2.org/mingw/sources/mingw-w64-xz-5.8.5-1.src.tar.zst
+- mingw-w64-ucrt-x86_64-zlib 1.4-3 — Zlib — lisans: licenses/runtimes/pdf/msys2/zlib/zlib/LICENSE — kaynak: https://repo.msys2.org/mingw/sources/mingw-w64-zlib-1.4-3.src.tar.zst
+- mingw-w64-ucrt-x86_64-zstd 1.6.0-1 — BSD-3-Clause OR GPL-2.0-or-later — lisans: licenses/runtimes/pdf/msys2/zstd/zstd/LICENSE — kaynak: https://repo.msys2.org/mingw/sources/mingw-w64-zstd-1.6.0-1.src.tar.zst
+
+6) Gömülü kural/veri setleri / Embedded rules and data sets
+-------------------------------------------------------------
+- [trivy-db] Trivy vulnerability database (schema 2) (rolling snapshot 2026-12-22) — Apache-2.0 — licenses/data/trivy-db/LICENSE — kaynak: https://github.com/aquasecurity/trivy-db (main)
+- [osv-data] OSV offline PyPI advisory snapshot (2026-12-22 snapshot) — Apache-2.0 — licenses/data/osv/LICENSE — kaynak: https://github.com/google/osv.dev (master)
+- [retire-db] Retire.js jsrepository.json (6.1.3) — Apache-2.0 — licenses/data/retire-db/LICENSE.md, licenses/data/retire-db/NOTICE.md — kaynak: https://github.com/RetireJS/retire.js (6.1.3)
+- [pip-audit-pypi-snapshot] pip-audit offline PyPI snapshot (2 pinned records) — Apache-2.0 — licenses/data/pip-audit-pypi/LICENSE, licenses/data/pip-audit-pypi/NOTICE.txt — kaynak: https://github.com/pypa/pip-audit (v2.10.1)
+- [semgrep-rules] Internal Semgrep rule packs (13 files) (v1.1.0) — MIT — licenses/data/semgrep-rules/LICENSE, licenses/data/semgrep-rules/NOTICE.txt — kaynak: https://github.com/semgrep/semgrep (internal-rules)
+- [nuclei-templates] Reviewed safe Nuclei template subset (v1.1.0) — MIT — licenses/data/nuclei-templates/LICENSE, licenses/data/nuclei-templates/NOTICE.txt, licenses/data/nuclei-templates/LICENSE.upstream.md — kaynak: https://github.com/projectdiscovery/nuclei-templates (v1.1.0-local)
+
+7) Copyleft ve kaynak erişimi / Copyleft and source availability
+------------------------------------------------------------------
+- Tam kaynak kodu teklifi: CORRESPONDING_SOURCE_OFFER.txt (TR + EN).
+- Makine okunabilir kaynak manifesti: SOURCE_MANIFEST.json (49 bileşen; 30 copyleft).
+- GPL/LGPL/AGPL/MPL bileşenleri: ShellCheck, Hadolint, Cppcheck, Flawfinder, Wapiti, SSLyze,
+  Semgrep CE, Eclipse Temurin JRE, PyInstaller, PyInstaller Community Hooks, certifi, pyphen
+  ve MSYS2 UCRT64 copyleft paketleri (tam liste SOURCE_MANIFEST.json ve LICENSE_INVENTORY.md).
+- SSLyze (AGPL-3.0-only) ayrı bir alt süreçte (subprocess) izole Python venv ile çalışır;
+  SecureOrNot? koduna bağlanmaz. Ayrıntı: CORRESPONDING_SOURCE_OFFER.txt.
+- Semgrep CE (LGPL-2.1-or-later) ayrı motor venv'inde çalışır; yalnız iç gömülü kurallar kullanılır.
+- Foxguard 0.15.0 (Apache-2.0) yalnızca çevrimdışı SAST modunda çalıştırılır; --sca/OSV, secrets,
+  pqc, harici kural yükleme ve GitHub PR yolları entegrasyonda hiç çağrılmaz.
+
+8) İsteğe bağlı / ticari dağıtım / Optional and commercial distribution
+--------------------------------------------------------------------------
+- Microsoft Edge WebView2 Evergreen Runtime gerekli ancak paketlenmedi; Microsoft lisansına tabidir.
+- Inno Setup 7.1.1 'Non-commercial use only' modunda derlendi; ticari dağıtım için Inno Setup ticari
+  lisansı veya alternatif installer gerekir.
+- SecureOrNot.exe ve SecureOrNot-Setup.exe Authenticode imzasızdır; üretim/ticari dağıtım öncesi
+  kod imzalama sertifikası ile imzalama önerilir.
+- Bu belge teknik bir bildirim özetidir; hukuki görüş değildir. Tam lisans metinleri licenses/ altındadır.
+
+Notlar / Notes:
+- Bu sürümdeki tüm üçüncü parti lisans dosyalarının SHA-256 ve boyutları licenses/INDEX.json içindedir.
+- Full per-package hashes and licenses are recorded in the release evidence manifests and licenses/INDEX.json.

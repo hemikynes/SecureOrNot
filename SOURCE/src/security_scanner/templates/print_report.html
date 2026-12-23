@@ -1,0 +1,190 @@
+{% extends "standalone_report.html" if standalone else "base.html" %}
+{% set en = lang == "en" %}
+{% macro choose(tr,en_text) -%}{{ en_text if en else tr }}{%- endmacro %}
+{% macro date(value) -%}
+{% if value|report_time(report_timezone|default("UTC"),lang) %}<time class="local-dt" datetime="{{ value.isoformat() if value is not string else value }}">{{ value|report_time(report_timezone|default("UTC"),lang) }}</time>{% else %}<span class="muted">{{ choose("Kaydedilmedi", "Not recorded") }}</span>{% endif %}
+{%- endmacro %}
+{% macro refs(items) -%}
+{% if items %}<ul class="references">{% for ref in items %}<li><a href="{{ ref.url }}">{{ ref.id }}</a></li>{% endfor %}</ul>{% endif %}
+{%- endmacro %}
+{% block title %}{{ project_title|report_clean }} · {{ product_name }} · {{ choose("Güvenlik raporu","Security report") }}{% endblock %}
+{% block head %}
+<style>
+.report{--ink:#202c3c;--muted:#51647d;--blue:#194f8d;--line:#b9c9da;--pale:#f1f5fa;color:var(--ink);font-family:"DejaVu Sans",system-ui,sans-serif;line-height:1.42}
+.report h1{color:#173660;font-size:2.05em;margin:.18em 0}
+.report h2{color:var(--blue);font-size:1.32em;border-bottom:1px solid var(--line);padding-bottom:.24em;margin:1.05em 0 .42em;break-after:avoid}
+.report h3{font-size:1.02em;line-height:1.3;margin:.1em 0 .42em}
+.report p{margin:.34em 0 .64em}
+.report .muted,.report .kicker{color:var(--muted)}
+.kicker{font-size:.82em;letter-spacing:.08em;font-weight:700;text-transform:uppercase}
+.report .report-logo{display:block;margin:0 0 .45rem;width:208px;height:auto;max-width:100%;object-fit:contain;object-position:left center}
+.report .report-logo-dark{display:none}
+.report .intro{border-top:2px solid #206bc4;padding-top:.8em}
+@media screen{
+ :root[data-bs-theme="dark"] .report .report-logo:not(.report-logo-dark){display:none}
+ :root[data-bs-theme="dark"] .report .report-logo-dark{display:block}
+}
+.metrics{display:flex;flex-wrap:wrap;gap:5px;width:auto;margin:.65em 0;font-size:.82em}
+.metric{flex:1 1 16%;min-width:0;box-sizing:border-box;border:1px solid var(--line);border-top:2px solid #206bc4;padding:.5em .55em;border-radius:4px}
+.metric strong{display:block;font-size:1.45em;line-height:1.2;color:#173660}
+.report table{width:100%;border-collapse:collapse;table-layout:fixed}
+.report table td,.report table th{padding:.32em .42em;text-align:left;vertical-align:top;border-bottom:1px solid #d4dfe9;overflow-wrap:anywhere;word-break:break-word;white-space:normal}
+.report table th.nowrap,.report table td.nowrap{white-space:nowrap;overflow-wrap:normal;word-break:normal}
+.report table th{color:#173660;font-weight:700;border-bottom:1px solid #7492b2;white-space:normal;line-height:1.25}
+.report thead{display:table-header-group}
+.report .chart tr,.report .engines tr{break-inside:avoid}
+.report .packages tr,.report .occurrences tr{break-inside:avoid}
+.bar{height:.52em;min-width:0;display:block;margin-top:.38em;background:var(--level)}
+.level-critical{--level:#a51c30}.level-high{--level:#b34515}.level-medium{--level:#936100}.level-low{--level:#2561a7}.level-info{--level:#376c73}
+.chart .pct{text-align:right}.chart .number{text-align:right}
+.report .callout{border:1px solid var(--line);border-left:3px solid #206bc4;padding:.55em .72em;border-radius:3px;margin:.62em 0}
+.report .attention{border-left-color:#b34515}
+.compact {font-size:.86em}
+.report .engines{font-size:.84em}
+.report .packages,.report .occurrences{font-size:.84em}
+.report .dataset{border-top:1px solid #dce4ed;padding:.25em 0}
+.report .dataset:first-child{border-top:0;padding-top:0}
+.report .dataset-stamp{display:block;font-size:.97em}
+.report .priority{padding-left:1.45em;margin:.52em 0}
+.report .priority li{margin:.48em 0;padding-left:.16em;break-inside:avoid}
+.report .priority .references{margin-top:.28em;margin-bottom:.35em}
+.report .references{display:block;list-style:none;margin:.28em 0 .65em;padding:0}
+.report .references li{display:inline-block;margin-right:.65em;margin-bottom:.22em}
+.report .references a{color:#164f91;text-decoration:underline;border:1px solid #b3c7db;border-radius:2px;padding:.14em .36em;white-space:nowrap}
+.report .risk-heading{border-left:4px solid var(--level);padding-left:.52em;padding-top:.05em;margin-top:1.2em}
+.report .finding{border-bottom:1px solid #cdd8e3;padding:.72em 0 .52em;overflow-wrap:anywhere}
+.report .finding-head,.report .finding.short{break-inside:avoid}
+.report .finding-head{break-after:avoid}
+.report .finding h3{break-after:avoid}
+.report .group{border-bottom:1px solid #cdd8e3;padding:.72em 0 .55em;overflow-wrap:anywhere}
+.report .group-head{break-after:avoid}
+.report .group h3{break-after:avoid;color:#173660}
+.report .finding pre,.report .occurrences pre{font-family:"DejaVu Sans Mono",monospace;font-size:.86em;overflow-wrap:anywhere;word-break:break-word;white-space:pre-wrap;margin:.2em 0 .3em;border-left:2px solid #b3c7db;padding:.15em 0 .15em .45em;color:inherit}
+.report .technical{white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word}
+.report .risk-fields{font-size:.92em}
+.report .evidence-label{break-after:avoid}
+@page{size:A4;margin:14mm 15mm 17mm;@bottom-left{content:"SecureOrNot?";font:8pt "DejaVu Sans";color:#526379}@bottom-right{content:counter(page) " / " counter(pages);font:8pt "DejaVu Sans";color:#526379}}
+@media print{
+ body,html{background:#fff!important;color:#202c3c!important;color-scheme:light}
+ .report{font-size:9.3pt}
+ .report .report-logo{width:63mm;margin-bottom:.3rem}
+ .report h1{bookmark-level:1}
+ .report h2{bookmark-level:none}
+ .report h2.bookmark{bookmark-level:2}
+ .report h3{bookmark-level:none}
+ .report h3.group-title{bookmark-level:3}
+ .report .page-start{break-before:page}
+ .report .finding:not(.short){break-inside:auto}
+ .report .report-controls{display:none!important}
+}
+@media screen{
+ :root[data-bs-theme="dark"] .report{--ink:#dce8f3;--blue:#a9cbff;--muted:#a9b8c9;--line:#54708d;--pale:#263446}
+ :root[data-bs-theme="dark"] .report h1,:root[data-bs-theme="dark"] .report .metric strong,:root[data-bs-theme="dark"] .report table th,:root[data-bs-theme="dark"] .report a{color:#a9cbff}
+}
+</style>
+{% endblock %}
+{% block content %}
+<div class="report">
+{% if not standalone %}<div class="report-controls d-flex gap-2 mb-3"><a class="btn" href="/scans/{{ scan.id }}?lang={{ lang }}">{{ choose("Geri","Back") }}</a><button id="release-pdf" class="btn btn-primary" data-url="/reports/{{ scan.id }}/pdf?lang={{ lang }}&amp;mode={{ mode }}">{{ choose("PDF indirin","Download PDF") }}</button><span id="release-pdf-status" role="status"></span><script src="/static/pdf-download.js" defer></script><a class="btn" href="?lang={{ lang }}&amp;mode={{ 'detail' if mode=='summary' else 'summary' }}">{{ choose("Detaylı rapor","Detailed report") if mode=='summary' else choose("Yönetici özeti","Executive summary") }}</a></div>{% endif %}
+<section class="intro">
+<img class="report-logo" src="{{ brand_data('report-en' if en else 'report-tr') }}" alt="{{ product_name }}" width="208">
+<img class="report-logo report-logo-dark" src="{{ brand_data('nav-dark') }}" alt="{{ product_name }}" width="208">
+<p class="kicker">v{{ product_release }} · {{ choose("Güvenlik değerlendirmesi","Security assessment") }}</p>
+<h1>{{ choose("Özet PDF","Summary PDF") if mode=="summary" else choose("Detaylı PDF","Detailed PDF") }}: {{ project_title|report_clean }}</h1>
+{% set profile=scan.summary.get("scan_profile","") %}
+<p class="muted">{{ choose("Tarama","Scan") }} {{ scan.id|report_clean }} · {{ date(scan.started_at) }} · {{ choose("Profil","Profile") }}: {{ ({"quick":"Quick","standard":"Standard","deep":"Deep","custom":"Custom"} if en else {"quick":"Hızlı","standard":"Standart","deep":"Derinlemesine","custom":"Özel"}).get(profile,choose("Kaydedilmedi","Not recorded")) }} · {{ scan.status|status_label(lang) }}</p>
+<div class="metrics">
+<div class="metric">{{ choose("Taranan dosya","Files scanned") }}<strong>{{ scan.summary.get("coverage",{}).get("files_count","—") }}</strong></div>
+<div class="metric">{{ choose("Tarama süresi","Scan duration") }}<strong>{{ ("%.2f"|format(scan.duration_sec or 0)).replace(".","," if not en else ".") }} {{ choose("sn","s") }}</strong></div>
+<div class="metric">{{ choose("Ham motor bulgusu","Raw engine findings") }}<strong>{{ raw_count }}</strong></div>
+<div class="metric">{{ choose("Benzersiz bulgu","Unique findings") }}<strong>{{ unique_count }}</strong></div>
+<div class="metric">{{ choose("En yüksek öncelik","Highest priority") }}<strong>{{ highest_risk|severity_label(lang) if highest_risk else choose("Yok","None") }}</strong></div>
+</div>
+<p class="muted compact">{{ choose("Ham motor bulguları","Raw engine findings") }}: {{ raw_count }} · {{ choose("Benzersiz bulgular","Unique findings") }}: {{ unique_count }} · {{ choose("Birleştirilen yinelenenler","Merged duplicates") }}: {{ merged_count }} · {{ choose("Yanlış pozitif işaretli","Marked false positive") }}: {{ counts.false_positives }} · {{ choose("İnceleme bekleyen","Pending review") }}: {{ counts.pending }}. {{ choose("Ham sayılar motor isabetleridir; benzersiz sayılar yinelenen kayıtların birleştirilmiş hâlidir ve raporlarda ayrı gösterilir.","Raw counts are engine hits; unique counts are deduplicated records. Both are shown separately and consistently across reports.") }}</p>
+{% if data_flags or data_warning_rows %}
+<div class="callout attention" role="note"><strong>{{ choose("Güvenlik verisi güncelliği uyarısı:","Security data freshness warning:") }}</strong> {{ choose("Bu tarama eski veya eksik güvenlik verisi kullandı; güncel ve eksiksiz güvenlik değerlendirmesi olarak gösterilemez.","This scan used stale or missing security data and must not be presented as a current, complete security assessment.") }}
+{% for f in data_flags %}<span> {{ f.tool }}: {{ f.labels or "—" }} ({{ f.states }})</span>{% endfor %}{% for w in data_warning_rows %}<span> {{ w.engine }}: {{ w.label }} — {{ w.detail }}</span>{% endfor %}</div>
+{% endif %}
+<h2 class="bookmark">{{ choose("Yönetici değerlendirmesi","Executive assessment") }}</h2>
+<p>{{ choose("Bunlar otomatik tarama sinyalleridir; erişilebilirlik, etki ve sömürülebilirlik bağımsız olarak doğrulanmamıştır. Risk seviyeleri doğrulama ve düzeltme sırasını belirlemeye yarar. Motorun özgün risk derecesi korunur; bağlamsal değerlendirme ayrı bir alanda gösterilir.","These are automated scan signals; reachability, impact and exploitability have not been independently verified. Risk levels help prioritize verification and remediation. Engine severity is preserved and contextual assessment is shown as a separate field.") }}</p>
+<p><strong>{{ candidate_priority }}</strong> {{ choose("kritik/yüksek öncelikli bulgu (yanlış pozitif işaretliler hariç);","critical/high-priority findings (excluding items marked false positive);") }} <strong>{{ unconfirmed }}</strong> {{ choose("bulgu inceleme bekliyor.","findings are awaiting review.") }} {{ choose("Önce üretim ve dağıtım bağlamındaki yüksek riskleri doğrulayın; doğrulanan bağımlılık risklerinde düzeltilmiş sürümü test edin.","Confirm high-priority findings in production and deployment contexts first; for applicable dependency risks, test a fixed version.") }}</p>
+{% if pip_zero %}<div class="callout attention"><strong>{{ choose("Kapsam uyarısı: pip-audit hiçbir bağımlılığı denetleyemedi.","Coverage warning: pip-audit checked no dependencies.") }}</strong> {{ choose("Bu sonuç, Python bağımlılıklarının güvenli olduğunu göstermez.","This does not establish that Python dependencies are safe.") }}</div>{% endif %}
+{% if context_assessments %}<p class="compact"><strong>{{ choose("Bağlamsal değerlendirme dağılımı","Contextual assessment distribution") }}:</strong> {% for label,n in context_assessments %}{{ label }} {{ n }}{{ " · " if not loop.last }}{% endfor %}</p>{% endif %}
+{% if contexts %}<p class="compact"><strong>{{ choose("Bulgu bağlamı","Finding context") }}:</strong> {% for label,n in contexts %}{{ label }} {{ n }}{{ " · " if not loop.last }}{% endfor %}</p>{% endif %}
+<h2>{{ choose("Değerlendirilen risk dağılımı","Assessed risk distribution") }}</h2>
+<table class="chart"><colgroup><col style="width:23%"><col style="width:13%"><col style="width:15%"><col style="width:49%"></colgroup><thead><tr><th>{{ choose("Risk düzeyi","Risk level") }}</th><th class="number">{{ choose("Bulgu","Count") }}</th><th class="pct">{{ choose("Pay","Share") }}</th><th>{{ choose("Benzersiz bulgular içindeki pay","Share of unique findings") }}</th></tr></thead><tbody>
+{% for risk,n,pct in risk_metrics %}<tr class="level-{{ risk|lower }}"><td>{{ risk|severity_label(lang) }}</td><td class="number">{{ n }}</td><td class="pct">{% if en %}{{ "%.1f"|format(pct) }}%{% else %}%{{ ("%.1f"|format(pct)).replace(".", ",") }}{% endif %}</td><td>{% if n %}<span class="bar" style="width:{{ '%.2f'|format(pct) }}%"></span>{% endif %}</td></tr>{% endfor %}</tbody></table>
+<h2>{{ choose("Önceki taramayla karşılaştırma","Comparison with previous scan") }}</h2>
+{% if diff.previous_scan_id %}<p>{{ choose("Yeni / giderilen / devam eden / yeniden değerlendirilmedi","New / resolved / persisting / not reassessed") }}: <strong>{{ diff.new|length }} / {{ diff.resolved|length }} / {{ diff.persisting|length }} / {{ diff.unassessed|default([])|length }}</strong></p><p class="muted compact">{{ choose("Karşılaştırılan tarama","Baseline") }}: {{ diff.previous_scan_id|report_clean }}</p>{% else %}<p>{{ choose("Karşılaştırılabilir önceki tarama yok. Bu ilk veya kıyaslanamaz tarama; bulgular yeni olarak sınıflandırılmadı ve değerlendirilemeyen bulgular giderilmiş gösterilmedi.","No comparable previous scan. This is a first or non-comparable scan; findings are not classified as new and unassessed items are not shown as resolved.") }}</p>{% endif %}
+{% if package_groups %}
+<h2 class="bookmark">{{ choose("Paket bazında CVE grupları","CVE groups by package") }}</h2>
+<p class="muted compact">{{ choose("Yalnızca motorun doğruladığı etkilenen ve düzeltilmiş sürümler gösterilir; bilinmeyen sürüm veya çözüm uydurulmaz.","Only engine-verified affected and fixed versions are shown; unknown versions or fixes are not invented.") }}</p>
+<table class="packages"><colgroup><col style="width:16%"><col style="width:15%"><col style="width:12%"><col style="width:24%"><col style="width:15%"><col style="width:9%"><col style="width:9%"></colgroup><thead><tr><th>{{ choose("Paket","Package") }}</th><th>{{ choose("Dosya","File") }}</th><th>{{ choose("Etkilenen sürüm (motor)","Affected version (engine)") }}</th><th>{{ choose("CVE duyuruları","CVE advisories") }}</th><th>{{ choose("Düzeltilmiş sürüm (motor)","Fixed version (engine)") }}</th><th>{{ choose("Önem","Severity") }}</th><th>{{ choose("Adet","Count") }}</th></tr></thead><tbody>
+{% for g in package_groups %}<tr><td><strong>{{ g.component }}</strong></td><td>{{ g.file or "—" }}</td><td>{% if g.affected %}{{ g.affected|join(", ") }}{% else %}<span class="muted">{{ choose("Bilinmiyor","Unknown") }}</span>{% endif %}</td><td>{{ g.cves|join(", ") }}</td><td>{% if g.fixed %}{{ g.fixed|join(", ") }}{% else %}<span class="muted">{{ choose("Motor düzeltme sürümü bildirmedi","No fixed version reported by engine") }}</span>{% endif %}</td><td>{{ g.severity|severity_label(lang) }}</td><td>{{ g.advisory_count }}</td></tr>{% endfor %}
+</tbody></table>
+{% endif %}
+</section>
+<section class="{{ 'page-start' if mode=='summary' and counts.unique>=30 else '' }}">
+<h2 class="bookmark">{{ choose("Öncelikli bulgular ve aksiyonlar","Priority findings and actions") }}</h2>
+<p>{{ choose("Aynı başlık ve bağlam bir kez gösterilir. Sıra: değerlendirilen risk, kullanım bağlamı, güven düzeyi, ardından dosya ve satır. Doğrulanmış yanlış pozitifler öncelik listesinden çıkarılır; detayda korunur.","Repeated titles in the same context are grouped. Order: assessed risk, usage context, confidence, then file and line. Items marked false positive are excluded from priorities but retained in the detailed report.") }}</p>
+{% if priority_items %}<ol class="priority">{% for item in priority_items %}{% set f=item.finding %}<li><strong>{{ f.display_title }}</strong><br><span class="muted">{{ choose("Değerlendirilen risk","Assessed risk") }}: {{ f.assessed_severity|severity_label(lang) }} ({{ choose("motor","engine") }}: {{ f.engine_severity|severity_label(lang) }}) · {{ item.category }} · {{ f.context_assessment_label }}{% if item.count>1 %} · {{ item.count }} {{ choose("bulgu","findings") }}{% endif %}</span><br>{% if item.component %}{{ choose("Etkilenen bileşen adayı","Potentially affected component") }}: <code>{{ item.component }}</code>. {% endif %}{% if item.locations %}{{ choose("Konum","Location") }}: <code>{{ item.locations|join(" · ") }}</code>.<br>{% endif %}{{ f.suggestion }}{{ refs(f.references) }}</li>{% endfor %}</ol>{% else %}<p>{{ choose("Öncelik listesine giren kritik, yüksek veya orta riskli bulgu yok.","No critical, high or medium findings qualify for this priority list.") }}</p>{% endif %}
+<h2>{{ choose("Kapsam, motor sonuçları ve sınırlamalar","Coverage, engine outcomes and limitations") }}</h2>
+<p>{{ choose("Statik kaynak ve bağımlılık taraması; çalışma zamanı testi değildir. Atlanan, başarısız ve kısmi motorlar tam kapsam sağlamaz. Üretim adayı etiketi gerçek dağıtım kanıtı değildir.","Static source and dependency scanning, not a runtime test. Skipped, failed and partial engines do not establish full coverage. Production candidate does not prove deployment.") }}</p>
+{% if safe_languages %}<p>{{ choose("Algılanan diller","Detected languages") }}: {{ safe_languages|join(", ") }}.</p>{% endif %}
+<p>{{ choose("Motor durumları","Engine outcomes") }}: {% for status,n in status_counts|dictsort %}{{ status|status_label(lang) }} {{ n }}{{ " · " if not loop.last }}{% endfor %}.</p>
+</section>
+<section class="{{ 'page-start' if mode=='summary' and counts.unique>=30 else '' }}">
+<h2 class="bookmark">{{ choose("Motorlar ve güvenlik verilerinin durumu","Engines and security data status") }}</h2>
+<p class="muted compact">{{ choose("Güncellik tarama anı için değerlendirilir. Motor sürümü veri sürümü değildir; yayıncı tarihi, geçerlilik ve yerel içe aktarma ayrı gösterilir. Bir bulguyu birden fazla motor bildirebilir. Ham isabet ve benzersiz atama ayrı sütunlardadır.","Freshness is assessed at scan time. Engine version is not data version; publisher date, expiry and local import are shown separately. Multiple engines can contribute to one finding. Raw hits and unique attribution are separate columns.") }}</p>
+<table class="engines"><colgroup><col style="width:12%"><col style="width:10%"><col style="width:8%"><col style="width:10%"><col style="width:25%"><col style="width:35%"></colgroup><thead><tr><th>{{ choose("Motor","Engine") }}</th><th>{{ choose("Motor sürümü","Version") }}</th><th>{{ choose("Ham isabet","Raw hits") }}</th><th class="nowrap">{{ choose("Benzersiz","Unique") }}</th><th>{{ choose("Durum / kapsam","Outcome / scope") }}</th><th>{{ choose("Kural / veri","Rules / data") }}</th></tr></thead><tbody>
+{% set states={"not_required":choose("Gerekli değil / bu taramanın kapsamında değil","Not required / outside this scan's scope"),"missing":choose("Kural/veri kaynağı yok veya kaydı bulunamadı","Rules/data unavailable or not recorded"),"unknown":choose("Güncellik doğrulanamadı","Freshness unverified"),"valid":choose("Tarama anında geçerli","Valid at scan time"),"expired":choose("Tarama anında süresi dolmuş","Expired at scan time"),"snapshot":choose("Anlık görüntü — güncellik doğrulanamadı","Snapshot — freshness unverified")} %}
+{% for e in engine_rows %}<tr><td>{{ e.tool|tool_label }}</td><td>{{ e.version or "—" }}</td><td>{{ e.raw_count }}</td><td>{{ e.count }}</td><td><strong>{{ e.status|status_label(lang) }}</strong>{% if e.reason %}<br>{% if not en and e.localized_reason==e.reason %}<span class="muted">Özgün motor notu:</span> {{ e.reason }}{% else %}{{ e.localized_reason }}{% endif %}{% endif %}</td><td>{% for d in e.datasets %}<div class="dataset">{% if d.label %}<strong>{{ d.label }}:</strong> {% endif %}{{ d.state_label }}{% if d.revision %}<span class="dataset-stamp">{{ choose("Veri sürümü / özet","Data version / digest") }}: <code>{{ d.revision[:12] ~ "…" if mode=="summary" and d.revision|length==64 else d.revision }}</code></span>{% endif %}{% if d.published %}<span class="dataset-stamp">{{ choose("Yayıncı veri tarihi","Publisher data date") }}: {{ date(d.published) }}</span>{% endif %}{% if d.expires %}<span class="dataset-stamp">{{ choose("Geçerlilik sonu","Valid until") }}: {{ date(d.expires) }}</span>{% endif %}{% if d.downloaded %}<span class="dataset-stamp">{{ choose("İndirme kaydı","Download record") }}: {{ date(d.downloaded) }}</span>{% endif %}{% if d.imported %}<span class="dataset-stamp">{{ choose("İçe aktarma","Imported") }}: {{ date(d.imported) }}</span>{% elif d.published or d.expires %}<span class="dataset-stamp">{{ choose("İçe aktarma: kaydedilmedi","Import: not recorded") }}</span>{% endif %}</div>{% endfor %}</td></tr>{% endfor %}
+</tbody></table>
+</section>
+{% if mode=="detail" %}
+<h2 class="bookmark">{{ choose("Tüm bulgu ayrıntıları","All finding details") }} ({{ counts.unique }})</h2>
+{% for risk, entries in detail_risk_groups %}
+<section><h2 class="bookmark risk-heading level-{{ risk|lower }}">{{ risk|severity_label(lang) }} · {{ entries|sum(attribute='count') }} {{ choose("bulgu","findings") }}</h2>
+{% for entry in entries %}{% set f=entry.header %}
+{% if entry.grouped %}
+<article class="group">
+<header class="group-head">
+<h3 class="group-title">{{ choose("Grup","Group") }} {{ entry.group_no }} ({{ entry.count }} {{ choose("bulgu", "finding" if entry.count == 1 else "findings") }}): {{ f.display_title }}</h3>
+<p class="risk-fields"><strong>{{ choose("Motor risk düzeyi","Engine severity") }}:</strong> {{ f.engine_severity|severity_label(lang) }} · <strong>{{ choose("Değerlendirilen risk","Assessed risk") }}:</strong> {{ f.assessed_severity|severity_label(lang) }} · <strong>{{ choose("Bağlamsal değerlendirme","Contextual assessment") }}:</strong> {{ f.context_assessment_label }} · <strong>{{ choose("Motor / kural","Engine / rule") }}:</strong> <code>{{ f.tool|tool_label }} · {{ f.rule_id }}</code> · {{ f.finding_kind|kind_label(lang) }} · {{ f.category|category_label(lang) }}</p>
+</header>
+<p>{{ f.risk_reason }}{% if f.context_note %} {{ f.context_note }}{% endif %}</p>
+<p><strong>{{ choose("Açıklama","Explanation") }}:</strong> {{ f.explanation }} <strong>{{ choose("Önerilen aksiyon","Suggested action") }}:</strong> {{ f.suggestion }}</p>
+{% if f.display_title!=f.title %}<p><strong>{{ choose("Özgün motor başlığı","Original engine title") }}:</strong> <span class="technical">{{ f.title }}</span></p>{% endif %}
+{% if f.description and f.description!=f.title %}<p><strong>{{ choose("Özgün motor açıklaması","Original engine description") }}:</strong> <span class="technical">{{ f.description }}</span></p>{% endif %}
+{% if f.remediation and f.remediation!=f.description %}<p><strong>{{ choose("Motorun özgün düzeltme notu","Original engine remediation") }}:</strong> <span class="technical">{{ f.remediation }}</span></p>{% endif %}
+{% if f.references %}<p class="evidence-label"><strong>{{ choose("Duyurular ve zafiyet sınıfları","Advisories and weakness classifications") }}</strong></p>{{ refs(f.references) }}{% endif %}
+<table class="occurrences"><colgroup><col style="width:6%"><col style="width:19%"><col style="width:10%"><col style="width:11%"><col style="width:11%"><col style="width:43%"></colgroup><thead><tr><th>#</th><th>{{ choose("Dosya / satır","File / line") }}</th><th class="nowrap">{{ choose("Önem","Severity") }}</th><th class="nowrap">{{ choose("Güven","Confidence") }}</th><th class="nowrap">{{ choose("İnceleme","Review") }}</th><th>{{ choose("Kanıt ve bağlantılar","Evidence and references") }}</th></tr></thead><tbody>
+{% for x in entry["items"] %}<tr><td>{{ x.display_index }}<br><span class="muted">#{{ x.id }}</span></td><td><code>{{ x.location or "—" }}{% if x.line %}:{{ x.line }}{% endif %}</code>{% if x.url %}<br><span class="technical">{{ x.url }}</span>{% endif %}</td><td class="nowrap">{{ x.engine_severity|severity_label(lang) }}</td><td class="nowrap">{{ x.confidence|severity_label(lang) if x.confidence else "—" }}</td><td class="nowrap">{{ x.review.status|review_label(lang) }}{% if x.review.reason %}<br><span class="muted">{{ x.review.reason }}</span>{% endif %}</td><td>{% if x.review.scope and x.review.status!="unreviewed" %}{% endif %}{% if x.redacted_evidence %}<pre><code>{{ x.redacted_evidence }}</code></pre>{% else %}<span class="muted">{{ choose("Motor kanıt sağlamadı.","Engine did not provide evidence.") }}</span>{% endif %}{% if x.primary_repeat %}<span class="muted">{{ choose("Aynı motor kanıtı tekrarlandı","Identical engine evidence repeated") }}: {{ x.primary_repeat }}</span>{% endif %}{% if x.title and x.title!=f.title %}<div class="technical">{{ x.title }}</div>{% endif %}{% if x.description and x.description!=f.description %}<div class="technical">{{ x.description }}</div>{% endif %}{% if x.remediation and x.remediation!=f.remediation %}<div class="technical">{{ x.remediation }}</div>{% endif %}{{ refs(x.references) }}{% for e in x.coalesced %}<div class="muted">{{ e.tool }} · {{ e.rule }} · {{ e.severity|severity_label(lang) }} · <code>{{ e.path or "—" }}{% if e.line %}:{{ e.line }}{% endif %}</code>{% if e.copies>1 %} · {{ choose("Aynı kayıt","Identical records") }}: {{ e.copies }}{% endif %}</div>{% if e.text %}<pre><code>{{ e.text }}</code></pre>{% endif %}{% endfor %}</td></tr>{% endfor %}
+</tbody></table>
+</article>
+{% else %}{% set x=f %}
+<article class="finding{{ ' short' if x.short_block else '' }}">
+<header class="finding-head">
+<h3>{{ x.display_index }}. {{ x.display_title }} <span class="muted">#{{ x.id }}</span></h3>
+<p class="risk-fields"><strong>{{ choose("Motor risk düzeyi","Engine severity") }}:</strong> {{ x.engine_severity|severity_label(lang) }} · <strong>{{ choose("Değerlendirilen risk","Assessed risk") }}:</strong> {{ x.assessed_severity|severity_label(lang) }} · <strong>{{ choose("Güven düzeyi","Confidence") }}:</strong> {{ x.confidence|severity_label(lang) if x.confidence else "—" }}</p>
+<p><strong>{{ choose("Motor / kural","Engine / rule") }}:</strong> <code>{{ x.tool|tool_label }} · {{ x.rule_id }}</code> · {{ x.finding_kind|kind_label(lang) }} · {{ x.category|category_label(lang) }} · <strong>{{ choose("Bağlamsal değerlendirme","Contextual assessment") }}:</strong> {{ x.context_assessment_label }} · {{ x.review.status|review_label(lang) }}</p>
+<p><strong>{{ choose("Dosya / satır","File / line") }}:</strong> <code>{{ x.location or "—" }}{% if x.line %}:{{ x.line }}{% endif %}</code></p></header>
+{% if x.review.reason %}<p><strong>{{ choose("İnceleme notu","Review note") }}:</strong> {{ x.review.reason }}</p>{% endif %}
+<p>{{ x.risk_reason }}{% if x.context_note %} {{ x.context_note }}{% endif %} <strong>{{ choose("Önerilen aksiyon","Suggested action") }}:</strong> {{ x.suggestion }}</p>
+{% if x.references %}<p class="evidence-label"><strong>{{ choose("Duyurular ve zafiyet sınıfları","Advisories and weakness classifications") }}</strong></p>{{ refs(x.references) }}{% endif %}
+{% if x.display_title!=x.title %}<p><strong>{{ choose("Özgün motor başlığı","Original engine title") }}:</strong> <span class="technical">{{ x.title }}</span></p>{% endif %}
+{% if x.description and x.description!=x.title %}<p><strong>{{ choose("Özgün motor açıklaması","Original engine description") }}:</strong> <span class="technical">{{ x.description }}</span></p>{% endif %}
+{% if x.remediation and x.remediation!=x.description %}<p><strong>{{ choose("Motorun özgün düzeltme notu","Original engine remediation") }}:</strong> <span class="technical">{{ x.remediation }}</span></p>{% endif %}
+<p class="evidence-label"><strong>{{ choose("Maskelenmiş kanıt","Redacted evidence") }}</strong>{% if x.primary_repeat %} · {{ choose("Aynı motor kanıtı tekrarlandı","Identical engine evidence repeated") }}: {{ x.primary_repeat }}{% endif %}</p>
+{% if x.redacted_evidence %}<pre><code>{{ x.redacted_evidence }}</code></pre>{% else %}<p class="muted">{{ choose("Motor kanıt sağlamadı.","Engine did not provide evidence.") }}</p>{% endif %}
+{% for e in x.coalesced %}
+<p class="evidence-label"><strong>{{ choose("Motor kanıtı","Engine evidence") }}:</strong> {{ e.tool }} · {{ e.rule }} · <strong>{{ choose("Motor riski","Engine severity") }}:</strong> {{ e.severity|severity_label(lang) }} · <strong>{{ choose("Güven","Confidence") }}:</strong> {{ e.confidence|severity_label(lang) if e.confidence else "—" }} · <code>{{ e.path or "—" }}{% if e.line %}:{{ e.line }}{% endif %}</code>{% if e.copies>1 %} · {{ choose("Aynı kayıt","Identical records") }}: {{ e.copies }}{% endif %}</p>
+{% if e.text %}<pre><code>{{ e.text }}</code></pre>{% endif %}
+{% endfor %}
+</article>
+{% endif %}
+{% endfor %}</section>
+{% endfor %}
+{% endif %}
+</div>
+{% endblock %}

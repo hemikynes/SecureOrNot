@@ -1,0 +1,2835 @@
+{
+  "schema": 1,
+  "product": "SecureOrNot?",
+  "version": "1.1.0-win-native",
+  "generated_at": "2026-12-23T18:03:12.525275+00:00",
+  "components": [
+    {
+      "id": "gitleaks",
+      "kind": "engine",
+      "name": "Gitleaks",
+      "version": "8.30.1",
+      "spdx": "MIT",
+      "upstream_repo": "https://github.com/gitleaks/gitleaks",
+      "upstream_tag": "v8.30.1",
+      "files": [
+        {
+          "path": "engines/gitleaks/LICENSE",
+          "bytes": 1069,
+          "sha256": "e3884b252b3bfc045e55be43a34d1e80da070bc6f804ac95bf4660e97d62ebc6",
+          "source": "https://raw.githubusercontent.com/gitleaks/gitleaks/v8.30.1/LICENSE"
+        }
+      ]
+    },
+    {
+      "id": "trivy",
+      "kind": "engine",
+      "name": "Trivy",
+      "version": "0.77.0",
+      "spdx": "Apache-2.0",
+      "upstream_repo": "https://github.com/aquasecurity/trivy",
+      "upstream_tag": "v0.77.0",
+      "files": [
+        {
+          "path": "engines/trivy/LICENSE",
+          "bytes": 11357,
+          "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+          "source": "https://raw.githubusercontent.com/aquasecurity/trivy/v0.77.0/LICENSE"
+        },
+        {
+          "path": "engines/trivy/NOTICE",
+          "bytes": 137,
+          "sha256": "aed9bc6dab87c6f6567d20bf0f5c0433a8ccd3ad7873322cf79b9244eb720a1f",
+          "source": "https://raw.githubusercontent.com/aquasecurity/trivy/v0.77.0/NOTICE"
+        }
+      ]
+    },
+    {
+      "id": "bandit",
+      "kind": "engine",
+      "name": "Bandit",
+      "version": "1.9.4",
+      "spdx": "Apache-2.0",
+      "upstream_repo": "https://github.com/PyCQA/bandit",
+      "upstream_tag": "1.9.4",
+      "files": [
+        {
+          "path": "engines/bandit/LICENSE",
+          "bytes": 10142,
+          "sha256": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b",
+          "source": "https://raw.githubusercontent.com/PyCQA/bandit/1.9.4/LICENSE"
+        }
+      ]
+    },
+    {
+      "id": "semgrep",
+      "kind": "engine",
+      "name": "Semgrep CE",
+      "version": "1.190.0",
+      "spdx": "LGPL-2.1-or-later",
+      "upstream_repo": "https://github.com/semgrep/semgrep",
+      "upstream_tag": "v1.190.0",
+      "files": [
+        {
+          "path": "engines/semgrep/LICENSE",
+          "bytes": 26526,
+          "sha256": "20c17d8b8c48a600800dfd14f95d5cb9ff47066a9641ddeab48dc54aec96e331",
+          "source": "https://raw.githubusercontent.com/semgrep/semgrep/v1.190.0/LICENSE"
+        }
+      ]
+    },
+    {
+      "id": "wapiti",
+      "kind": "engine",
+      "name": "Wapiti",
+      "version": "3.3.8",
+      "spdx": "GPL-2.0-only",
+      "upstream_repo": "https://github.com/wapiti-scanner/wapiti",
+      "upstream_tag": "3.3.8",
+      "files": [
+        {
+          "path": "engines/wapiti/LICENSE",
+          "bytes": 18092,
+          "sha256": "8177f97513213526df2cf6184d8ff986c675afb514d4e68a404010521b880643",
+          "source": "https://raw.githubusercontent.com/wapiti-scanner/wapiti/3.3.8/LICENSE"
+        }
+      ]
+    },
+    {
+      "id": "zap",
+      "kind": "engine",
+      "name": "OWASP ZAP",
+      "version": "2.17.1",
+      "spdx": "Apache-2.0",
+      "upstream_repo": "https://github.com/zaproxy/zaproxy",
+      "upstream_tag": "v2.17.1",
+      "files": [
+        {
+          "path": "engines/zap/ApacheLicense-2.0.txt",
+          "bytes": 11358,
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+          "source": "installed zap generation license/ApacheLicense-2.0.txt"
+        },
+        {
+          "path": "engines/zap/RSyntaxTextArea.License.txt",
+          "bytes": 1492,
+          "sha256": "a696d03aaee6ce59fdd33451144e4fddf5a32c266e682e25ec198626ca6d52b7",
+          "source": "installed zap generation license/RSyntaxTextArea.License.txt"
+        },
+        {
+          "path": "engines/zap/TheClarifiedArtisticLicense.htm",
+          "bytes": 7400,
+          "sha256": "cc80d2087087e9ad4431bb926fa5bb4c3bc815eb7349bc4825722c969199ee7c",
+          "source": "installed zap generation license/TheClarifiedArtisticLicense.htm"
+        },
+        {
+          "path": "engines/zap/TheClarifiedArtisticLicense.rtf",
+          "bytes": 7228,
+          "sha256": "9bb54a0b4c01538d5d1d26d9cf87a43910721aced991426aaba639d17d77bd98",
+          "source": "installed zap generation license/TheClarifiedArtisticLicense.rtf"
+        }
+      ]
+    },
+    {
+      "id": "pip_audit",
+      "kind": "engine",
+      "name": "pip-audit",
+      "version": "2.10.1",
+      "spdx": "Apache-2.0",
+      "upstream_repo": "https://github.com/pypa/pip-audit",
+      "upstream_tag": "v2.10.1",
+      "files": [
+        {
+          "path": "engines/pip_audit/LICENSE",
+          "bytes": 10174,
+          "sha256": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594",
+          "source": "https://raw.githubusercontent.com/pypa/pip-audit/v2.10.1/LICENSE"
+        }
+      ]
+    },
+    {
+      "id": "nuclei",
+      "kind": "engine",
+      "name": "Nuclei",
+      "version": "3.11.1",
+      "spdx": "MIT",
+      "upstream_repo": "https://github.com/projectdiscovery/nuclei",
+      "upstream_tag": "v3.11.1",
+      "files": [
+        {
+          "path": "engines/nuclei/LICENSE.md",
+          "bytes": 1079,
+          "sha256": "5fa6644d2dd1987a79c06f4af210d2cf8cfc4ee799999029d0f9980c9cf95a2c",
+          "source": "https://raw.githubusercontent.com/projectdiscovery/nuclei/v3.11.1/LICENSE.md"
+        }
+      ]
+    },
+    {
+      "id": "osv",
+      "kind": "engine",
+      "name": "OSV-Scanner",
+      "version": "2.8.0",
+      "spdx": "Apache-2.0",
+      "upstream_repo": "https://github.com/google/osv-scanner",
+      "upstream_tag": "v2.8.0",
+      "files": [
+        {
+          "path": "engines/osv/LICENSE",
+          "bytes": 11358,
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+          "source": "https://raw.githubusercontent.com/google/osv-scanner/v2.8.0/LICENSE"
+        }
+      ]
+    },
+    {
+      "id": "syft",
+      "kind": "engine",
+      "name": "Syft",
+      "version": "1.58.0",
+      "spdx": "Apache-2.0",
+      "upstream_repo": "https://github.com/anchore/syft",
+      "upstream_tag": "v1.58.0",
+      "files": [
+        {
+          "path": "engines/syft/LICENSE",
+          "bytes": 11357,
+          "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+          "source": "https://raw.githubusercontent.com/anchore/syft/v1.58.0/LICENSE"
+        }
+      ]
+    },
+    {
+      "id": "zizmor",
+      "kind": "engine",
+      "name": "Zizmor",
+      "version": "1.33.1",
+      "spdx": "MIT",
+      "upstream_repo": "https://github.com/zizmorcore/zizmor",
+      "upstream_tag": "v1.33.1",
+      "files": [
+        {
+          "path": "engines/zizmor/LICENSE",
+          "bytes": 1109,
+          "sha256": "a6fd1bd18da7cec8284639d5b0d351b90934317be1b9f9ea94a077621c6f35af",
+          "source": "https://github.com/zizmorcore/zizmor upstream license (v1.33.1)"
+        }
+      ]
+    },
+    {
+      "id": "hadolint",
+      "kind": "engine",
+      "name": "Hadolint",
+      "version": "2.17.0",
+      "spdx": "GPL-3.0-only",
+      "upstream_repo": "https://github.com/hadolint/hadolint",
+      "upstream_tag": "v2.17.0",
+      "files": [
+        {
+          "path": "engines/hadolint/LICENSE",
+          "bytes": 35141,
+          "sha256": "589ed823e9a84c56feb95ac58e7cf384626b9cbf4fda2a907bc36e103de1bad2",
+          "source": "https://github.com/hadolint/hadolint upstream license (v2.17.0)"
+        }
+      ]
+    },
+    {
+      "id": "shellcheck",
+      "kind": "engine",
+      "name": "ShellCheck",
+      "version": "0.12.0",
+      "spdx": "GPL-3.0-or-later",
+      "upstream_repo": "https://github.com/koalaman/shellcheck",
+      "upstream_tag": "v0.12.0",
+      "files": [
+        {
+          "path": "engines/shellcheck/LICENSE",
+          "bytes": 35149,
+          "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+          "source": "https://raw.githubusercontent.com/koalaman/shellcheck/v0.12.0/LICENSE"
+        }
+      ]
+    },
+    {
+      "id": "retire",
+      "kind": "engine",
+      "name": "Retire.js",
+      "version": "6.1.3",
+      "spdx": "Apache-2.0",
+      "upstream_repo": "https://github.com/RetireJS/retire.js",
+      "upstream_tag": "6.1.3",
+      "files": [
+        {
+          "path": "engines/retire/LICENSE.md",
+          "bytes": 11344,
+          "sha256": "2ff18fa9f273519cc9ebd6775b63b4c7b4925b4b91215bc9bbff43ea65d2640c",
+          "source": "https://raw.githubusercontent.com/RetireJS/retire.js/6.1.3/LICENSE.md"
+        },
+        {
+          "path": "engines/retire/NOTICE.md",
+          "bytes": 551,
+          "sha256": "5da1d2ddffe2c8286afc6d11fa6e6a0e6327ee7bc8f415771824081d81561d8e",
+          "source": "https://raw.githubusercontent.com/RetireJS/retire.js/6.1.3/NOTICE.md"
+        }
+      ]
+    },
+    {
+      "id": "checkov",
+      "kind": "engine",
+      "name": "Checkov",
+      "version": "3.4.15",
+      "spdx": "Apache-2.0",
+      "upstream_repo": "https://github.com/bridgecrewio/checkov",
+      "upstream_tag": "3.4.15",
+      "files": [
+        {
+          "path": "engines/checkov/LICENSE",
+          "bytes": 11348,
+          "sha256": "ea45084c567928ec4116df7172beba374bbf67bc96c06a38171fafcb49a37510",
+          "source": "https://raw.githubusercontent.com/bridgecrewio/checkov/3.4.15/LICENSE"
+        }
+      ]
+    },
+    {
+      "id": "actionlint",
+      "kind": "engine",
+      "name": "actionlint",
+      "version": "1.7.12",
+      "spdx": "MIT",
+      "upstream_repo": "https://github.com/rhysd/actionlint",
+      "upstream_tag": "v1.7.12",
+      "files": [
+        {
+          "path": "engines/actionlint/LICENSE.txt",
+          "bytes": 1067,
+          "sha256": "03a26b06d224380a02bf100e05fff3b2dfc71b14d4e2fa685ec9963a87563c22",
+          "source": "https://raw.githubusercontent.com/rhysd/actionlint/v1.7.12/LICENSE.txt"
+        }
+      ]
+    },
+    {
+      "id": "cppcheck",
+      "kind": "engine",
+      "name": "Cppcheck",
+      "version": "2.23.0",
+      "spdx": "GPL-3.0-or-later",
+      "upstream_repo": "https://github.com/danmar/cppcheck",
+      "upstream_tag": "2.23.0",
+      "files": [
+        {
+          "path": "engines/cppcheck/GPLv3.txt",
+          "bytes": 33039,
+          "sha256": "f371d87603bc6bf210a7d1a5f339ff1ce72154da1cc2858625168455c45618a2",
+          "source": "installed cppcheck generation GPLv3.txt"
+        },
+        {
+          "path": "engines/cppcheck/authors.txt",
+          "bytes": 7702,
+          "sha256": "4994d38543f390779086bb0f7d9f5767dd80f6f351024984c24f1baab20666d2",
+          "source": "installed cppcheck generation authors.txt"
+        },
+        {
+          "path": "engines/cppcheck/picojson-license.txt",
+          "bytes": 1361,
+          "sha256": "d3146bb6ea30173afff979decf7d84b0b0e54af3bcdc9ff055423b0ba87c79b1",
+          "source": "installed cppcheck generation picojson-license.txt"
+        },
+        {
+          "path": "engines/cppcheck/simplecpp-license.txt",
+          "bytes": 681,
+          "sha256": "53229821123540acb81493bf57ecd46a11065dbf5e7de838b42086334c7bb255",
+          "source": "installed cppcheck generation simplecpp-license.txt"
+        },
+        {
+          "path": "engines/cppcheck/tinyxml2-license.txt",
+          "bytes": 826,
+          "sha256": "035a1f2fd2f6dba120f3c25cd2d04f9987f32405c847c0cb4859fe33e6148f45",
+          "source": "installed cppcheck generation tinyxml2-license.txt"
+        }
+      ]
+    },
+    {
+      "id": "sslyze",
+      "kind": "engine",
+      "name": "SSLyze",
+      "version": "7.0.1",
+      "spdx": "AGPL-3.0-only",
+      "upstream_repo": "https://github.com/nabla-c0d3/sslyze",
+      "upstream_tag": "7.0.1",
+      "files": [
+        {
+          "path": "engines/sslyze/LICENSE.txt",
+          "bytes": 34523,
+          "sha256": "0d96a4ff68ad6d4b6f1f30f713b18d5184912ba8dd389f86aa7710db079abcb0",
+          "source": "https://raw.githubusercontent.com/nabla-c0d3/sslyze/7.0.1/LICENSE.txt"
+        }
+      ]
+    },
+    {
+      "id": "flawfinder",
+      "kind": "engine",
+      "name": "Flawfinder",
+      "version": "2.0.20",
+      "spdx": "GPL-2.0-or-later",
+      "upstream_repo": "https://github.com/david-a-wheeler/flawfinder",
+      "upstream_tag": "2.0.20",
+      "files": [
+        {
+          "path": "engines/flawfinder/COPYING",
+          "bytes": 18007,
+          "sha256": "dcc100d4161cc0b7177545ab6e47216f84857cda3843847c792a25289852dcaa",
+          "source": "https://raw.githubusercontent.com/david-a-wheeler/flawfinder/2.0.20/COPYING"
+        }
+      ]
+    },
+    {
+      "id": "gosec",
+      "kind": "engine",
+      "name": "gosec",
+      "version": "2.30.0",
+      "spdx": "Apache-2.0",
+      "upstream_repo": "https://github.com/securego/gosec",
+      "upstream_tag": "v2.30.0",
+      "files": [
+        {
+          "path": "engines/gosec/LICENSE.txt",
+          "bytes": 9138,
+          "sha256": "2be0a81f30d2b73cb3b5182b969175245042158735fcc8af133929212c772e78",
+          "source": "https://raw.githubusercontent.com/securego/gosec/v2.30.0/LICENSE.txt"
+        }
+      ]
+    },
+    {
+      "id": "foxguard",
+      "kind": "engine",
+      "name": "Foxguard",
+      "version": "0.15.0",
+      "spdx": "Apache-2.0",
+      "upstream_repo": "https://github.com/0sec-labs/foxguard",
+      "upstream_tag": "foxguard-v0.15.0",
+      "files": [
+        {
+          "path": "engines/foxguard/LICENSE",
+          "bytes": 10847,
+          "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2",
+          "source": "https://raw.githubusercontent.com/0sec-labs/foxguard/foxguard-v0.15.0/LICENSE"
+        },
+        {
+          "path": "engines/foxguard/THIRD-PARTY-LICENSES.md",
+          "bytes": 33497,
+          "sha256": "0faca2617e86acec879d61569fa7412d2149247d164b6fa3bb20bf75f8b214ec",
+          "source": "https://raw.githubusercontent.com/0sec-labs/foxguard/foxguard-v0.15.0/THIRD-PARTY-LICENSES.md"
+        }
+      ]
+    },
+    {
+      "id": "python314",
+      "kind": "runtime",
+      "name": "CPython 3.14.11 (Windows x64)",
+      "version": "3.14.11",
+      "spdx": "PSF-2.0",
+      "upstream_repo": "https://github.com/python/cpython",
+      "upstream_tag": "v3.14.11",
+      "source_archive": "https://www.python.org/ftp/python/3.14.11/Python-3.14.11.tgz",
+      "files": [
+        {
+          "path": "runtimes/python314/LICENSE.txt",
+          "bytes": 35407,
+          "sha256": "935cf13e19f8c31b497d20b05d73623431a226b230c3599bc30fa3348979bc68",
+          "source": "runtime/python314/LICENSE.txt"
+        },
+        {
+          "path": "runtimes/python314/site-packages/annotated_doc-0.0.7/LICENSE",
+          "bytes": 1086,
+          "sha256": "fff170779a6acbf65abdb405c087f1cee1786691e4a96a4034517e4a504a0cdf",
+          "source": "runtime/python314 site-packages annotated_doc-0.0.7.dist-info licenses/LICENSE"
+        },
+        {
+          "path": "runtimes/python314/site-packages/annotated_types-0.8.0/LICENSE",
+          "bytes": 1083,
+          "sha256": "fe1049884b1a0d9342901e88e07f32925d24b3121d9972b6a6805fb9824b095d",
+          "source": "runtime/python314 site-packages annotated_types-0.8.0.dist-info licenses/LICENSE"
+        },
+        {
+          "path": "runtimes/python314/site-packages/anyio-4.16.0/LICENSE",
+          "bytes": 1081,
+          "sha256": "5361ac9dc58f2ef5fd2e9b09c68297c17f04950909bbc8023bdb82eacf22c2b0",
+          "source": "runtime/python314 site-packages anyio-4.16.0.dist-info licenses/LICENSE"
+        },
+        {
+          "path": "runtimes/python314/site-packages/bottle-0.13.5/LICENSE",
+          "bytes": 1066,
+          "sha256": "af150257b1f7cce92b6207854f2e8f90ea9ae52d7cac758d13a47bd12e2a2443",
+          "source": "runtime/python314 site-packages bottle-0.13.5.dist-info licenses/LICENSE"
+        },
+        {
+          "path": "runtimes/python314/site-packages/certifi-2026.11.20/LICENSE",
+          "bytes": 989,
+          "sha256": "e93716da6b9c0d5a4a1df60fe695b370f0695603d21f6f83f053e42cfc10caf7",
+          "source": "runtime/python314 site-packages certifi-2026.11.20.dist-info licenses/LICENSE"
+        },
+        {
+          "path": "runtimes/python314/site-packages/cffi-2.1.1/LICENSE",
+          "bytes": 1123,
+          "sha256": "5ba24ddc57067f9249add644c3afc41a5d6dc37e23433ef759d95df370b0af63",
+          "source": "runtime/python314 site-packages cffi-2.1.1.dist-info licenses/LICENSE"
+        },
+        {
+          "path": "runtimes/python314/site-packages/click-8.5.1/LICENSE.txt",
+          "bytes": 1475,
+          "sha256": "9a8ad106a394e853bfe21f42f4e72d592819a22805d991b5f3275029292b658d",
+          "source": "runtime/python314 site-packages click-8.5.1.dist-info licenses/LICENSE.txt"
+        },
+        {
+          "path": "runtimes/python314/site-packages/clr_loader-0.3.1/LICENSE",
+          "bytes": 1079,
+          "sha256": "dd6bdca10cdc3b24c6b0b6cef5fd611b7feb6917f127833283ddcdb310d3b453",
+          "source": "runtime/python314 site-packages clr_loader-0.3.1.dist-info licenses/LICENSE"
+        },
+        {
+          "path": "runtimes/python314/site-packages/colorama-0.4.6/LICENSE.txt",
+          "bytes": 1491,
+          "sha256": "cac35c02686e5d04a5a7140bfb3b36e73aed496656e891102e428886d7930318",
+          "source": "runtime/python314 site-packages colorama-0.4.6.dist-info licenses/LICENSE.txt"
+        },
+        {
+          "path": "runtimes/python314/site-packages/fastapi-0.168.3/LICENSE",
+          "bytes": 1086,
+          "sha256": "4ec89ffc81485b97fec584b2d4a961032eeffe834453894fd9c1274906cc744e",
+          "source": "runtime/python314 site-packages fastapi-0.168.3.dist-info licenses/LICENSE"
+        },
+        {
+          "path": "runtimes/python314/site-packages/h11-0.16.0/LICENSE.txt",
+          "bytes": 1124,
+          "sha256": "37db5bb85926db28a427a25867f10b1232003aea1be69ccb851138adb8e6f361",
+          "source": "runtime/python314 site-packages h11-0.16.0.dist-info licenses/LICENSE.txt"
+        },
+        {
+          "path": "runtimes/python314/site-packages/httpcore-1.0.9/LICENSE.md",
+          "bytes": 1518,
+          "sha256": "fdcb59154c74cbaba16a11242f7740bea9f23d6feb5547917d8c5f94a80392a5",
+          "source": "runtime/python314 site-packages httpcore-1.0.9.dist-info licenses/LICENSE.md"
+        },
+        {
+          "path": "runtimes/python314/site-packages/httpx-0.29.0/LICENSE.md",
+          "bytes": 1508,
+          "sha256": "4ec59d544f12b5f539a3a716fd321ac58ccd8030b465221f2c880200cdf28d8d",
+          "source": "runtime/python314 site-packages httpx-0.29.0.dist-info licenses/LICENSE.md"
+        },
+        {
+          "path": "runtimes/python314/site-packages/idna-3.22/LICENSE.md",
+          "bytes": 1541,
+          "sha256": "1a9a4f0e3d479a27240ddd59a9137a66ab4a0f9dfdc8ca6188cc0bfd85187f04",
+          "source": "runtime/python314 site-packages idna-3.22.dist-info licenses/LICENSE.md"
+        },
+        {
+          "path": "runtimes/python314/site-packages/iniconfig-2.3.1/LICENSE",
+          "bytes": 1098,
+          "sha256": "3409fa91f7ace557894632676656e32264fe5ef7581535725dc9a23774551bd4",
+          "source": "runtime/python314 site-packages iniconfig-2.3.1.dist-info licenses/LICENSE"
+        },
+        {
+          "path": "runtimes/python314/site-packages/jinja2-3.1.6/LICENSE.txt",
+          "bytes": 1475,
+          "sha256": "3b49dcee4105eb37bac10faf1be260408fe85d252b8e9df2e0979fc1e094437b",
+          "source": "runtime/python314 site-packages jinja2-3.1.6.dist-info licenses/LICENSE.txt"
+        },
+        {
+          "path": "runtimes/python314/site-packages/markupsafe-3.0.4/LICENSE.txt",
+          "bytes": 1503,
+          "sha256": "4631ec0db5fd90a547e336817264c6798214338146f8ac94b4a57f96ee8c9ec4",
+          "source": "runtime/python314 site-packages markupsafe-3.0.4.dist-info licenses/LICENSE.txt"
+        },
+        {
+          "path": "runtimes/python314/site-packages/opentelemetry_api-1.46.2/LICENSE",
+          "bytes": 11357,
+          "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+          "source": "runtime/python314 site-packages opentelemetry_api-1.46.2.dist-info licenses/LICENSE"
+        },
+        {
+          "path": "runtimes/python314/site-packages/packaging-26.4/LICENSE",
+          "bytes": 197,
+          "sha256": "cad1ef5bd340d73e074ba614d26f7deaca5c7940c3d8c34852e65c4909686c48",
+          "source": "runtime/python314 site-packages packaging-26.4.dist-info licenses/LICENSE"
+        },
+        {
+          "path": "runtimes/python314/site-packages/packaging-26.4/LICENSE.APACHE",
+          "bytes": 10174,
+          "sha256": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594",
+          "source": "runtime/python314 site-packages packaging-26.4.dist-info licenses/LICENSE.APACHE"
+        },
+        {
+          "path": "runtimes/python314/site-packages/packaging-26.4/LICENSE.BSD",
+          "bytes": 1344,
+          "sha256": "b70e7e9b742f1cc6f948b34c16aa39ffece94196364bc88ff0d2180f0028fac5",
+          "source": "runtime/python314 site-packages packaging-26.4.dist-info licenses/LICENSE.BSD"
+        },
+        {
+          "path": "runtimes/python314/site-packages/pip-26.3/LICENSE.txt",
+          "bytes": 1093,
+          "sha256": "634300a669d49aeae65b12c6c48c924c51a4cdf3d1ff086dc3456dc8bcaa2104",
+          "source": "runtime/python314 site-packages pip-26.3.dist-info licenses/LICENSE.txt"
+        },
+        {
+          "path": "runtimes/python314/site-packages/pip-26.3/src/pip/_vendor/cachecontrol/LICENSE.txt",
+          "bytes": 558,
+          "sha256": "86eeee87be2a43f3ff1f56496f451f69243926f025fedbb033666c304c4c161b",
+          "source": "runtime/python314 site-packages pip-26.3.dist-info licenses/src/pip/_vendor/cachecontrol/LICENSE.txt"
+        },
+        {
+          "path": "runtimes/python314/site-packages/pip-26.3/src/pip/_vendor/certifi/LICENSE",
+          "bytes": 989,
+          "sha256": "e93716da6b9c0d5a4a1df60fe695b370f0695603d21f6f83f053e42cfc10caf7",
+          "source": "runtime/python314 site-packages pip-26.3.dist-info licenses/src/pip/_vendor/certifi/LICENSE"
+        },
+        {
+          "path": "runtimes/python314/site-packages/pip-26.3/src/pip/_vendor/distlib/LICENSE.txt",
+          "bytes": 14531,
+          "sha256": "808e10c8a6ab8deb149ff9b3fb19f447a808094606d712a9ca57fead3552599d",
+          "source": "runtime/python314 site-packages pip-26.3.dist-info licenses/src/pip/_vendor/distlib/LICENSE.txt"
+        },
+        {
+          "path": "runtimes/python314/site-packages/pip-26.3/src/pip/_vendor/distro/LICENSE",
+          "bytes": 11325,
+          "sha256": "cb5e8e7e5f4a3988e1063c142c60dc2df75605f4c46515e776e3aca6df976e14",
+          "source": "runtime/python314 site-packages pip-26.3.dist-info licenses/src/pip/_vendor/distro/LICENSE"
+        },
+        {
+          "path": "runtimes/python314/site-packages/pip-26.3/src/pip/_vendor/idna/LICENSE.md",
+          "bytes": 1541,
+          "sha256": "1a9a4f0e3d479a27240ddd59a9137a66ab4a0f9dfdc8ca6188cc0bfd85187f04",
+          "source": "runtime/python314 site-packages pip-26.3.dist-info licenses/src/pip/_vendor/idna/LICENSE.md"
+        },
+        {
+          "path": "runtimes/python314/site-packages/pip-26.3/src/pip/_vendor/msgpack/COPYING",
+          "bytes": 614,
+          "sha256": "492dedba85da5872f78e6091bcd1fea474d660d35acb4dee964b8aab3f007427",
+          "source": "runtime/python314 site-packages pip-26.3.dist-info licenses/src/pip/_vendor/msgpack/COPYING"
+        },
+        {
+          "path": "runtimes/python314/site-packages/pip-26.3/src/pip/_vendor/packaging/LICENSE",
+          "bytes": 197,
+          "sha256": "cad1ef5bd340d73e074ba614d26f7deaca5c7940c3d8c34852e65c4909686c48",
+          "source": "runtime/python314 site-packages pip-26.3.dist-info licenses/src/pip/_vendor/packaging/LICENSE"
+        },
+        {
+          "path": "runtimes/python314/site-packages/pip-26.3/src/pip/_vendor/packaging/LICENSE.APACHE",
+          "bytes": 10174,
+          "sha256": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594",
+          "source": "runtime/python314 site-packages pip-26.3.dist-info licenses/src/pip/_vendor/packaging/LICENSE.APACHE"
+        },
+        {
+          "path": "runtimes/python314/site-packages/pip-26.3/src/pip/_vendor/packaging/LICENSE.BSD",
+          "bytes": 1344,
+          "sha256": "b70e7e9b742f1cc6f948b34c16aa39ffece94196364bc88ff0d2180f0028fac5",
+          "source": "runtime/python314 site-packages pip-26.3.dist-info licenses/src/pip/_vendor/packaging/LICENSE.BSD"
+        },
+        {
+          "path": "runtimes/python314/site-packages/pip-26.3/src/pip/_vendor/pkg_resources/LICENSE",
+          "bytes": 1023,
+          "sha256": "86da0f01aeae46348a3c3d465195dc1ceccde79f79e87769a64b8da04b2a4741",
+          "source": "runtime/python314 site-packages pip-26.3.dist-info licenses/src/pip/_vendor/pkg_resources/LICENSE"
+        },
+        {
+          "path": "runtimes/python314/site-packages/pip-26.3/src/pip/_vendor/platformdirs/LICENSE",
+          "bytes": 1089,
+          "sha256": "29e0fd62e929850e86eb28c3fdccf0cefdf4fa94879011cffb3d0d4bed6d4db6",
+          "source": "runtime/python314 site-packages pip-26.3.dist-info licenses/src/pip/_vendor/platformdirs/LICENSE"
+        },
+        {
+          "path": "runtimes/python314/site-packages/pip-26.3/src/pip/_vendor/pygments/LICENSE",
+          "bytes": 1331,
+          "sha256": "a9d66f1d526df02e29dce73436d34e56e8632f46c275bbdffc70569e882f9f17",
+          "source": "runtime/python314 site-packages pip-26.3.dist-info licenses/src/pip/_vendor/pygments/LICENSE"
+        },
+        {
+          "path": "runtimes/python314/site-packages/pip-26.3/src/pip/_vendor/pyproject_hooks/LICENSE",
+          "bytes": 1081,
+          "sha256": "1b22b049b5267d6dfc23a67bf4a84d8ec04b9fdfb1a51d360e42b4342c8b4154",
+          "source": "runtime/python314 site-packages pip-26.3.dist-info licenses/src/pip/_vendor/pyproject_hooks/LICENSE"
+        },
+        {
+          "path": "runtimes/python314/site-packages/pip-26.3/src/pip/_vendor/requests/LICENSE",
+          "bytes": 10142,
+          "sha256": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b",
+          "source": "runtime/python314 site-packages pip-26.3.dist-info licenses/src/pip/_vendor/requests/LICENSE"
+        },
+        {
+          "path": "runtimes/python314/site-packages/pip-26.3/src/pip/_vendor/resolvelib/LICENSE",
+          "bytes": 751,
+          "sha256": "f388fd38cad13112c1dc0f669bbe80e7f84541edbafb72f3030d2ca7642c3c9d",
+          "source": "runtime/python314 site-packages pip-26.3.dist-info licenses/src/pip/_vendor/resolvelib/LICENSE"
+        },
+        {
+          "path": "runtimes/python314/site-packages/pip-26.3/src/pip/_vendor/rich/LICENSE",
+          "bytes": 1056,
+          "sha256": "deed7c17a4318158190a3ea239cc879a5a50271cebb98ae7025f48fbe58dca15",
+          "source": "runtime/python314 site-packages pip-26.3.dist-info licenses/src/pip/_vendor/rich/LICENSE"
+        },
+        {
+          "path": "runtimes/python314/site-packages/pip-26.3/src/pip/_vendor/tomli/LICENSE",
+          "bytes": 1072,
+          "sha256": "b80816b0d530b8accb4c2211783790984a6e3b61922c2b5ee92f3372ab2742fe",
+          "source": "runtime/python314 site-packages pip-26.3.dist-info licenses/src/pip/_vendor/tomli/LICENSE"
+        },
+        {
+          "path": "runtimes/python314/site-packages/pip-26.3/src/pip/_vendor/tomli_w/LICENSE",
+          "bytes": 1072,
+          "sha256": "b80816b0d530b8accb4c2211783790984a6e3b61922c2b5ee92f3372ab2742fe",
+          "source": "runtime/python314 site-packages pip-26.3.dist-info licenses/src/pip/_vendor/tomli_w/LICENSE"
+        },
+        {
+          "path": "runtimes/python314/site-packages/pip-26.3/src/pip/_vendor/truststore/LICENSE",
+          "bytes": 1086,
+          "sha256": "33be7b7e8fa4fd19b1760e1a8ed8a668bdab852c91b692dd41424bcb725a9fca",
+          "source": "runtime/python314 site-packages pip-26.3.dist-info licenses/src/pip/_vendor/truststore/LICENSE"
+        },
+        {
+          "path": "runtimes/python314/site-packages/pip-26.3/src/pip/_vendor/urllib3/LICENSE.txt",
+          "bytes": 1093,
+          "sha256": "130e3a64d5fdd5d096a752694634a7d9df284469de86e5732100268041e3d686",
+          "source": "runtime/python314 site-packages pip-26.3.dist-info licenses/src/pip/_vendor/urllib3/LICENSE.txt"
+        },
+        {
+          "path": "runtimes/python314/site-packages/pluggy-1.7.0/LICENSE",
+          "bytes": 1110,
+          "sha256": "d6b65e6c213a5d0b577911d34d6e5949b9f59d76c238c5071a2f3fc16cfb2606",
+          "source": "runtime/python314 site-packages pluggy-1.7.0.dist-info licenses/LICENSE"
+        },
+        {
+          "path": "runtimes/python314/site-packages/pycparser-3.12/LICENSE",
+          "bytes": 1543,
+          "sha256": "0a9e78156ae8b96caf1b4f11ac2df424b83de29736f9e757630548a6272fdf90",
+          "source": "runtime/python314 site-packages pycparser-3.12.dist-info licenses/LICENSE"
+        },
+        {
+          "path": "runtimes/python314/site-packages/pydantic-2.14.4/LICENSE",
+          "bytes": 1129,
+          "sha256": "a9e186f3ca16b5eef84318e7a701721351a00cb7b8ae3a4394b67b49e3529ef3",
+          "source": "runtime/python314 site-packages pydantic-2.14.4.dist-info licenses/LICENSE"
+        },
+        {
+          "path": "runtimes/python314/site-packages/pydantic_core-2.50.5/LICENSE",
+          "bytes": 1101,
+          "sha256": "fbe7f615f18d135c07000e5a86325db27f42c7729699ef166ac1f7a3f4586bf4",
+          "source": "runtime/python314 site-packages pydantic_core-2.50.5.dist-info licenses/LICENSE"
+        },
+        {
+          "path": "runtimes/python314/site-packages/pygments-2.21.1/LICENSE",
+          "bytes": 1331,
+          "sha256": "a9d66f1d526df02e29dce73436d34e56e8632f46c275bbdffc70569e882f9f17",
+          "source": "runtime/python314 site-packages pygments-2.21.1.dist-info licenses/LICENSE"
+        },
+        {
+          "path": "runtimes/python314/site-packages/pyinstaller-6.22.3/COPYING.txt",
+          "bytes": 32604,
+          "sha256": "0598064c7d2718e38d7914a7d08343b2fa008e3bea9ebba2aa7a6ffa5900dd64",
+          "source": "runtime/python314 site-packages pyinstaller-6.22.3.dist-info licenses/COPYING.txt"
+        },
+        {
+          "path": "runtimes/python314/site-packages/pyinstaller_hooks_contrib-2026.11/LICENSE",
+          "bytes": 27666,
+          "sha256": "91d0baaff00773038e72c0a1fc9d5d2d38706b7a2b9c04f34296608f931b9cd0",
+          "source": "runtime/python314 site-packages pyinstaller_hooks_contrib-2026.11.dist-info licenses/LICENSE"
+        },
+        {
+          "path": "runtimes/python314/site-packages/pytest-9.2.0/LICENSE",
+          "bytes": 1091,
+          "sha256": "ca836a5f9ecca3b2f350230faa20a48fb8b145653b5568d784862df864706b9b",
+          "source": "runtime/python314 site-packages pytest-9.2.0.dist-info licenses/LICENSE"
+        },
+        {
+          "path": "runtimes/python314/site-packages/python_multipart-0.0.37/LICENSE.txt",
+          "bytes": 11358,
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+          "source": "runtime/python314 site-packages python_multipart-0.0.37.dist-info licenses/LICENSE.txt"
+        },
+        {
+          "path": "runtimes/python314/site-packages/pythonnet-3.2.1/LICENSE",
+          "bytes": 1104,
+          "sha256": "e1dc3a6ff017a6800dc27a7220500f512b95fbcd996d38ebbbff85c693245369",
+          "source": "runtime/python314 site-packages pythonnet-3.2.1.dist-info licenses/LICENSE"
+        },
+        {
+          "path": "runtimes/python314/site-packages/pywebview-6.2.1/LICENSE",
+          "bytes": 1518,
+          "sha256": "4a988dd3598832cd3653de20dc33cb677d0fb53ab5551c879ca31280ae653675",
+          "source": "runtime/python314 site-packages pywebview-6.2.1.dist-info licenses/LICENSE"
+        },
+        {
+          "path": "runtimes/python314/site-packages/setuptools-84.2.1/LICENSE",
+          "bytes": 1023,
+          "sha256": "86da0f01aeae46348a3c3d465195dc1ceccde79f79e87769a64b8da04b2a4741",
+          "source": "runtime/python314 site-packages setuptools-84.2.1.dist-info licenses/LICENSE"
+        },
+        {
+          "path": "runtimes/python314/site-packages/starlette-1.11.0/LICENSE.md",
+          "bytes": 1518,
+          "sha256": "dcb95677a02240243187e964f941847d19b17821cf99e5afae684fab328c19bf",
+          "source": "runtime/python314 site-packages starlette-1.11.0.dist-info licenses/LICENSE.md"
+        },
+        {
+          "path": "runtimes/python314/site-packages/typing_extensions-4.16.0/LICENSE",
+          "bytes": 13936,
+          "sha256": "3b2f81fe21d181c499c59a256c8e1968455d6689d269aa85373bfb6af41da3bf",
+          "source": "runtime/python314 site-packages typing_extensions-4.16.0.dist-info licenses/LICENSE"
+        },
+        {
+          "path": "runtimes/python314/site-packages/typing_inspection-0.4.5/LICENSE",
+          "bytes": 1090,
+          "sha256": "804b59b25f2c31bd278f9202a19ae49a3945aa2664387e2d0a128c7cacc61ec3",
+          "source": "runtime/python314 site-packages typing_inspection-0.4.5.dist-info licenses/LICENSE"
+        },
+        {
+          "path": "runtimes/python314/site-packages/tzdata-2026.6/LICENSE",
+          "bytes": 625,
+          "sha256": "df58f69ea88683035d720b5375bcef0cf5aeaa98a1d098d572e0992c378deb46",
+          "source": "runtime/python314 site-packages tzdata-2026.6.dist-info licenses/LICENSE"
+        },
+        {
+          "path": "runtimes/python314/site-packages/tzdata-2026.6/licenses/LICENSE_APACHE",
+          "bytes": 11357,
+          "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+          "source": "runtime/python314 site-packages tzdata-2026.6.dist-info licenses/licenses/LICENSE_APACHE"
+        },
+        {
+          "path": "runtimes/python314/site-packages/uvicorn-0.58.0/LICENSE.md",
+          "bytes": 1526,
+          "sha256": "efe1acf3e62fb99c288b0ec73e5a773b7268ef4320fe757ea994214e4b63c371",
+          "source": "runtime/python314 site-packages uvicorn-0.58.0.dist-info licenses/LICENSE.md"
+        }
+      ]
+    },
+    {
+      "id": "python313",
+      "kind": "runtime",
+      "name": "CPython 3.13.17 (Windows x64)",
+      "version": "3.13.17",
+      "spdx": "PSF-2.0",
+      "upstream_repo": "https://github.com/python/cpython",
+      "upstream_tag": "v3.13.17",
+      "source_archive": "https://www.python.org/ftp/python/3.13.17/Python-3.13.17.tgz",
+      "files": [
+        {
+          "path": "runtimes/python313/LICENSE.txt",
+          "bytes": 33861,
+          "sha256": "62bec384df47b0328307db41455ff6ea2559e5546b394ac69148561b21703120",
+          "source": "runtime/python313/LICENSE.txt"
+        },
+        {
+          "path": "runtimes/python313/site-packages/pip-26.2.2/LICENSE.txt",
+          "bytes": 1093,
+          "sha256": "634300a669d49aeae65b12c6c48c924c51a4cdf3d1ff086dc3456dc8bcaa2104",
+          "source": "runtime/python313 site-packages pip-26.2.2.dist-info licenses/LICENSE.txt"
+        },
+        {
+          "path": "runtimes/python313/site-packages/pip-26.2.2/src/pip/_vendor/cachecontrol/LICENSE.txt",
+          "bytes": 558,
+          "sha256": "86eeee87be2a43f3ff1f56496f451f69243926f025fedbb033666c304c4c161b",
+          "source": "runtime/python313 site-packages pip-26.2.2.dist-info licenses/src/pip/_vendor/cachecontrol/LICENSE.txt"
+        },
+        {
+          "path": "runtimes/python313/site-packages/pip-26.2.2/src/pip/_vendor/certifi/LICENSE",
+          "bytes": 989,
+          "sha256": "e93716da6b9c0d5a4a1df60fe695b370f0695603d21f6f83f053e42cfc10caf7",
+          "source": "runtime/python313 site-packages pip-26.2.2.dist-info licenses/src/pip/_vendor/certifi/LICENSE"
+        },
+        {
+          "path": "runtimes/python313/site-packages/pip-26.2.2/src/pip/_vendor/distlib/LICENSE.txt",
+          "bytes": 14531,
+          "sha256": "808e10c8a6ab8deb149ff9b3fb19f447a808094606d712a9ca57fead3552599d",
+          "source": "runtime/python313 site-packages pip-26.2.2.dist-info licenses/src/pip/_vendor/distlib/LICENSE.txt"
+        },
+        {
+          "path": "runtimes/python313/site-packages/pip-26.2.2/src/pip/_vendor/distro/LICENSE",
+          "bytes": 11325,
+          "sha256": "cb5e8e7e5f4a3988e1063c142c60dc2df75605f4c46515e776e3aca6df976e14",
+          "source": "runtime/python313 site-packages pip-26.2.2.dist-info licenses/src/pip/_vendor/distro/LICENSE"
+        },
+        {
+          "path": "runtimes/python313/site-packages/pip-26.2.2/src/pip/_vendor/idna/LICENSE.md",
+          "bytes": 1541,
+          "sha256": "1a9a4f0e3d479a27240ddd59a9137a66ab4a0f9dfdc8ca6188cc0bfd85187f04",
+          "source": "runtime/python313 site-packages pip-26.2.2.dist-info licenses/src/pip/_vendor/idna/LICENSE.md"
+        },
+        {
+          "path": "runtimes/python313/site-packages/pip-26.2.2/src/pip/_vendor/msgpack/COPYING",
+          "bytes": 614,
+          "sha256": "492dedba85da5872f78e6091bcd1fea474d660d35acb4dee964b8aab3f007427",
+          "source": "runtime/python313 site-packages pip-26.2.2.dist-info licenses/src/pip/_vendor/msgpack/COPYING"
+        },
+        {
+          "path": "runtimes/python313/site-packages/pip-26.2.2/src/pip/_vendor/packaging/LICENSE",
+          "bytes": 197,
+          "sha256": "cad1ef5bd340d73e074ba614d26f7deaca5c7940c3d8c34852e65c4909686c48",
+          "source": "runtime/python313 site-packages pip-26.2.2.dist-info licenses/src/pip/_vendor/packaging/LICENSE"
+        },
+        {
+          "path": "runtimes/python313/site-packages/pip-26.2.2/src/pip/_vendor/packaging/LICENSE.APACHE",
+          "bytes": 10174,
+          "sha256": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594",
+          "source": "runtime/python313 site-packages pip-26.2.2.dist-info licenses/src/pip/_vendor/packaging/LICENSE.APACHE"
+        },
+        {
+          "path": "runtimes/python313/site-packages/pip-26.2.2/src/pip/_vendor/packaging/LICENSE.BSD",
+          "bytes": 1344,
+          "sha256": "b70e7e9b742f1cc6f948b34c16aa39ffece94196364bc88ff0d2180f0028fac5",
+          "source": "runtime/python313 site-packages pip-26.2.2.dist-info licenses/src/pip/_vendor/packaging/LICENSE.BSD"
+        },
+        {
+          "path": "runtimes/python313/site-packages/pip-26.2.2/src/pip/_vendor/pkg_resources/LICENSE",
+          "bytes": 1023,
+          "sha256": "86da0f01aeae46348a3c3d465195dc1ceccde79f79e87769a64b8da04b2a4741",
+          "source": "runtime/python313 site-packages pip-26.2.2.dist-info licenses/src/pip/_vendor/pkg_resources/LICENSE"
+        },
+        {
+          "path": "runtimes/python313/site-packages/pip-26.2.2/src/pip/_vendor/platformdirs/LICENSE",
+          "bytes": 1089,
+          "sha256": "29e0fd62e929850e86eb28c3fdccf0cefdf4fa94879011cffb3d0d4bed6d4db6",
+          "source": "runtime/python313 site-packages pip-26.2.2.dist-info licenses/src/pip/_vendor/platformdirs/LICENSE"
+        },
+        {
+          "path": "runtimes/python313/site-packages/pip-26.2.2/src/pip/_vendor/pygments/LICENSE",
+          "bytes": 1331,
+          "sha256": "a9d66f1d526df02e29dce73436d34e56e8632f46c275bbdffc70569e882f9f17",
+          "source": "runtime/python313 site-packages pip-26.2.2.dist-info licenses/src/pip/_vendor/pygments/LICENSE"
+        },
+        {
+          "path": "runtimes/python313/site-packages/pip-26.2.2/src/pip/_vendor/pyproject_hooks/LICENSE",
+          "bytes": 1081,
+          "sha256": "1b22b049b5267d6dfc23a67bf4a84d8ec04b9fdfb1a51d360e42b4342c8b4154",
+          "source": "runtime/python313 site-packages pip-26.2.2.dist-info licenses/src/pip/_vendor/pyproject_hooks/LICENSE"
+        },
+        {
+          "path": "runtimes/python313/site-packages/pip-26.2.2/src/pip/_vendor/requests/LICENSE",
+          "bytes": 10142,
+          "sha256": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b",
+          "source": "runtime/python313 site-packages pip-26.2.2.dist-info licenses/src/pip/_vendor/requests/LICENSE"
+        },
+        {
+          "path": "runtimes/python313/site-packages/pip-26.2.2/src/pip/_vendor/resolvelib/LICENSE",
+          "bytes": 751,
+          "sha256": "f388fd38cad13112c1dc0f669bbe80e7f84541edbafb72f3030d2ca7642c3c9d",
+          "source": "runtime/python313 site-packages pip-26.2.2.dist-info licenses/src/pip/_vendor/resolvelib/LICENSE"
+        },
+        {
+          "path": "runtimes/python313/site-packages/pip-26.2.2/src/pip/_vendor/rich/LICENSE",
+          "bytes": 1056,
+          "sha256": "deed7c17a4318158190a3ea239cc879a5a50271cebb98ae7025f48fbe58dca15",
+          "source": "runtime/python313 site-packages pip-26.2.2.dist-info licenses/src/pip/_vendor/rich/LICENSE"
+        },
+        {
+          "path": "runtimes/python313/site-packages/pip-26.2.2/src/pip/_vendor/tomli/LICENSE",
+          "bytes": 1072,
+          "sha256": "b80816b0d530b8accb4c2211783790984a6e3b61922c2b5ee92f3372ab2742fe",
+          "source": "runtime/python313 site-packages pip-26.2.2.dist-info licenses/src/pip/_vendor/tomli/LICENSE"
+        },
+        {
+          "path": "runtimes/python313/site-packages/pip-26.2.2/src/pip/_vendor/tomli_w/LICENSE",
+          "bytes": 1072,
+          "sha256": "b80816b0d530b8accb4c2211783790984a6e3b61922c2b5ee92f3372ab2742fe",
+          "source": "runtime/python313 site-packages pip-26.2.2.dist-info licenses/src/pip/_vendor/tomli_w/LICENSE"
+        },
+        {
+          "path": "runtimes/python313/site-packages/pip-26.2.2/src/pip/_vendor/truststore/LICENSE",
+          "bytes": 1086,
+          "sha256": "33be7b7e8fa4fd19b1760e1a8ed8a668bdab852c91b692dd41424bcb725a9fca",
+          "source": "runtime/python313 site-packages pip-26.2.2.dist-info licenses/src/pip/_vendor/truststore/LICENSE"
+        },
+        {
+          "path": "runtimes/python313/site-packages/pip-26.2.2/src/pip/_vendor/urllib3/LICENSE.txt",
+          "bytes": 1093,
+          "sha256": "130e3a64d5fdd5d096a752694634a7d9df284469de86e5732100268041e3d686",
+          "source": "runtime/python313 site-packages pip-26.2.2.dist-info licenses/src/pip/_vendor/urllib3/LICENSE.txt"
+        }
+      ]
+    },
+    {
+      "id": "node",
+      "kind": "runtime",
+      "name": "Node.js 26.15.1 LTS (Windows x64)",
+      "version": "26.15.1",
+      "spdx": "MIT",
+      "upstream_repo": "https://github.com/nodejs/node",
+      "upstream_tag": "v26.15.1",
+      "source_archive": "https://nodejs.org/dist/v26.15.1/node-v26.15.1.tar.gz",
+      "files": [
+        {
+          "path": "runtimes/node/LICENSE",
+          "bytes": 159304,
+          "sha256": "3beb78cf1cf99561e707dca09955f16a08daa91fa38a4f13860dd04311f75042",
+          "source": "runtime/node/LICENSE"
+        }
+      ]
+    },
+    {
+      "id": "jre",
+      "kind": "runtime",
+      "name": "Eclipse Temurin JRE 21.0.13.1+2",
+      "version": "21.0.13.1+2",
+      "spdx": "GPL-2.0-only WITH Classpath-exception-2.0",
+      "upstream_repo": "https://github.com/adoptium/jdk21u",
+      "upstream_tag": "jdk-21.0.13.1-ga",
+      "source_archive": "https://github.com/adoptium/jdk21u/archive/refs/tags/jdk-21.0.13.1-ga.tar.gz",
+      "binary_release": "https://github.com/adoptium/temurin21-binaries/releases/tag/jdk-21.0.13.1%2B2",
+      "files": [
+        {
+          "path": "runtimes/jre/NOTICE",
+          "bytes": 2400,
+          "sha256": "c02756bcd9fa8191bf0fda4451bc018414dd44ee35bf09922c24377a475e4b5a",
+          "source": "runtime/jre/NOTICE"
+        },
+        {
+          "path": "runtimes/jre/legal/java.base/ADDITIONAL_LICENSE_INFO",
+          "bytes": 2114,
+          "sha256": "a69bce275ba7a3570af6579cb0f55682cd75fedfcd49e0e8e9022270c447c916",
+          "source": "runtime/jre/legal"
+        },
+        {
+          "path": "runtimes/jre/legal/java.base/aes.md",
+          "bytes": 1444,
+          "sha256": "45c6d4da48325edfbff3dcf71c704e504c057904435ed23c6d57046d551eb69d",
+          "source": "runtime/jre/legal"
+        },
+        {
+          "path": "runtimes/jre/legal/java.base/asm.md",
+          "bytes": 1582,
+          "sha256": "683be15695bd248272d60f5b7fbe5e126a935ea6bf231a624a9aa164733e1d1d",
+          "source": "runtime/jre/legal"
+        },
+        {
+          "path": "runtimes/jre/legal/java.base/ASSEMBLY_EXCEPTION",
+          "bytes": 1514,
+          "sha256": "75292f03bf23d3db7c985aecc191029b93883200721ed23ed34a2e601463df33",
+          "source": "runtime/jre/legal"
+        },
+        {
+          "path": "runtimes/jre/legal/java.base/c-libutl.md",
+          "bytes": 1556,
+          "sha256": "bef40679922d6fdfb7e4ddb223ad6722300f6054ba737bbf6188d60fcec517f9",
+          "source": "runtime/jre/legal"
+        },
+        {
+          "path": "runtimes/jre/legal/java.base/cldr.md",
+          "bytes": 9601,
+          "sha256": "19515e14a240e022640e95b61b5095127fa9690755950b4a2b0a02e783e08163",
+          "source": "runtime/jre/legal"
+        },
+        {
+          "path": "runtimes/jre/legal/java.base/icu.md",
+          "bytes": 30197,
+          "sha256": "1bf28459c6e0af9f3429f4f8becd1668d6544055f8df240277456bc4b3d8a752",
+          "source": "runtime/jre/legal"
+        },
+        {
+          "path": "runtimes/jre/legal/java.base/LICENSE",
+          "bytes": 19274,
+          "sha256": "4b9abebc4338048a7c2dc184e9f800deb349366bdf28eb23c2677a77b4c87726",
+          "source": "runtime/jre/legal"
+        },
+        {
+          "path": "runtimes/jre/legal/java.base/public_suffix.md",
+          "bytes": 17783,
+          "sha256": "861de1e4992a7d28f1de25c73cd50d26a94779ebd749c0643fecfa56442c3429",
+          "source": "runtime/jre/legal"
+        },
+        {
+          "path": "runtimes/jre/legal/java.base/siphash.md",
+          "bytes": 8256,
+          "sha256": "5a792b5a74ad2a5f3d6a7ad8b7a841116e58a772c18bc6e392320a365b222c76",
+          "source": "runtime/jre/legal"
+        },
+        {
+          "path": "runtimes/jre/legal/java.base/unicode.md",
+          "bytes": 9078,
+          "sha256": "6f72f10d166b2c2e8a395e03e734c5afc852b59aeca73ced124f6b9c96268d53",
+          "source": "runtime/jre/legal"
+        },
+        {
+          "path": "runtimes/jre/legal/java.base/wepoll.md",
+          "bytes": 1454,
+          "sha256": "3ac2992770080453b98c42afa807ba4b2c1738ef756b92a55c645f55e7df48f0",
+          "source": "runtime/jre/legal"
+        },
+        {
+          "path": "runtimes/jre/legal/java.base/zlib.md",
+          "bytes": 1010,
+          "sha256": "c9c70c36a1f0325e8788771906202d42ba6ab4205caca44ec0f665707e83226b",
+          "source": "runtime/jre/legal"
+        },
+        {
+          "path": "runtimes/jre/legal/java.compiler/ADDITIONAL_LICENSE_INFO",
+          "bytes": 49,
+          "sha256": "ebf9777bd307ed789ceabf282a9aca168c391c7f48e15a60939352efb3ea33f9",
+          "source": "runtime/jre/legal"
+        },
+        {
+          "path": "runtimes/jre/legal/java.compiler/ASSEMBLY_EXCEPTION",
+          "bytes": 44,
+          "sha256": "b998cda101e5a1ebcfb5ff9cddd76ed43a2f2169676592d428b7c0d780665f2a",
+          "source": "runtime/jre/legal"
+        },
+        {
+          "path": "runtimes/jre/legal/java.compiler/LICENSE",
+          "bytes": 33,
+          "sha256": "86e0516b888276a492b19f9a84f5a866ed36925fae1510b3a94a0b6213e69192",
+          "source": "runtime/jre/legal"
+        },
+        {
+          "path": "runtimes/jre/legal/java.datatransfer/ADDITIONAL_LICENSE_INFO",
+          "bytes": 49,
+          "sha256": "ebf9777bd307ed789ceabf282a9aca168c391c7f48e15a60939352efb3ea33f9",
+          "source": "runtime/jre/legal"
+        },
+        {
+          "path": "runtimes/jre/legal/java.datatransfer/ASSEMBLY_EXCEPTION",
+          "bytes": 44,
+          "sha256": "b998cda101e5a1ebcfb5ff9cddd76ed43a2f2169676592d428b7c0d780665f2a",
+          "source": "runtime/jre/legal"
+        },
+        {
+          "path": "runtimes/jre/legal/java.datatransfer/LICENSE",
+          "bytes": 33,
+          "sha256": "86e0516b888276a492b19f9a84f5a866ed36925fae1510b3a94a0b6213e69192",
+          "source": "runtime/jre/legal"
+        },
+        {
+          "path": "runtimes/jre/legal/java.desktop/ADDITIONAL_LICENSE_INFO",
+          "bytes": 49,
+          "sha256": "ebf9777bd307ed789ceabf282a9aca168c391c7f48e15a60939352efb3ea33f9",
+          "source": "runtime/jre/legal"
+        },
+        {
+          "path": "runtimes/jre/legal/java.desktop/ASSEMBLY_EXCEPTION",
+          "bytes": 44,
+          "sha256": "b998cda101e5a1ebcfb5ff9cddd76ed43a2f2169676592d428b7c0d780665f2a",
+          "source": "runtime/jre/legal"
+        },
+        {
+          "path": "runtimes/jre/legal/java.desktop/colorimaging.md",
+          "bytes": 167,
+          "sha256": "04d61e3e8e71dd452ebe52008af5378d9f6640d14578aeb515dc5375973b0189",
+          "source": "runtime/jre/legal"
+        },
+        {
+          "path": "runtimes/jre/legal/java.desktop/freetype.md",
+          "bytes": 30465,
+          "sha256": "2bd2fcac6bc28990b35561035f9e664589bc8be7ebb8a6b17739f48540d0f1eb",
+          "source": "runtime/jre/legal"
+        },
+        {
+          "path": "runtimes/jre/legal/java.desktop/giflib.md",
+          "bytes": 1689,
+          "sha256": "206aab89ec75968e48a6a1ed6df7d8b9bfb7aea12cbe4c9345d93e5d97460a25",
+          "source": "runtime/jre/legal"
+        },
+        {
+          "path": "runtimes/jre/legal/java.desktop/harfbuzz.md",
+          "bytes": 3629,
+          "sha256": "5ec7cba7f8e7fc3a089213140aab6fa1b3bd5bf8a91bf8bddb3b8d315fc5f7d0",
+          "source": "runtime/jre/legal"
+        },
+        {
+          "path": "runtimes/jre/legal/java.desktop/jpeg.md",
+          "bytes": 3474,
+          "sha256": "c1dfb9719a71ad9f861f8728550542d681e25c8ef40e6393606e6e2a0c1d653a",
+          "source": "runtime/jre/legal"
+        },
+        {
+          "path": "runtimes/jre/legal/java.desktop/lcms.md",
+          "bytes": 2654,
+          "sha256": "843f9f6fa9c3f8109fcf4d5fe74caf7f2ae8e9bcd92238e4aff2d428c932b24b",
+          "source": "runtime/jre/legal"
+        },
+        {
+          "path": "runtimes/jre/legal/java.desktop/libpng.md",
+          "bytes": 7556,
+          "sha256": "7cfe7b6d6e6f73deec9c2e5f3a935b29b459c65f3c291359a71cce2313f3d132",
+          "source": "runtime/jre/legal"
+        },
+        {
+          "path": "runtimes/jre/legal/java.desktop/LICENSE",
+          "bytes": 33,
+          "sha256": "86e0516b888276a492b19f9a84f5a866ed36925fae1510b3a94a0b6213e69192",
+          "source": "runtime/jre/legal"
+        },
+        {
+          "path": "runtimes/jre/legal/java.desktop/mesa3d.md",
+          "bytes": 5732,
+          "sha256": "63f4e6f75caebbccb95d903fb43e46ac7111b3624d0a34f146b276d7d9e7b152",
+          "source": "runtime/jre/legal"
+        },
+        {
+          "path": "runtimes/jre/legal/java.instrument/ADDITIONAL_LICENSE_INFO",
+          "bytes": 49,
+          "sha256": "ebf9777bd307ed789ceabf282a9aca168c391c7f48e15a60939352efb3ea33f9",
+          "source": "runtime/jre/legal"
+        },
+        {
+          "path": "runtimes/jre/legal/java.instrument/ASSEMBLY_EXCEPTION",
+          "bytes": 44,
+          "sha256": "b998cda101e5a1ebcfb5ff9cddd76ed43a2f2169676592d428b7c0d780665f2a",
+          "source": "runtime/jre/legal"
+        },
+        {
+          "path": "runtimes/jre/legal/java.instrument/LICENSE",
+          "bytes": 33,
+          "sha256": "86e0516b888276a492b19f9a84f5a866ed36925fae1510b3a94a0b6213e69192",
+          "source": "runtime/jre/legal"
+        },
+        {
+          "path": "runtimes/jre/legal/java.logging/ADDITIONAL_LICENSE_INFO",
+          "bytes": 49,
+          "sha256": "ebf9777bd307ed789ceabf282a9aca168c391c7f48e15a60939352efb3ea33f9",
+          "source": "runtime/jre/legal"
+        },
+        {
+          "path": "runtimes/jre/legal/java.logging/ASSEMBLY_EXCEPTION",
+          "bytes": 44,
+          "sha256": "b998cda101e5a1ebcfb5ff9cddd76ed43a2f2169676592d428b7c0d780665f2a",
+          "source": "runtime/jre/legal"
+        },
+        {
+          "path": "runtimes/jre/legal/java.logging/LICENSE",
+          "bytes": 33,
+          "sha256": "86e0516b888276a492b19f9a84f5a866ed36925fae1510b3a94a0b6213e69192",
+          "source": "runtime/jre/legal"
+        },
+        {
+          "path": "runtimes/jre/legal/java.management/ADDITIONAL_LICENSE_INFO",
+          "bytes": 49,
+          "sha256": "ebf9777bd307ed789ceabf282a9aca168c391c7f48e15a60939352efb3ea33f9",
+          "source": "runtime/jre/legal"
+        },
+        {
+          "path": "runtimes/jre/legal/java.management/ASSEMBLY_EXCEPTION",
+          "bytes": 44,
+          "sha256": "b998cda101e5a1ebcfb5ff9cddd76ed43a2f2169676592d428b7c0d780665f2a",
+          "source": "runtime/jre/legal"
+        },
+        {
+          "path": "runtimes/jre/legal/java.management/LICENSE",
+          "bytes": 33,
+          "sha256": "86e0516b888276a492b19f9a84f5a866ed36925fae1510b3a94a0b6213e69192",
+          "source": "runtime/jre/legal"
+        },
+        {
+          "path": "runtimes/jre/legal/java.management.rmi/ADDITIONAL_LICENSE_INFO",
+          "bytes": 49,
+          "sha256": "ebf9777bd307ed789ceabf282a9aca168c391c7f48e15a60939352efb3ea33f9",
+          "source": "runtime/jre/legal"
+        },
+        {
+          "path": "runtimes/jre/legal/java.management.rmi/ASSEMBLY_EXCEPTION",
+          "bytes": 44,
+          "sha256": "b998cda101e5a1ebcfb5ff9cddd76ed43a2f2169676592d428b7c0d780665f2a",
+          "source": "runtime/jre/legal"
+        },
+        {
+          "path": "runtimes/jre/legal/java.management.rmi/LICENSE",
+          "bytes": 33,
+          "sha256": "86e0516b888276a492b19f9a84f5a866ed36925fae1510b3a94a0b6213e69192",
+          "source": "runtime/jre/legal"
+        },
+        {
+          "path": "runtimes/jre/legal/java.naming/ADDITIONAL_LICENSE_INFO",
+          "bytes": 49,
+          "sha256": "ebf9777bd307ed789ceabf282a9aca168c391c7f48e15a60939352efb3ea33f9",
+          "source": "runtime/jre/legal"
+        },
+        {
+          "path": "runtimes/jre/legal/java.naming/ASSEMBLY_EXCEPTION",
+          "bytes": 44,
+          "sha256": "b998cda101e5a1ebcfb5ff9cddd76ed43a2f2169676592d428b7c0d780665f2a",
+          "source": "runtime/jre/legal"
+        },
+        {
+          "path": "runtimes/jre/legal/java.naming/LICENSE",
+          "bytes": 33,
+          "sha256": "86e0516b888276a492b19f9a84f5a866ed36925fae1510b3a94a0b6213e69192",
+          "source": "runtime/jre/legal"
+        },
+        {
+          "path": "runtimes/jre/legal/java.net.http/ADDITIONAL_LICENSE_INFO",
+          "bytes": 49,
+          "sha256": "ebf9777bd307ed789ceabf282a9aca168c391c7f48e15a60939352efb3ea33f9",
+          "source": "runtime/jre/legal"
+        },
+        {
+          "path": "runtimes/jre/legal/java.net.http/ASSEMBLY_EXCEPTION",
+          "bytes": 44,
+          "sha256": "b998cda101e5a1ebcfb5ff9cddd76ed43a2f2169676592d428b7c0d780665f2a",
+          "source": "runtime/jre/legal"
+        },
+        {
+          "path": "runtimes/jre/legal/java.net.http/LICENSE",
+          "bytes": 33,
+          "sha256": "86e0516b888276a492b19f9a84f5a866ed36925fae1510b3a94a0b6213e69192",
+          "source": "runtime/jre/legal"
+        },
+        {
+          "path": "runtimes/jre/legal/java.prefs/ADDITIONAL_LICENSE_INFO",
+          "bytes": 49,
+          "sha256": "ebf9777bd307ed789ceabf282a9aca168c391c7f48e15a60939352efb3ea33f9",
+          "source": "runtime/jre/legal"
+        },
+        {
+          "path": "runtimes/jre/legal/java.prefs/ASSEMBLY_EXCEPTION",
+          "bytes": 44,
+          "sha256": "b998cda101e5a1ebcfb5ff9cddd76ed43a2f2169676592d428b7c0d780665f2a",
+          "source": "runtime/jre/legal"
+        },
+        {
+          "path": "runtimes/jre/legal/java.prefs/LICENSE",
+          "bytes": 33,
+          "sha256": "86e0516b888276a492b19f9a84f5a866ed36925fae1510b3a94a0b6213e69192",
+          "source": "runtime/jre/legal"
+        },
+        {
+          "path": "runtimes/jre/legal/java.rmi/ADDITIONAL_LICENSE_INFO",
+          "bytes": 49,
+          "sha256": "ebf9777bd307ed789ceabf282a9aca168c391c7f48e15a60939352efb3ea33f9",
+          "source": "runtime/jre/legal"
+        },
+        {
+          "path": "runtimes/jre/legal/java.rmi/ASSEMBLY_EXCEPTION",
+          "bytes": 44,
+          "sha256": "b998cda101e5a1ebcfb5ff9cddd76ed43a2f2169676592d428b7c0d780665f2a",
+          "source": "runtime/jre/legal"
+        },
+        {
+          "path": "runtimes/jre/legal/java.rmi/LICENSE",
+          "bytes": 33,
+          "sha256": "86e0516b888276a492b19f9a84f5a866ed36925fae1510b3a94a0b6213e69192",
+          "source": "runtime/jre/legal"
+        },
+        {
+          "path": "runtimes/jre/legal/java.scripting/ADDITIONAL_LICENSE_INFO",
+          "bytes": 49,
+          "sha256": "ebf9777bd307ed789ceabf282a9aca168c391c7f48e15a60939352efb3ea33f9",
+          "source": "runtime/jre/legal"
+        },
+        {
+          "path": "runtimes/jre/legal/java.scripting/ASSEMBLY_EXCEPTION",
+          "bytes": 44,
+          "sha256": "b998cda101e5a1ebcfb5ff9cddd76ed43a2f2169676592d428b7c0d780665f2a",
+          "source": "runtime/jre/legal"
+        },
+        {
+          "path": "runtimes/jre/legal/java.scripting/LICENSE",
+          "bytes": 33,
+          "sha256": "86e0516b888276a492b19f9a84f5a866ed36925fae1510b3a94a0b6213e69192",
+          "source": "runtime/jre/legal"
+        },
+        {
+          "path": "runtimes/jre/legal/java.se/ADDITIONAL_LICENSE_INFO",
+          "bytes": 49,
+          "sha256": "ebf9777bd307ed789ceabf282a9aca168c391c7f48e15a60939352efb3ea33f9",
+          "source": "runtime/jre/legal"
+        },
+        {
+          "path": "runtimes/jre/legal/java.se/ASSEMBLY_EXCEPTION",
+          "bytes": 44,
+          "sha256": "b998cda101e5a1ebcfb5ff9cddd76ed43a2f2169676592d428b7c0d780665f2a",
+          "source": "runtime/jre/legal"
+        },
+        {
+          "path": "runtimes/jre/legal/java.se/LICENSE",
+          "bytes": 33,
+          "sha256": "86e0516b888276a492b19f9a84f5a866ed36925fae1510b3a94a0b6213e69192",
+          "source": "runtime/jre/legal"
+        },
+        {
+          "path": "runtimes/jre/legal/java.security.jgss/ADDITIONAL_LICENSE_INFO",
+          "bytes": 49,
+          "sha256": "ebf9777bd307ed789ceabf282a9aca168c391c7f48e15a60939352efb3ea33f9",
+          "source": "runtime/jre/legal"
+        },
+        {
+          "path": "runtimes/jre/legal/java.security.jgss/ASSEMBLY_EXCEPTION",
+          "bytes": 44,
+          "sha256": "b998cda101e5a1ebcfb5ff9cddd76ed43a2f2169676592d428b7c0d780665f2a",
+          "source": "runtime/jre/legal"
+        },
+        {
+          "path": "runtimes/jre/legal/java.security.jgss/LICENSE",
+          "bytes": 33,
+          "sha256": "86e0516b888276a492b19f9a84f5a866ed36925fae1510b3a94a0b6213e69192",
+          "source": "runtime/jre/legal"
+        },
+        {
+          "path": "runtimes/jre/legal/java.security.sasl/ADDITIONAL_LICENSE_INFO",
+          "bytes": 49,
+          "sha256": "ebf9777bd307ed789ceabf282a9aca168c391c7f48e15a60939352efb3ea33f9",
+          "source": "runtime/jre/legal"
+        },
+        {
+          "path": "runtimes/jre/legal/java.security.sasl/ASSEMBLY_EXCEPTION",
+          "bytes": 44,
+          "sha256": "b998cda101e5a1ebcfb5ff9cddd76ed43a2f2169676592d428b7c0d780665f2a",
+          "source": "runtime/jre/legal"
+        },
+        {
+          "path": "runtimes/jre/legal/java.security.sasl/LICENSE",
+          "bytes": 33,
+          "sha256": "86e0516b888276a492b19f9a84f5a866ed36925fae1510b3a94a0b6213e69192",
+          "source": "runtime/jre/legal"
+        },
+        {
+          "path": "runtimes/jre/legal/java.smartcardio/ADDITIONAL_LICENSE_INFO",
+          "bytes": 49,
+          "sha256": "ebf9777bd307ed789ceabf282a9aca168c391c7f48e15a60939352efb3ea33f9",
+          "source": "runtime/jre/legal"
+        },
+        {
+          "path": "runtimes/jre/legal/java.smartcardio/ASSEMBLY_EXCEPTION",
+          "bytes": 44,
+          "sha256": "b998cda101e5a1ebcfb5ff9cddd76ed43a2f2169676592d428b7c0d780665f2a",
+          "source": "runtime/jre/legal"
+        },
+        {
+          "path": "runtimes/jre/legal/java.smartcardio/LICENSE",
+          "bytes": 33,
+          "sha256": "86e0516b888276a492b19f9a84f5a866ed36925fae1510b3a94a0b6213e69192",
+          "source": "runtime/jre/legal"
+        },
+        {
+          "path": "runtimes/jre/legal/java.sql/ADDITIONAL_LICENSE_INFO",
+          "bytes": 49,
+          "sha256": "ebf9777bd307ed789ceabf282a9aca168c391c7f48e15a60939352efb3ea33f9",
+          "source": "runtime/jre/legal"
+        },
+        {
+          "path": "runtimes/jre/legal/java.sql/ASSEMBLY_EXCEPTION",
+          "bytes": 44,
+          "sha256": "b998cda101e5a1ebcfb5ff9cddd76ed43a2f2169676592d428b7c0d780665f2a",
+          "source": "runtime/jre/legal"
+        },
+        {
+          "path": "runtimes/jre/legal/java.sql/LICENSE",
+          "bytes": 33,
+          "sha256": "86e0516b888276a492b19f9a84f5a866ed36925fae1510b3a94a0b6213e69192",
+          "source": "runtime/jre/legal"
+        },
+        {
+          "path": "runtimes/jre/legal/java.sql.rowset/ADDITIONAL_LICENSE_INFO",
+          "bytes": 49,
+          "sha256": "ebf9777bd307ed789ceabf282a9aca168c391c7f48e15a60939352efb3ea33f9",
+          "source": "runtime/jre/legal"
+        },
+        {
+          "path": "runtimes/jre/legal/java.sql.rowset/ASSEMBLY_EXCEPTION",
+          "bytes": 44,
+          "sha256": "b998cda101e5a1ebcfb5ff9cddd76ed43a2f2169676592d428b7c0d780665f2a",
+          "source": "runtime/jre/legal"
+        },
+        {
+          "path": "runtimes/jre/legal/java.sql.rowset/LICENSE",
+          "bytes": 33,
+          "sha256": "86e0516b888276a492b19f9a84f5a866ed36925fae1510b3a94a0b6213e69192",
+          "source": "runtime/jre/legal"
+        },
+        {
+          "path": "runtimes/jre/legal/java.transaction.xa/ADDITIONAL_LICENSE_INFO",
+          "bytes": 49,
+          "sha256": "ebf9777bd307ed789ceabf282a9aca168c391c7f48e15a60939352efb3ea33f9",
+          "source": "runtime/jre/legal"
+        },
+        {
+          "path": "runtimes/jre/legal/java.transaction.xa/ASSEMBLY_EXCEPTION",
+          "bytes": 44,
+          "sha256": "b998cda101e5a1ebcfb5ff9cddd76ed43a2f2169676592d428b7c0d780665f2a",
+          "source": "runtime/jre/legal"
+        },
+        {
+          "path": "runtimes/jre/legal/java.transaction.xa/LICENSE",
+          "bytes": 33,
+          "sha256": "86e0516b888276a492b19f9a84f5a866ed36925fae1510b3a94a0b6213e69192",
+          "source": "runtime/jre/legal"
+        },
+        {
+          "path": "runtimes/jre/legal/java.xml/ADDITIONAL_LICENSE_INFO",
+          "bytes": 49,
+          "sha256": "ebf9777bd307ed789ceabf282a9aca168c391c7f48e15a60939352efb3ea33f9",
+          "source": "runtime/jre/legal"
+        },
+        {
+          "path": "runtimes/jre/legal/java.xml/ASSEMBLY_EXCEPTION",
+          "bytes": 44,
+          "sha256": "b998cda101e5a1ebcfb5ff9cddd76ed43a2f2169676592d428b7c0d780665f2a",
+          "source": "runtime/jre/legal"
+        },
+        {
+          "path": "runtimes/jre/legal/java.xml/bcel.md",
+          "bytes": 11196,
+          "sha256": "cd578186ad93de46cca29ec8ace2b11f9da751987f3f140e6095c528596cc8c1",
+          "source": "runtime/jre/legal"
+        },
+        {
+          "path": "runtimes/jre/legal/java.xml/dom.md",
+          "bytes": 3761,
+          "sha256": "6686e8877667584a3a7c07344baadca1a03e29f677162d87c3c0811e990d1148",
+          "source": "runtime/jre/legal"
+        },
+        {
+          "path": "runtimes/jre/legal/java.xml/jcup.md",
+          "bytes": 1448,
+          "sha256": "8d5dcfdf50455a3c34c753a98f21e953248af200415a9084e3f102cb6c43b8bf",
+          "source": "runtime/jre/legal"
+        },
+        {
+          "path": "runtimes/jre/legal/java.xml/LICENSE",
+          "bytes": 33,
+          "sha256": "86e0516b888276a492b19f9a84f5a866ed36925fae1510b3a94a0b6213e69192",
+          "source": "runtime/jre/legal"
+        },
+        {
+          "path": "runtimes/jre/legal/java.xml/xalan.md",
+          "bytes": 13477,
+          "sha256": "c27eb875da4be683d4d7422be986e5e30f636ede31958ff1d39f9cd6109e7a00",
+          "source": "runtime/jre/legal"
+        },
+        {
+          "path": "runtimes/jre/legal/java.xml/xerces.md",
+          "bytes": 11848,
+          "sha256": "4a6bf6b367193ee68681cb2d9fed30ffc5d62dd2d477bd62e0271707d71b3244",
+          "source": "runtime/jre/legal"
+        },
+        {
+          "path": "runtimes/jre/legal/java.xml.crypto/ADDITIONAL_LICENSE_INFO",
+          "bytes": 49,
+          "sha256": "ebf9777bd307ed789ceabf282a9aca168c391c7f48e15a60939352efb3ea33f9",
+          "source": "runtime/jre/legal"
+        },
+        {
+          "path": "runtimes/jre/legal/java.xml.crypto/ASSEMBLY_EXCEPTION",
+          "bytes": 44,
+          "sha256": "b998cda101e5a1ebcfb5ff9cddd76ed43a2f2169676592d428b7c0d780665f2a",
+          "source": "runtime/jre/legal"
+        },
+        {
+          "path": "runtimes/jre/legal/java.xml.crypto/LICENSE",
+          "bytes": 33,
+          "sha256": "86e0516b888276a492b19f9a84f5a866ed36925fae1510b3a94a0b6213e69192",
+          "source": "runtime/jre/legal"
+        },
+        {
+          "path": "runtimes/jre/legal/java.xml.crypto/santuario.md",
+          "bytes": 11505,
+          "sha256": "d08690d25f660f145c73365d260ed522cd0aace8a0e1396706551b7a1ae8c9a3",
+          "source": "runtime/jre/legal"
+        },
+        {
+          "path": "runtimes/jre/legal/jdk.accessibility/ADDITIONAL_LICENSE_INFO",
+          "bytes": 49,
+          "sha256": "ebf9777bd307ed789ceabf282a9aca168c391c7f48e15a60939352efb3ea33f9",
+          "source": "runtime/jre/legal"
+        },
+        {
+          "path": "runtimes/jre/legal/jdk.accessibility/ASSEMBLY_EXCEPTION",
+          "bytes": 44,
+          "sha256": "b998cda101e5a1ebcfb5ff9cddd76ed43a2f2169676592d428b7c0d780665f2a",
+          "source": "runtime/jre/legal"
+        },
+        {
+          "path": "runtimes/jre/legal/jdk.accessibility/LICENSE",
+          "bytes": 33,
+          "sha256": "86e0516b888276a492b19f9a84f5a866ed36925fae1510b3a94a0b6213e69192",
+          "source": "runtime/jre/legal"
+        },
+        {
+          "path": "runtimes/jre/legal/jdk.charsets/ADDITIONAL_LICENSE_INFO",
+          "bytes": 49,
+          "sha256": "ebf9777bd307ed789ceabf282a9aca168c391c7f48e15a60939352efb3ea33f9",
+          "source": "runtime/jre/legal"
+        },
+        {
+          "path": "runtimes/jre/legal/jdk.charsets/ASSEMBLY_EXCEPTION",
+          "bytes": 44,
+          "sha256": "b998cda101e5a1ebcfb5ff9cddd76ed43a2f2169676592d428b7c0d780665f2a",
+          "source": "runtime/jre/legal"
+        },
+        {
+          "path": "runtimes/jre/legal/jdk.charsets/LICENSE",
+          "bytes": 33,
+          "sha256": "86e0516b888276a492b19f9a84f5a866ed36925fae1510b3a94a0b6213e69192",
+          "source": "runtime/jre/legal"
+        },
+        {
+          "path": "runtimes/jre/legal/jdk.crypto.cryptoki/ADDITIONAL_LICENSE_INFO",
+          "bytes": 49,
+          "sha256": "ebf9777bd307ed789ceabf282a9aca168c391c7f48e15a60939352efb3ea33f9",
+          "source": "runtime/jre/legal"
+        },
+        {
+          "path": "runtimes/jre/legal/jdk.crypto.cryptoki/ASSEMBLY_EXCEPTION",
+          "bytes": 44,
+          "sha256": "b998cda101e5a1ebcfb5ff9cddd76ed43a2f2169676592d428b7c0d780665f2a",
+          "source": "runtime/jre/legal"
+        },
+        {
+          "path": "runtimes/jre/legal/jdk.crypto.cryptoki/LICENSE",
+          "bytes": 33,
+          "sha256": "86e0516b888276a492b19f9a84f5a866ed36925fae1510b3a94a0b6213e69192",
+          "source": "runtime/jre/legal"
+        },
+        {
+          "path": "runtimes/jre/legal/jdk.crypto.cryptoki/pkcs11cryptotoken.md",
+          "bytes": 4095,
+          "sha256": "1f36ff1342a581142c858f90064e20633d43529ac82adb85345bd902a14e18b2",
+          "source": "runtime/jre/legal"
+        },
+        {
+          "path": "runtimes/jre/legal/jdk.crypto.cryptoki/pkcs11wrapper.md",
+          "bytes": 2131,
+          "sha256": "371974b1fca3744a3892c7ee1fcc593b8b4281fc218f4cafd2f709e9df5fd81d",
+          "source": "runtime/jre/legal"
+        },
+        {
+          "path": "runtimes/jre/legal/jdk.crypto.ec/ADDITIONAL_LICENSE_INFO",
+          "bytes": 49,
+          "sha256": "ebf9777bd307ed789ceabf282a9aca168c391c7f48e15a60939352efb3ea33f9",
+          "source": "runtime/jre/legal"
+        },
+        {
+          "path": "runtimes/jre/legal/jdk.crypto.ec/ASSEMBLY_EXCEPTION",
+          "bytes": 44,
+          "sha256": "b998cda101e5a1ebcfb5ff9cddd76ed43a2f2169676592d428b7c0d780665f2a",
+          "source": "runtime/jre/legal"
+        },
+        {
+          "path": "runtimes/jre/legal/jdk.crypto.ec/LICENSE",
+          "bytes": 33,
+          "sha256": "86e0516b888276a492b19f9a84f5a866ed36925fae1510b3a94a0b6213e69192",
+          "source": "runtime/jre/legal"
+        },
+        {
+          "path": "runtimes/jre/legal/jdk.crypto.mscapi/ADDITIONAL_LICENSE_INFO",
+          "bytes": 49,
+          "sha256": "ebf9777bd307ed789ceabf282a9aca168c391c7f48e15a60939352efb3ea33f9",
+          "source": "runtime/jre/legal"
+        },
+        {
+          "path": "runtimes/jre/legal/jdk.crypto.mscapi/ASSEMBLY_EXCEPTION",
+          "bytes": 44,
+          "sha256": "b998cda101e5a1ebcfb5ff9cddd76ed43a2f2169676592d428b7c0d780665f2a",
+          "source": "runtime/jre/legal"
+        },
+        {
+          "path": "runtimes/jre/legal/jdk.crypto.mscapi/LICENSE",
+          "bytes": 33,
+          "sha256": "86e0516b888276a492b19f9a84f5a866ed36925fae1510b3a94a0b6213e69192",
+          "source": "runtime/jre/legal"
+        },
+        {
+          "path": "runtimes/jre/legal/jdk.dynalink/ADDITIONAL_LICENSE_INFO",
+          "bytes": 49,
+          "sha256": "ebf9777bd307ed789ceabf282a9aca168c391c7f48e15a60939352efb3ea33f9",
+          "source": "runtime/jre/legal"
+        },
+        {
+          "path": "runtimes/jre/legal/jdk.dynalink/ASSEMBLY_EXCEPTION",
+          "bytes": 44,
+          "sha256": "b998cda101e5a1ebcfb5ff9cddd76ed43a2f2169676592d428b7c0d780665f2a",
+          "source": "runtime/jre/legal"
+        },
+        {
+          "path": "runtimes/jre/legal/jdk.dynalink/dynalink.md",
+          "bytes": 1502,
+          "sha256": "17312591cabee3ef6c34ed8897d92e4e361ba9cea41ec00dcd61a322a8fc2cdb",
+          "source": "runtime/jre/legal"
+        },
+        {
+          "path": "runtimes/jre/legal/jdk.dynalink/LICENSE",
+          "bytes": 33,
+          "sha256": "86e0516b888276a492b19f9a84f5a866ed36925fae1510b3a94a0b6213e69192",
+          "source": "runtime/jre/legal"
+        },
+        {
+          "path": "runtimes/jre/legal/jdk.httpserver/ADDITIONAL_LICENSE_INFO",
+          "bytes": 49,
+          "sha256": "ebf9777bd307ed789ceabf282a9aca168c391c7f48e15a60939352efb3ea33f9",
+          "source": "runtime/jre/legal"
+        },
+        {
+          "path": "runtimes/jre/legal/jdk.httpserver/ASSEMBLY_EXCEPTION",
+          "bytes": 44,
+          "sha256": "b998cda101e5a1ebcfb5ff9cddd76ed43a2f2169676592d428b7c0d780665f2a",
+          "source": "runtime/jre/legal"
+        },
+        {
+          "path": "runtimes/jre/legal/jdk.httpserver/LICENSE",
+          "bytes": 33,
+          "sha256": "86e0516b888276a492b19f9a84f5a866ed36925fae1510b3a94a0b6213e69192",
+          "source": "runtime/jre/legal"
+        },
+        {
+          "path": "runtimes/jre/legal/jdk.incubator.vector/ADDITIONAL_LICENSE_INFO",
+          "bytes": 49,
+          "sha256": "ebf9777bd307ed789ceabf282a9aca168c391c7f48e15a60939352efb3ea33f9",
+          "source": "runtime/jre/legal"
+        },
+        {
+          "path": "runtimes/jre/legal/jdk.incubator.vector/ASSEMBLY_EXCEPTION",
+          "bytes": 44,
+          "sha256": "b998cda101e5a1ebcfb5ff9cddd76ed43a2f2169676592d428b7c0d780665f2a",
+          "source": "runtime/jre/legal"
+        },
+        {
+          "path": "runtimes/jre/legal/jdk.incubator.vector/LICENSE",
+          "bytes": 33,
+          "sha256": "86e0516b888276a492b19f9a84f5a866ed36925fae1510b3a94a0b6213e69192",
+          "source": "runtime/jre/legal"
+        },
+        {
+          "path": "runtimes/jre/legal/jdk.internal.vm.ci/ADDITIONAL_LICENSE_INFO",
+          "bytes": 49,
+          "sha256": "ebf9777bd307ed789ceabf282a9aca168c391c7f48e15a60939352efb3ea33f9",
+          "source": "runtime/jre/legal"
+        },
+        {
+          "path": "runtimes/jre/legal/jdk.internal.vm.ci/ASSEMBLY_EXCEPTION",
+          "bytes": 44,
+          "sha256": "b998cda101e5a1ebcfb5ff9cddd76ed43a2f2169676592d428b7c0d780665f2a",
+          "source": "runtime/jre/legal"
+        },
+        {
+          "path": "runtimes/jre/legal/jdk.internal.vm.ci/LICENSE",
+          "bytes": 33,
+          "sha256": "86e0516b888276a492b19f9a84f5a866ed36925fae1510b3a94a0b6213e69192",
+          "source": "runtime/jre/legal"
+        },
+        {
+          "path": "runtimes/jre/legal/jdk.internal.vm.compiler/ADDITIONAL_LICENSE_INFO",
+          "bytes": 49,
+          "sha256": "ebf9777bd307ed789ceabf282a9aca168c391c7f48e15a60939352efb3ea33f9",
+          "source": "runtime/jre/legal"
+        },
+        {
+          "path": "runtimes/jre/legal/jdk.internal.vm.compiler/ASSEMBLY_EXCEPTION",
+          "bytes": 44,
+          "sha256": "b998cda101e5a1ebcfb5ff9cddd76ed43a2f2169676592d428b7c0d780665f2a",
+          "source": "runtime/jre/legal"
+        },
+        {
+          "path": "runtimes/jre/legal/jdk.internal.vm.compiler/LICENSE",
+          "bytes": 33,
+          "sha256": "86e0516b888276a492b19f9a84f5a866ed36925fae1510b3a94a0b6213e69192",
+          "source": "runtime/jre/legal"
+        },
+        {
+          "path": "runtimes/jre/legal/jdk.internal.vm.compiler.management/ADDITIONAL_LICENSE_INFO",
+          "bytes": 49,
+          "sha256": "ebf9777bd307ed789ceabf282a9aca168c391c7f48e15a60939352efb3ea33f9",
+          "source": "runtime/jre/legal"
+        },
+        {
+          "path": "runtimes/jre/legal/jdk.internal.vm.compiler.management/ASSEMBLY_EXCEPTION",
+          "bytes": 44,
+          "sha256": "b998cda101e5a1ebcfb5ff9cddd76ed43a2f2169676592d428b7c0d780665f2a",
+          "source": "runtime/jre/legal"
+        },
+        {
+          "path": "runtimes/jre/legal/jdk.internal.vm.compiler.management/LICENSE",
+          "bytes": 33,
+          "sha256": "86e0516b888276a492b19f9a84f5a866ed36925fae1510b3a94a0b6213e69192",
+          "source": "runtime/jre/legal"
+        },
+        {
+          "path": "runtimes/jre/legal/jdk.jdwp.agent/ADDITIONAL_LICENSE_INFO",
+          "bytes": 49,
+          "sha256": "ebf9777bd307ed789ceabf282a9aca168c391c7f48e15a60939352efb3ea33f9",
+          "source": "runtime/jre/legal"
+        },
+        {
+          "path": "runtimes/jre/legal/jdk.jdwp.agent/ASSEMBLY_EXCEPTION",
+          "bytes": 44,
+          "sha256": "b998cda101e5a1ebcfb5ff9cddd76ed43a2f2169676592d428b7c0d780665f2a",
+          "source": "runtime/jre/legal"
+        },
+        {
+          "path": "runtimes/jre/legal/jdk.jdwp.agent/LICENSE",
+          "bytes": 33,
+          "sha256": "86e0516b888276a492b19f9a84f5a866ed36925fae1510b3a94a0b6213e69192",
+          "source": "runtime/jre/legal"
+        },
+        {
+          "path": "runtimes/jre/legal/jdk.jfr/ADDITIONAL_LICENSE_INFO",
+          "bytes": 49,
+          "sha256": "ebf9777bd307ed789ceabf282a9aca168c391c7f48e15a60939352efb3ea33f9",
+          "source": "runtime/jre/legal"
+        },
+        {
+          "path": "runtimes/jre/legal/jdk.jfr/ASSEMBLY_EXCEPTION",
+          "bytes": 44,
+          "sha256": "b998cda101e5a1ebcfb5ff9cddd76ed43a2f2169676592d428b7c0d780665f2a",
+          "source": "runtime/jre/legal"
+        },
+        {
+          "path": "runtimes/jre/legal/jdk.jfr/LICENSE",
+          "bytes": 33,
+          "sha256": "86e0516b888276a492b19f9a84f5a866ed36925fae1510b3a94a0b6213e69192",
+          "source": "runtime/jre/legal"
+        },
+        {
+          "path": "runtimes/jre/legal/jdk.jsobject/ADDITIONAL_LICENSE_INFO",
+          "bytes": 49,
+          "sha256": "ebf9777bd307ed789ceabf282a9aca168c391c7f48e15a60939352efb3ea33f9",
+          "source": "runtime/jre/legal"
+        },
+        {
+          "path": "runtimes/jre/legal/jdk.jsobject/ASSEMBLY_EXCEPTION",
+          "bytes": 44,
+          "sha256": "b998cda101e5a1ebcfb5ff9cddd76ed43a2f2169676592d428b7c0d780665f2a",
+          "source": "runtime/jre/legal"
+        },
+        {
+          "path": "runtimes/jre/legal/jdk.jsobject/LICENSE",
+          "bytes": 33,
+          "sha256": "86e0516b888276a492b19f9a84f5a866ed36925fae1510b3a94a0b6213e69192",
+          "source": "runtime/jre/legal"
+        },
+        {
+          "path": "runtimes/jre/legal/jdk.localedata/ADDITIONAL_LICENSE_INFO",
+          "bytes": 49,
+          "sha256": "ebf9777bd307ed789ceabf282a9aca168c391c7f48e15a60939352efb3ea33f9",
+          "source": "runtime/jre/legal"
+        },
+        {
+          "path": "runtimes/jre/legal/jdk.localedata/ASSEMBLY_EXCEPTION",
+          "bytes": 44,
+          "sha256": "b998cda101e5a1ebcfb5ff9cddd76ed43a2f2169676592d428b7c0d780665f2a",
+          "source": "runtime/jre/legal"
+        },
+        {
+          "path": "runtimes/jre/legal/jdk.localedata/cldr.md",
+          "bytes": 33,
+          "sha256": "09972449731a1d1a0863af0384aeb7839f84cac74983c96856e6c305e31ed8b2",
+          "source": "runtime/jre/legal"
+        },
+        {
+          "path": "runtimes/jre/legal/jdk.localedata/LICENSE",
+          "bytes": 33,
+          "sha256": "86e0516b888276a492b19f9a84f5a866ed36925fae1510b3a94a0b6213e69192",
+          "source": "runtime/jre/legal"
+        },
+        {
+          "path": "runtimes/jre/legal/jdk.localedata/thaidict.md",
+          "bytes": 1346,
+          "sha256": "c326144a2351c9608fa708b5d7d3c5a3da03e82b66479b128e9db4969539824a",
+          "source": "runtime/jre/legal"
+        },
+        {
+          "path": "runtimes/jre/legal/jdk.management/ADDITIONAL_LICENSE_INFO",
+          "bytes": 49,
+          "sha256": "ebf9777bd307ed789ceabf282a9aca168c391c7f48e15a60939352efb3ea33f9",
+          "source": "runtime/jre/legal"
+        },
+        {
+          "path": "runtimes/jre/legal/jdk.management/ASSEMBLY_EXCEPTION",
+          "bytes": 44,
+          "sha256": "b998cda101e5a1ebcfb5ff9cddd76ed43a2f2169676592d428b7c0d780665f2a",
+          "source": "runtime/jre/legal"
+        },
+        {
+          "path": "runtimes/jre/legal/jdk.management/LICENSE",
+          "bytes": 33,
+          "sha256": "86e0516b888276a492b19f9a84f5a866ed36925fae1510b3a94a0b6213e69192",
+          "source": "runtime/jre/legal"
+        },
+        {
+          "path": "runtimes/jre/legal/jdk.management.agent/ADDITIONAL_LICENSE_INFO",
+          "bytes": 49,
+          "sha256": "ebf9777bd307ed789ceabf282a9aca168c391c7f48e15a60939352efb3ea33f9",
+          "source": "runtime/jre/legal"
+        },
+        {
+          "path": "runtimes/jre/legal/jdk.management.agent/ASSEMBLY_EXCEPTION",
+          "bytes": 44,
+          "sha256": "b998cda101e5a1ebcfb5ff9cddd76ed43a2f2169676592d428b7c0d780665f2a",
+          "source": "runtime/jre/legal"
+        },
+        {
+          "path": "runtimes/jre/legal/jdk.management.agent/LICENSE",
+          "bytes": 33,
+          "sha256": "86e0516b888276a492b19f9a84f5a866ed36925fae1510b3a94a0b6213e69192",
+          "source": "runtime/jre/legal"
+        },
+        {
+          "path": "runtimes/jre/legal/jdk.management.jfr/ADDITIONAL_LICENSE_INFO",
+          "bytes": 49,
+          "sha256": "ebf9777bd307ed789ceabf282a9aca168c391c7f48e15a60939352efb3ea33f9",
+          "source": "runtime/jre/legal"
+        },
+        {
+          "path": "runtimes/jre/legal/jdk.management.jfr/ASSEMBLY_EXCEPTION",
+          "bytes": 44,
+          "sha256": "b998cda101e5a1ebcfb5ff9cddd76ed43a2f2169676592d428b7c0d780665f2a",
+          "source": "runtime/jre/legal"
+        },
+        {
+          "path": "runtimes/jre/legal/jdk.management.jfr/LICENSE",
+          "bytes": 33,
+          "sha256": "86e0516b888276a492b19f9a84f5a866ed36925fae1510b3a94a0b6213e69192",
+          "source": "runtime/jre/legal"
+        },
+        {
+          "path": "runtimes/jre/legal/jdk.naming.dns/ADDITIONAL_LICENSE_INFO",
+          "bytes": 49,
+          "sha256": "ebf9777bd307ed789ceabf282a9aca168c391c7f48e15a60939352efb3ea33f9",
+          "source": "runtime/jre/legal"
+        },
+        {
+          "path": "runtimes/jre/legal/jdk.naming.dns/ASSEMBLY_EXCEPTION",
+          "bytes": 44,
+          "sha256": "b998cda101e5a1ebcfb5ff9cddd76ed43a2f2169676592d428b7c0d780665f2a",
+          "source": "runtime/jre/legal"
+        },
+        {
+          "path": "runtimes/jre/legal/jdk.naming.dns/LICENSE",
+          "bytes": 33,
+          "sha256": "86e0516b888276a492b19f9a84f5a866ed36925fae1510b3a94a0b6213e69192",
+          "source": "runtime/jre/legal"
+        },
+        {
+          "path": "runtimes/jre/legal/jdk.naming.rmi/ADDITIONAL_LICENSE_INFO",
+          "bytes": 49,
+          "sha256": "ebf9777bd307ed789ceabf282a9aca168c391c7f48e15a60939352efb3ea33f9",
+          "source": "runtime/jre/legal"
+        },
+        {
+          "path": "runtimes/jre/legal/jdk.naming.rmi/ASSEMBLY_EXCEPTION",
+          "bytes": 44,
+          "sha256": "b998cda101e5a1ebcfb5ff9cddd76ed43a2f2169676592d428b7c0d780665f2a",
+          "source": "runtime/jre/legal"
+        },
+        {
+          "path": "runtimes/jre/legal/jdk.naming.rmi/LICENSE",
+          "bytes": 33,
+          "sha256": "86e0516b888276a492b19f9a84f5a866ed36925fae1510b3a94a0b6213e69192",
+          "source": "runtime/jre/legal"
+        },
+        {
+          "path": "runtimes/jre/legal/jdk.net/ADDITIONAL_LICENSE_INFO",
+          "bytes": 49,
+          "sha256": "ebf9777bd307ed789ceabf282a9aca168c391c7f48e15a60939352efb3ea33f9",
+          "source": "runtime/jre/legal"
+        },
+        {
+          "path": "runtimes/jre/legal/jdk.net/ASSEMBLY_EXCEPTION",
+          "bytes": 44,
+          "sha256": "b998cda101e5a1ebcfb5ff9cddd76ed43a2f2169676592d428b7c0d780665f2a",
+          "source": "runtime/jre/legal"
+        },
+        {
+          "path": "runtimes/jre/legal/jdk.net/LICENSE",
+          "bytes": 33,
+          "sha256": "86e0516b888276a492b19f9a84f5a866ed36925fae1510b3a94a0b6213e69192",
+          "source": "runtime/jre/legal"
+        },
+        {
+          "path": "runtimes/jre/legal/jdk.nio.mapmode/ADDITIONAL_LICENSE_INFO",
+          "bytes": 49,
+          "sha256": "ebf9777bd307ed789ceabf282a9aca168c391c7f48e15a60939352efb3ea33f9",
+          "source": "runtime/jre/legal"
+        },
+        {
+          "path": "runtimes/jre/legal/jdk.nio.mapmode/ASSEMBLY_EXCEPTION",
+          "bytes": 44,
+          "sha256": "b998cda101e5a1ebcfb5ff9cddd76ed43a2f2169676592d428b7c0d780665f2a",
+          "source": "runtime/jre/legal"
+        },
+        {
+          "path": "runtimes/jre/legal/jdk.nio.mapmode/LICENSE",
+          "bytes": 33,
+          "sha256": "86e0516b888276a492b19f9a84f5a866ed36925fae1510b3a94a0b6213e69192",
+          "source": "runtime/jre/legal"
+        },
+        {
+          "path": "runtimes/jre/legal/jdk.sctp/ADDITIONAL_LICENSE_INFO",
+          "bytes": 49,
+          "sha256": "ebf9777bd307ed789ceabf282a9aca168c391c7f48e15a60939352efb3ea33f9",
+          "source": "runtime/jre/legal"
+        },
+        {
+          "path": "runtimes/jre/legal/jdk.sctp/ASSEMBLY_EXCEPTION",
+          "bytes": 44,
+          "sha256": "b998cda101e5a1ebcfb5ff9cddd76ed43a2f2169676592d428b7c0d780665f2a",
+          "source": "runtime/jre/legal"
+        },
+        {
+          "path": "runtimes/jre/legal/jdk.sctp/LICENSE",
+          "bytes": 33,
+          "sha256": "86e0516b888276a492b19f9a84f5a866ed36925fae1510b3a94a0b6213e69192",
+          "source": "runtime/jre/legal"
+        },
+        {
+          "path": "runtimes/jre/legal/jdk.security.auth/ADDITIONAL_LICENSE_INFO",
+          "bytes": 49,
+          "sha256": "ebf9777bd307ed789ceabf282a9aca168c391c7f48e15a60939352efb3ea33f9",
+          "source": "runtime/jre/legal"
+        },
+        {
+          "path": "runtimes/jre/legal/jdk.security.auth/ASSEMBLY_EXCEPTION",
+          "bytes": 44,
+          "sha256": "b998cda101e5a1ebcfb5ff9cddd76ed43a2f2169676592d428b7c0d780665f2a",
+          "source": "runtime/jre/legal"
+        },
+        {
+          "path": "runtimes/jre/legal/jdk.security.auth/LICENSE",
+          "bytes": 33,
+          "sha256": "86e0516b888276a492b19f9a84f5a866ed36925fae1510b3a94a0b6213e69192",
+          "source": "runtime/jre/legal"
+        },
+        {
+          "path": "runtimes/jre/legal/jdk.security.jgss/ADDITIONAL_LICENSE_INFO",
+          "bytes": 49,
+          "sha256": "ebf9777bd307ed789ceabf282a9aca168c391c7f48e15a60939352efb3ea33f9",
+          "source": "runtime/jre/legal"
+        },
+        {
+          "path": "runtimes/jre/legal/jdk.security.jgss/ASSEMBLY_EXCEPTION",
+          "bytes": 44,
+          "sha256": "b998cda101e5a1ebcfb5ff9cddd76ed43a2f2169676592d428b7c0d780665f2a",
+          "source": "runtime/jre/legal"
+        },
+        {
+          "path": "runtimes/jre/legal/jdk.security.jgss/LICENSE",
+          "bytes": 33,
+          "sha256": "86e0516b888276a492b19f9a84f5a866ed36925fae1510b3a94a0b6213e69192",
+          "source": "runtime/jre/legal"
+        },
+        {
+          "path": "runtimes/jre/legal/jdk.unsupported/ADDITIONAL_LICENSE_INFO",
+          "bytes": 49,
+          "sha256": "ebf9777bd307ed789ceabf282a9aca168c391c7f48e15a60939352efb3ea33f9",
+          "source": "runtime/jre/legal"
+        },
+        {
+          "path": "runtimes/jre/legal/jdk.unsupported/ASSEMBLY_EXCEPTION",
+          "bytes": 44,
+          "sha256": "b998cda101e5a1ebcfb5ff9cddd76ed43a2f2169676592d428b7c0d780665f2a",
+          "source": "runtime/jre/legal"
+        },
+        {
+          "path": "runtimes/jre/legal/jdk.unsupported/LICENSE",
+          "bytes": 33,
+          "sha256": "86e0516b888276a492b19f9a84f5a866ed36925fae1510b3a94a0b6213e69192",
+          "source": "runtime/jre/legal"
+        },
+        {
+          "path": "runtimes/jre/legal/jdk.xml.dom/ADDITIONAL_LICENSE_INFO",
+          "bytes": 49,
+          "sha256": "ebf9777bd307ed789ceabf282a9aca168c391c7f48e15a60939352efb3ea33f9",
+          "source": "runtime/jre/legal"
+        },
+        {
+          "path": "runtimes/jre/legal/jdk.xml.dom/ASSEMBLY_EXCEPTION",
+          "bytes": 44,
+          "sha256": "b998cda101e5a1ebcfb5ff9cddd76ed43a2f2169676592d428b7c0d780665f2a",
+          "source": "runtime/jre/legal"
+        },
+        {
+          "path": "runtimes/jre/legal/jdk.xml.dom/LICENSE",
+          "bytes": 33,
+          "sha256": "86e0516b888276a492b19f9a84f5a866ed36925fae1510b3a94a0b6213e69192",
+          "source": "runtime/jre/legal"
+        },
+        {
+          "path": "runtimes/jre/legal/jdk.zipfs/ADDITIONAL_LICENSE_INFO",
+          "bytes": 49,
+          "sha256": "ebf9777bd307ed789ceabf282a9aca168c391c7f48e15a60939352efb3ea33f9",
+          "source": "runtime/jre/legal"
+        },
+        {
+          "path": "runtimes/jre/legal/jdk.zipfs/ASSEMBLY_EXCEPTION",
+          "bytes": 44,
+          "sha256": "b998cda101e5a1ebcfb5ff9cddd76ed43a2f2169676592d428b7c0d780665f2a",
+          "source": "runtime/jre/legal"
+        },
+        {
+          "path": "runtimes/jre/legal/jdk.zipfs/LICENSE",
+          "bytes": 33,
+          "sha256": "86e0516b888276a492b19f9a84f5a866ed36925fae1510b3a94a0b6213e69192",
+          "source": "runtime/jre/legal"
+        }
+      ]
+    },
+    {
+      "id": "go1.27.5",
+      "kind": "runtime",
+      "name": "Go 1.27.5 (Windows amd64)",
+      "version": "1.27.5",
+      "spdx": "BSD-3-Clause",
+      "upstream_repo": "https://github.com/golang/go",
+      "upstream_tag": "go1.27.5",
+      "source_archive": "https://go.dev/dl/go1.27.5.src.tar.gz",
+      "files": [
+        {
+          "path": "runtimes/go1.27.5/LICENSE",
+          "bytes": 1453,
+          "sha256": "911f8f5782931320f5b8d1160a76365b83aea6447ee6c04fa6d5591467db9dad",
+          "source": "Go 1.27.5 official runtime LICENSE"
+        },
+        {
+          "path": "runtimes/go1.27.5/PATENTS",
+          "bytes": 1303,
+          "sha256": "96f408bfae65bf137fc2525d3ecb030271c50c1e90799f87abf8846d8dd505cc",
+          "source": "Go 1.27.5 official runtime PATENTS"
+        }
+      ]
+    },
+    {
+      "id": "pdf-runtime",
+      "kind": "runtime",
+      "name": "PDF runtime (WeasyPrint 70.0 + MSYS2 UCRT64 DLLs + DejaVu fonts)",
+      "version": "70.0",
+      "spdx": "BSD-3-Clause AND MIT AND LGPL-2.1-or-later AND GPL-3.0-or-later AND GPL-2.0-or-later AND MPL-1.1",
+      "upstream_repo": "https://github.com/Kozea/WeasyPrint",
+      "upstream_tag": "v70.0",
+      "files": [
+        {
+          "path": "runtimes/pdf/msys2/brotli/brotli/LICENSE",
+          "bytes": 1084,
+          "sha256": "3d180008e36922a4e8daec11c34c7af264fed5962d07924aea928c38e8663c94",
+          "source": "runtime/pdf/licenses (verbatim MSYS2 package licenses)"
+        },
+        {
+          "path": "runtimes/pdf/msys2/bzip2/bzip2/LICENSE",
+          "bytes": 1896,
+          "sha256": "c6dbbf828498be844a89eaa3b84adbab3199e342eb5cb2ed2f0d4ba7ec0f38a3",
+          "source": "runtime/pdf/licenses (verbatim MSYS2 package licenses)"
+        },
+        {
+          "path": "runtimes/pdf/msys2/cairo/cairo/COPYING",
+          "bytes": 1576,
+          "sha256": "67228a9f7c5f9b67c58f556f1be178f62da4d9e2e6285318d8c74d567255abdf",
+          "source": "runtime/pdf/licenses (verbatim MSYS2 package licenses)"
+        },
+        {
+          "path": "runtimes/pdf/msys2/cairo/cairo/COPYING-LGPL-2.1",
+          "bytes": 26533,
+          "sha256": "9e9e8608c4cdda51a78cc3a385f4ec9a2e4c96d5ecad74ac8bca5fca3e563b7d",
+          "source": "runtime/pdf/licenses (verbatim MSYS2 package licenses)"
+        },
+        {
+          "path": "runtimes/pdf/msys2/cairo/cairo/COPYING-MPL-1.1",
+          "bytes": 25755,
+          "sha256": "53692a2ed6c6a2c6ec9b32dd0b820dfae91e0a1fcdf625ca9ed0bdf8705fcc4f",
+          "source": "runtime/pdf/licenses (verbatim MSYS2 package licenses)"
+        },
+        {
+          "path": "runtimes/pdf/msys2/expat/expat/COPYING",
+          "bytes": 1144,
+          "sha256": "31b15de82aa19a845156169a17a5488bf597e561b2c318d159ed583139b25e87",
+          "source": "runtime/pdf/licenses (verbatim MSYS2 package licenses)"
+        },
+        {
+          "path": "runtimes/pdf/msys2/fontconfig/fontconfig/COPYING",
+          "bytes": 8616,
+          "sha256": "51a51aa9823704fd90bccc616cdd17ebabb5b2b3e9cbde886ca02c7002288067",
+          "source": "runtime/pdf/licenses (verbatim MSYS2 package licenses)"
+        },
+        {
+          "path": "runtimes/pdf/msys2/freetype/freetype/FTL.TXT",
+          "bytes": 6743,
+          "sha256": "5a5ee54c5001bbad1cdc1a57cc3dd4c42199b2da09d39c7ee41fab002d02967f",
+          "source": "runtime/pdf/licenses (verbatim MSYS2 package licenses)"
+        },
+        {
+          "path": "runtimes/pdf/msys2/freetype/freetype/GPLv2.TXT",
+          "bytes": 17994,
+          "sha256": "c4120c6752c910c299e3bd9cb3a46ff262c268303ca2069b61f92f10a5656c18",
+          "source": "runtime/pdf/licenses (verbatim MSYS2 package licenses)"
+        },
+        {
+          "path": "runtimes/pdf/msys2/fribidi/fribidi/COPYING",
+          "bytes": 26419,
+          "sha256": "20e50fe7aae3e56378ebf0417d9de904f55a0e61e4df315333e632a4d3555d95",
+          "source": "runtime/pdf/licenses (verbatim MSYS2 package licenses)"
+        },
+        {
+          "path": "runtimes/pdf/msys2/gdk-pixbuf2/gdk-pixbuf2/COPYING",
+          "bytes": 26530,
+          "sha256": "dc626520dcd53a22f727af3ee42c770e56c97a64fe3adb063799d8ab032fe551",
+          "source": "runtime/pdf/licenses (verbatim MSYS2 package licenses)"
+        },
+        {
+          "path": "runtimes/pdf/msys2/gettext-runtime/gettext-runtime/COPYING",
+          "bytes": 495,
+          "sha256": "7ef2cdfe58e0c0460657b6598b49af29d4e03c1e41cbaf0e1da1eb8ad74b95d0",
+          "source": "runtime/pdf/licenses (verbatim MSYS2 package licenses)"
+        },
+        {
+          "path": "runtimes/pdf/msys2/gettext-runtime/gettext-runtime/intl/COPYING.LIB",
+          "bytes": 26419,
+          "sha256": "20e50fe7aae3e56378ebf0417d9de904f55a0e61e4df315333e632a4d3555d95",
+          "source": "runtime/pdf/licenses (verbatim MSYS2 package licenses)"
+        },
+        {
+          "path": "runtimes/pdf/msys2/gettext-runtime/gettext-runtime/libasprintf/COPYING",
+          "bytes": 65,
+          "sha256": "03133addae5b99a6148c538300e6d97074453089be1423b741bd081f18e2b298",
+          "source": "runtime/pdf/licenses (verbatim MSYS2 package licenses)"
+        },
+        {
+          "path": "runtimes/pdf/msys2/gettext-runtime/gettext-runtime/libasprintf/COPYING.LIB",
+          "bytes": 26419,
+          "sha256": "20e50fe7aae3e56378ebf0417d9de904f55a0e61e4df315333e632a4d3555d95",
+          "source": "runtime/pdf/licenses (verbatim MSYS2 package licenses)"
+        },
+        {
+          "path": "runtimes/pdf/msys2/glib2/glib2/COPYING",
+          "bytes": 25967,
+          "sha256": "fa6f36630bb1e0c571d34b2bbdf188d08495c9dbf58f28cac112f303fc1f58fb",
+          "source": "runtime/pdf/licenses (verbatim MSYS2 package licenses)"
+        },
+        {
+          "path": "runtimes/pdf/msys2/graphite2/graphite2/COPYING",
+          "bytes": 1235,
+          "sha256": "2c272829ff23f182c8bf7ea12fedea69b0ae148663123ed5240c117cb129c9c1",
+          "source": "runtime/pdf/licenses (verbatim MSYS2 package licenses)"
+        },
+        {
+          "path": "runtimes/pdf/msys2/graphite2/graphite2/LICENSE",
+          "bytes": 29228,
+          "sha256": "cab46cd45adbfea4b1d0f14b033c70062c73074fa0b56532c2f351576ddf455e",
+          "source": "runtime/pdf/licenses (verbatim MSYS2 package licenses)"
+        },
+        {
+          "path": "runtimes/pdf/msys2/harfbuzz/harfbuzz/COPYING",
+          "bytes": 1971,
+          "sha256": "ba8f810f2455c2f08e2d56bb49b72f37fcf68f1f4fade38977cfd7372050ad64",
+          "source": "runtime/pdf/licenses (verbatim MSYS2 package licenses)"
+        },
+        {
+          "path": "runtimes/pdf/msys2/jbigkit/jbigkit/COPYING",
+          "bytes": 17982,
+          "sha256": "91df39d1816bfb17a4dda2d3d2c83b1f6f2d38d53e53e41e8f97ad5ac46a0cad",
+          "source": "runtime/pdf/licenses (verbatim MSYS2 package licenses)"
+        },
+        {
+          "path": "runtimes/pdf/msys2/lerc/lerc/LICENSE",
+          "bytes": 9198,
+          "sha256": "77a8b761727c75e2167b15bfdf61b2c0bcf8792271228bebe80779106ad00671",
+          "source": "runtime/pdf/licenses (verbatim MSYS2 package licenses)"
+        },
+        {
+          "path": "runtimes/pdf/msys2/libdatrie/libdatrie/COPYING",
+          "bytes": 26527,
+          "sha256": "a9bdde5616ecdd1e980b44f360600ee8783b1f99b8cc83a2beb163a0a390e861",
+          "source": "runtime/pdf/licenses (verbatim MSYS2 package licenses)"
+        },
+        {
+          "path": "runtimes/pdf/msys2/libdeflate/libdeflate/COPYING",
+          "bytes": 1078,
+          "sha256": "4ad69099cb4374836fd27583d9991e2838cd86b6e4666ab26b2d32582c91e73a",
+          "source": "runtime/pdf/licenses (verbatim MSYS2 package licenses)"
+        },
+        {
+          "path": "runtimes/pdf/msys2/libffi/libffi/LICENSE",
+          "bytes": 1132,
+          "sha256": "17b64dc60f3b6897a60f971e288b973f655c2edcdf08b25f3c3dd5549857881c",
+          "source": "runtime/pdf/licenses (verbatim MSYS2 package licenses)"
+        },
+        {
+          "path": "runtimes/pdf/msys2/libgcc/libgcc/COPYING.RUNTIME",
+          "bytes": 3324,
+          "sha256": "9d6b43ce4d8de0c878bf16b54d8e7a10d9bd42b75178153e3af6a815bdc90f74",
+          "source": "runtime/pdf/licenses (verbatim MSYS2 package licenses)"
+        },
+        {
+          "path": "runtimes/pdf/msys2/libgcc/libgcc/COPYING3",
+          "bytes": 35147,
+          "sha256": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903",
+          "source": "runtime/pdf/licenses (verbatim MSYS2 package licenses)"
+        },
+        {
+          "path": "runtimes/pdf/msys2/libiconv/libiconv/COPYING",
+          "bytes": 35147,
+          "sha256": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903",
+          "source": "runtime/pdf/licenses (verbatim MSYS2 package licenses)"
+        },
+        {
+          "path": "runtimes/pdf/msys2/libiconv/libiconv/COPYING.LIB",
+          "bytes": 26419,
+          "sha256": "20e50fe7aae3e56378ebf0417d9de904f55a0e61e4df315333e632a4d3555d95",
+          "source": "runtime/pdf/licenses (verbatim MSYS2 package licenses)"
+        },
+        {
+          "path": "runtimes/pdf/msys2/libiconv/libiconv/libcharset/COPYING.LIB",
+          "bytes": 26419,
+          "sha256": "20e50fe7aae3e56378ebf0417d9de904f55a0e61e4df315333e632a4d3555d95",
+          "source": "runtime/pdf/licenses (verbatim MSYS2 package licenses)"
+        },
+        {
+          "path": "runtimes/pdf/msys2/libiconv/libiconv/README",
+          "bytes": 5743,
+          "sha256": "ff0400ffb0c3dace1a64012f4125f292a3fef58c5b8486c7f9ba0c01a0637f3c",
+          "source": "runtime/pdf/licenses (verbatim MSYS2 package licenses)"
+        },
+        {
+          "path": "runtimes/pdf/msys2/libjpeg-turbo/libjpeg-turbo/LICENSE.md",
+          "bytes": 6077,
+          "sha256": "ba6bceebcba0fdd35488477c2cca8c4632ce82c74dbfbc87d886ce6fc4433579",
+          "source": "runtime/pdf/licenses (verbatim MSYS2 package licenses)"
+        },
+        {
+          "path": "runtimes/pdf/msys2/libjpeg-turbo/libjpeg-turbo/README.ijg",
+          "bytes": 12806,
+          "sha256": "357a81da5557c265bee5306722ca22836ce79b1e0a6486c58023873fa6ce7233",
+          "source": "runtime/pdf/licenses (verbatim MSYS2 package licenses)"
+        },
+        {
+          "path": "runtimes/pdf/msys2/libjpeg-turbo/libjpeg-turbo/README.md",
+          "bytes": 17829,
+          "sha256": "e1e42b12d37ab9b55ac574fd418018817478e6ab86a8133bc6d4c8db3c5bb6e2",
+          "source": "runtime/pdf/licenses (verbatim MSYS2 package licenses)"
+        },
+        {
+          "path": "runtimes/pdf/msys2/libjpeg-turbo/libjpeg-turbo/simd/jsimdext.inc",
+          "bytes": 15563,
+          "sha256": "68c5d236785edf75344cebe8b9bec36568bd35c96eb72cc67ffecd66c17dbd74",
+          "source": "runtime/pdf/licenses (verbatim MSYS2 package licenses)"
+        },
+        {
+          "path": "runtimes/pdf/msys2/libpng/libpng/LICENSE",
+          "bytes": 5345,
+          "sha256": "bdb0a645ea18c60507d0368379b1ac5474b92255fcc2d115e07486a7672ba526",
+          "source": "runtime/pdf/licenses (verbatim MSYS2 package licenses)"
+        },
+        {
+          "path": "runtimes/pdf/msys2/libstdc++/libstdc++/COPYING.RUNTIME",
+          "bytes": 3324,
+          "sha256": "9d6b43ce4d8de0c878bf16b54d8e7a10d9bd42b75178153e3af6a815bdc90f74",
+          "source": "runtime/pdf/licenses (verbatim MSYS2 package licenses)"
+        },
+        {
+          "path": "runtimes/pdf/msys2/libstdc++/libstdc++/COPYING3",
+          "bytes": 35147,
+          "sha256": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903",
+          "source": "runtime/pdf/licenses (verbatim MSYS2 package licenses)"
+        },
+        {
+          "path": "runtimes/pdf/msys2/libthai/libthai/COPYING",
+          "bytes": 26419,
+          "sha256": "20e50fe7aae3e56378ebf0417d9de904f55a0e61e4df315333e632a4d3555d95",
+          "source": "runtime/pdf/licenses (verbatim MSYS2 package licenses)"
+        },
+        {
+          "path": "runtimes/pdf/msys2/libtiff/libtiff/LICENSE.md",
+          "bytes": 2416,
+          "sha256": "0e27c2382d7b8147972bbb746e04059a1152c8d0fda9d03ef1399d1a433c4ade",
+          "source": "runtime/pdf/licenses (verbatim MSYS2 package licenses)"
+        },
+        {
+          "path": "runtimes/pdf/msys2/libwebp/libwebp/COPYING",
+          "bytes": 1496,
+          "sha256": "5aec868f669e384a22372a4e8a1a6cd7d44c64cd451f960ca69cc170d1e13acf",
+          "source": "runtime/pdf/licenses (verbatim MSYS2 package licenses)"
+        },
+        {
+          "path": "runtimes/pdf/msys2/libwinpthread/libwinpthread/COPYING",
+          "bytes": 2883,
+          "sha256": "63263614cdd29f2f93cba85e992f041b31f9fc7b4033692f31269489a8a1b177",
+          "source": "runtime/pdf/licenses (verbatim MSYS2 package licenses)"
+        },
+        {
+          "path": "runtimes/pdf/msys2/lzo2/lzo2/LICENSE",
+          "bytes": 18092,
+          "sha256": "8177f97513213526df2cf6184d8ff986c675afb514d4e68a404010521b880643",
+          "source": "runtime/pdf/licenses (verbatim MSYS2 package licenses)"
+        },
+        {
+          "path": "runtimes/pdf/msys2/pango/pango/COPYING",
+          "bytes": 25292,
+          "sha256": "d245807f90032872d1438d741ed21e2490e1175dc8aa3afa5ddb6c8e529b58e5",
+          "source": "runtime/pdf/licenses (verbatim MSYS2 package licenses)"
+        },
+        {
+          "path": "runtimes/pdf/msys2/pcre2/pcre2/LICENSE.md",
+          "bytes": 4011,
+          "sha256": "197d8a73ffee0d6b09adba2f9c677b5f5aede24edf89258a68e48248d010d811",
+          "source": "runtime/pdf/licenses (verbatim MSYS2 package licenses)"
+        },
+        {
+          "path": "runtimes/pdf/msys2/pixman/pixman/COPYING",
+          "bytes": 2087,
+          "sha256": "fac9270f0987b96ff4533fca3548c633e02083cbba4a0172a3b149b2e4019793",
+          "source": "runtime/pdf/licenses (verbatim MSYS2 package licenses)"
+        },
+        {
+          "path": "runtimes/pdf/msys2/tzdata/tzdata/LICENSE",
+          "bytes": 252,
+          "sha256": "0613408568889f5739e5ae252b722a2659c02002839ad970a63dc5e9174b27cf",
+          "source": "runtime/pdf/licenses (verbatim MSYS2 package licenses)"
+        },
+        {
+          "path": "runtimes/pdf/msys2/wineditline/wineditline/LICENSE",
+          "bytes": 1588,
+          "sha256": "e1a9520a9b3143ad64adb356c5d2fca6bb09a3ad3950cf1f7213946543582440",
+          "source": "runtime/pdf/licenses (verbatim MSYS2 package licenses)"
+        },
+        {
+          "path": "runtimes/pdf/msys2/xz/xz/COPYING",
+          "bytes": 3119,
+          "sha256": "616a3ad264ce29b8f1cb97e53037b139d406899ca8d1f799651e17bfa09830b8",
+          "source": "runtime/pdf/licenses (verbatim MSYS2 package licenses)"
+        },
+        {
+          "path": "runtimes/pdf/msys2/xz/xz/COPYING.0BSD",
+          "bytes": 607,
+          "sha256": "0b01625d853911cd0e2e088dcfb743261034a091bb379246cb25a14cc4c74bf1",
+          "source": "runtime/pdf/licenses (verbatim MSYS2 package licenses)"
+        },
+        {
+          "path": "runtimes/pdf/msys2/xz/xz/COPYING.GPLv2",
+          "bytes": 17984,
+          "sha256": "edaef632cbb643e4e7a221717a6c441a4c1a7c918e6e4d56debc3d8739b233f6",
+          "source": "runtime/pdf/licenses (verbatim MSYS2 package licenses)"
+        },
+        {
+          "path": "runtimes/pdf/msys2/xz/xz/COPYING.GPLv3",
+          "bytes": 35149,
+          "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+          "source": "runtime/pdf/licenses (verbatim MSYS2 package licenses)"
+        },
+        {
+          "path": "runtimes/pdf/msys2/xz/xz/COPYING.LGPLv2.1",
+          "bytes": 26419,
+          "sha256": "20e50fe7aae3e56378ebf0417d9de904f55a0e61e4df315333e632a4d3555d95",
+          "source": "runtime/pdf/licenses (verbatim MSYS2 package licenses)"
+        },
+        {
+          "path": "runtimes/pdf/msys2/zlib/zlib/LICENSE",
+          "bytes": 1002,
+          "sha256": "e32ff4e00d9d94930537635291da39e7e612703334bf6fde8c7f1686fe8a45a2",
+          "source": "runtime/pdf/licenses (verbatim MSYS2 package licenses)"
+        },
+        {
+          "path": "runtimes/pdf/msys2/zstd/zstd/LICENSE",
+          "bytes": 1549,
+          "sha256": "7055266497633c9025b777c78eb7235af13922117480ed5c674677adc381c9d8",
+          "source": "runtime/pdf/licenses (verbatim MSYS2 package licenses)"
+        },
+        {
+          "path": "runtimes/pdf/msys2/giflib/COPYING",
+          "bytes": 1088,
+          "sha256": "0c9b7990ecdca88b676db232c226548ac408b279f550d424d996f0d83591dd8e",
+          "source": "https://raw.githubusercontent.com/mirrorer/giflib/master/COPYING"
+        },
+        {
+          "path": "runtimes/pdf/msys2/cc-libs/cc-libs/COPYING3",
+          "bytes": 35147,
+          "sha256": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903",
+          "source": "GCC runtime license copied from libgcc package (COPYING3)"
+        },
+        {
+          "path": "runtimes/pdf/msys2/cc-libs/cc-libs/COPYING.RUNTIME",
+          "bytes": 3324,
+          "sha256": "9d6b43ce4d8de0c878bf16b54d8e7a10d9bd42b75178153e3af6a815bdc90f74",
+          "source": "GCC runtime license copied from libgcc package (COPYING.RUNTIME)"
+        },
+        {
+          "path": "runtimes/pdf/fonts/DejaVu-LICENSE.txt",
+          "bytes": 8816,
+          "sha256": "7a083b136e64d064794c3419751e5c7dd10d2f64c108fe5ba161eae5e5958a93",
+          "source": "runtime/pdf/fonts/DejaVu-LICENSE.txt"
+        },
+        {
+          "path": "runtimes/pdf/python/brotli-1.2.1/LICENSE",
+          "bytes": 1103,
+          "sha256": "60ae0f13e76cc2eaaa108677eefa4ce16b647f6bbe8cf0a1ac9429d82eca7248",
+          "source": "runtime/pdf site-packages brotli-1.2.1.dist-info licenses/LICENSE"
+        },
+        {
+          "path": "runtimes/pdf/python/cffi-2.1.1/LICENSE",
+          "bytes": 1123,
+          "sha256": "5ba24ddc57067f9249add644c3afc41a5d6dc37e23433ef759d95df370b0af63",
+          "source": "runtime/pdf site-packages cffi-2.1.1.dist-info licenses/LICENSE"
+        },
+        {
+          "path": "runtimes/pdf/python/cssselect2-0.10.1/LICENSE",
+          "bytes": 1548,
+          "sha256": "6fd97229a1d1b0f6a8b41e109f413426dbc0874b1e03746d66cc33282601c2c2",
+          "source": "runtime/pdf site-packages cssselect2-0.10.1.dist-info licenses/LICENSE"
+        },
+        {
+          "path": "runtimes/pdf/python/fonttools-4.69.1/LICENSE",
+          "bytes": 1093,
+          "sha256": "22bef80697ecfaa17f97e62b9a26dfa12820be05583e8dd12ad169b241274c99",
+          "source": "runtime/pdf site-packages fonttools-4.69.1.dist-info licenses/LICENSE"
+        },
+        {
+          "path": "runtimes/pdf/python/fonttools-4.69.1/LICENSE.external",
+          "bytes": 20410,
+          "sha256": "b082a5f86775b2641f01bccb8b9c82908481de5f502bb254b1e13bfc2a9f303d",
+          "source": "runtime/pdf site-packages fonttools-4.69.1.dist-info licenses/LICENSE.external"
+        },
+        {
+          "path": "runtimes/pdf/python/pillow-13.0.0/LICENSE",
+          "bytes": 78481,
+          "sha256": "988ffe8ab3480b0f4e9a0ab2702bffd73d9fb6b47198043fb3ba101a62fac236",
+          "source": "runtime/pdf site-packages pillow-13.0.0.dist-info licenses/LICENSE"
+        },
+        {
+          "path": "runtimes/pdf/python/pip-26.3/LICENSE.txt",
+          "bytes": 1093,
+          "sha256": "634300a669d49aeae65b12c6c48c924c51a4cdf3d1ff086dc3456dc8bcaa2104",
+          "source": "runtime/pdf site-packages pip-26.3.dist-info licenses/LICENSE.txt"
+        },
+        {
+          "path": "runtimes/pdf/python/pip-26.3/src/pip/_vendor/cachecontrol/LICENSE.txt",
+          "bytes": 558,
+          "sha256": "86eeee87be2a43f3ff1f56496f451f69243926f025fedbb033666c304c4c161b",
+          "source": "runtime/pdf site-packages pip-26.3.dist-info licenses/src/pip/_vendor/cachecontrol/LICENSE.txt"
+        },
+        {
+          "path": "runtimes/pdf/python/pip-26.3/src/pip/_vendor/certifi/LICENSE",
+          "bytes": 989,
+          "sha256": "e93716da6b9c0d5a4a1df60fe695b370f0695603d21f6f83f053e42cfc10caf7",
+          "source": "runtime/pdf site-packages pip-26.3.dist-info licenses/src/pip/_vendor/certifi/LICENSE"
+        },
+        {
+          "path": "runtimes/pdf/python/pip-26.3/src/pip/_vendor/distlib/LICENSE.txt",
+          "bytes": 14531,
+          "sha256": "808e10c8a6ab8deb149ff9b3fb19f447a808094606d712a9ca57fead3552599d",
+          "source": "runtime/pdf site-packages pip-26.3.dist-info licenses/src/pip/_vendor/distlib/LICENSE.txt"
+        },
+        {
+          "path": "runtimes/pdf/python/pip-26.3/src/pip/_vendor/distro/LICENSE",
+          "bytes": 11325,
+          "sha256": "cb5e8e7e5f4a3988e1063c142c60dc2df75605f4c46515e776e3aca6df976e14",
+          "source": "runtime/pdf site-packages pip-26.3.dist-info licenses/src/pip/_vendor/distro/LICENSE"
+        },
+        {
+          "path": "runtimes/pdf/python/pip-26.3/src/pip/_vendor/idna/LICENSE.md",
+          "bytes": 1541,
+          "sha256": "1a9a4f0e3d479a27240ddd59a9137a66ab4a0f9dfdc8ca6188cc0bfd85187f04",
+          "source": "runtime/pdf site-packages pip-26.3.dist-info licenses/src/pip/_vendor/idna/LICENSE.md"
+        },
+        {
+          "path": "runtimes/pdf/python/pip-26.3/src/pip/_vendor/msgpack/COPYING",
+          "bytes": 614,
+          "sha256": "492dedba85da5872f78e6091bcd1fea474d660d35acb4dee964b8aab3f007427",
+          "source": "runtime/pdf site-packages pip-26.3.dist-info licenses/src/pip/_vendor/msgpack/COPYING"
+        },
+        {
+          "path": "runtimes/pdf/python/pip-26.3/src/pip/_vendor/packaging/LICENSE",
+          "bytes": 197,
+          "sha256": "cad1ef5bd340d73e074ba614d26f7deaca5c7940c3d8c34852e65c4909686c48",
+          "source": "runtime/pdf site-packages pip-26.3.dist-info licenses/src/pip/_vendor/packaging/LICENSE"
+        },
+        {
+          "path": "runtimes/pdf/python/pip-26.3/src/pip/_vendor/packaging/LICENSE.APACHE",
+          "bytes": 10174,
+          "sha256": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594",
+          "source": "runtime/pdf site-packages pip-26.3.dist-info licenses/src/pip/_vendor/packaging/LICENSE.APACHE"
+        },
+        {
+          "path": "runtimes/pdf/python/pip-26.3/src/pip/_vendor/packaging/LICENSE.BSD",
+          "bytes": 1344,
+          "sha256": "b70e7e9b742f1cc6f948b34c16aa39ffece94196364bc88ff0d2180f0028fac5",
+          "source": "runtime/pdf site-packages pip-26.3.dist-info licenses/src/pip/_vendor/packaging/LICENSE.BSD"
+        },
+        {
+          "path": "runtimes/pdf/python/pip-26.3/src/pip/_vendor/pkg_resources/LICENSE",
+          "bytes": 1023,
+          "sha256": "86da0f01aeae46348a3c3d465195dc1ceccde79f79e87769a64b8da04b2a4741",
+          "source": "runtime/pdf site-packages pip-26.3.dist-info licenses/src/pip/_vendor/pkg_resources/LICENSE"
+        },
+        {
+          "path": "runtimes/pdf/python/pip-26.3/src/pip/_vendor/platformdirs/LICENSE",
+          "bytes": 1089,
+          "sha256": "29e0fd62e929850e86eb28c3fdccf0cefdf4fa94879011cffb3d0d4bed6d4db6",
+          "source": "runtime/pdf site-packages pip-26.3.dist-info licenses/src/pip/_vendor/platformdirs/LICENSE"
+        },
+        {
+          "path": "runtimes/pdf/python/pip-26.3/src/pip/_vendor/pygments/LICENSE",
+          "bytes": 1331,
+          "sha256": "a9d66f1d526df02e29dce73436d34e56e8632f46c275bbdffc70569e882f9f17",
+          "source": "runtime/pdf site-packages pip-26.3.dist-info licenses/src/pip/_vendor/pygments/LICENSE"
+        },
+        {
+          "path": "runtimes/pdf/python/pip-26.3/src/pip/_vendor/pyproject_hooks/LICENSE",
+          "bytes": 1081,
+          "sha256": "1b22b049b5267d6dfc23a67bf4a84d8ec04b9fdfb1a51d360e42b4342c8b4154",
+          "source": "runtime/pdf site-packages pip-26.3.dist-info licenses/src/pip/_vendor/pyproject_hooks/LICENSE"
+        },
+        {
+          "path": "runtimes/pdf/python/pip-26.3/src/pip/_vendor/requests/LICENSE",
+          "bytes": 10142,
+          "sha256": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b",
+          "source": "runtime/pdf site-packages pip-26.3.dist-info licenses/src/pip/_vendor/requests/LICENSE"
+        },
+        {
+          "path": "runtimes/pdf/python/pip-26.3/src/pip/_vendor/resolvelib/LICENSE",
+          "bytes": 751,
+          "sha256": "f388fd38cad13112c1dc0f669bbe80e7f84541edbafb72f3030d2ca7642c3c9d",
+          "source": "runtime/pdf site-packages pip-26.3.dist-info licenses/src/pip/_vendor/resolvelib/LICENSE"
+        },
+        {
+          "path": "runtimes/pdf/python/pip-26.3/src/pip/_vendor/rich/LICENSE",
+          "bytes": 1056,
+          "sha256": "deed7c17a4318158190a3ea239cc879a5a50271cebb98ae7025f48fbe58dca15",
+          "source": "runtime/pdf site-packages pip-26.3.dist-info licenses/src/pip/_vendor/rich/LICENSE"
+        },
+        {
+          "path": "runtimes/pdf/python/pip-26.3/src/pip/_vendor/tomli/LICENSE",
+          "bytes": 1072,
+          "sha256": "b80816b0d530b8accb4c2211783790984a6e3b61922c2b5ee92f3372ab2742fe",
+          "source": "runtime/pdf site-packages pip-26.3.dist-info licenses/src/pip/_vendor/tomli/LICENSE"
+        },
+        {
+          "path": "runtimes/pdf/python/pip-26.3/src/pip/_vendor/tomli_w/LICENSE",
+          "bytes": 1072,
+          "sha256": "b80816b0d530b8accb4c2211783790984a6e3b61922c2b5ee92f3372ab2742fe",
+          "source": "runtime/pdf site-packages pip-26.3.dist-info licenses/src/pip/_vendor/tomli_w/LICENSE"
+        },
+        {
+          "path": "runtimes/pdf/python/pip-26.3/src/pip/_vendor/truststore/LICENSE",
+          "bytes": 1086,
+          "sha256": "33be7b7e8fa4fd19b1760e1a8ed8a668bdab852c91b692dd41424bcb725a9fca",
+          "source": "runtime/pdf site-packages pip-26.3.dist-info licenses/src/pip/_vendor/truststore/LICENSE"
+        },
+        {
+          "path": "runtimes/pdf/python/pip-26.3/src/pip/_vendor/urllib3/LICENSE.txt",
+          "bytes": 1093,
+          "sha256": "130e3a64d5fdd5d096a752694634a7d9df284469de86e5732100268041e3d686",
+          "source": "runtime/pdf site-packages pip-26.3.dist-info licenses/src/pip/_vendor/urllib3/LICENSE.txt"
+        },
+        {
+          "path": "runtimes/pdf/python/pycparser-3.12/LICENSE",
+          "bytes": 1543,
+          "sha256": "0a9e78156ae8b96caf1b4f11ac2df424b83de29736f9e757630548a6272fdf90",
+          "source": "runtime/pdf site-packages pycparser-3.12.dist-info licenses/LICENSE"
+        },
+        {
+          "path": "runtimes/pdf/python/pydyf-0.13.0/LICENSE",
+          "bytes": 1521,
+          "sha256": "75461e438973e1ba0f93a7de9e3fe5b2f49e1ab49251d392878a9cdae8ce7e47",
+          "source": "runtime/pdf site-packages pydyf-0.13.0.dist-info licenses/LICENSE"
+        },
+        {
+          "path": "runtimes/pdf/python/pyphen-0.19.0/LICENSE",
+          "bytes": 384,
+          "sha256": "4fd1c78fcec632bc872ba7b42ba04be330029cfffa411039b48a4f2262bb8240",
+          "source": "runtime/pdf site-packages pyphen-0.19.0.dist-info licenses/LICENSE"
+        },
+        {
+          "path": "runtimes/pdf/python/tinycss2-1.5.1/LICENSE",
+          "bytes": 1534,
+          "sha256": "6b94acee20ec9f2709333134f3ba70322535fb420af0ce8c1455d9cbe297f1d5",
+          "source": "runtime/pdf site-packages tinycss2-1.5.1.dist-info licenses/LICENSE"
+        },
+        {
+          "path": "runtimes/pdf/python/tinyhtml5-2.1.0/LICENSE",
+          "bytes": 1084,
+          "sha256": "16a39991619e92f18680932da2a9199fdf7d95df3ecaedc52ea06218aabafd6f",
+          "source": "runtime/pdf site-packages tinyhtml5-2.1.0.dist-info licenses/LICENSE"
+        },
+        {
+          "path": "runtimes/pdf/python/weasyprint-70.0/LICENSE",
+          "bytes": 1534,
+          "sha256": "bfd14eccfa6100575460e685556b183399d4bd335904e3c9521b0116d21c54da",
+          "source": "runtime/pdf site-packages weasyprint-70.0.dist-info licenses/LICENSE"
+        },
+        {
+          "path": "runtimes/pdf/python/webencodings-0.6.1/LICENSE",
+          "bytes": 1519,
+          "sha256": "e06ef33485e7498ad592887c41fa79cc8a7fecde576c7210e11bfdddef58040e",
+          "source": "runtime/pdf site-packages webencodings-0.6.1.dist-info licenses/LICENSE"
+        },
+        {
+          "path": "runtimes/pdf/python/zopfli-0.4.3/COPYING",
+          "bytes": 11542,
+          "sha256": "675fc1c25ad23d5e14255152262598b591a6e3fc65f0871655f5f6585f120acd",
+          "source": "runtime/pdf site-packages zopfli-0.4.3.dist-info licenses/COPYING"
+        }
+      ]
+    },
+    {
+      "id": "desktop-shell",
+      "kind": "runtime-library",
+      "name": "pywebview 6.2.1 / pythonnet 3.2.1 / clr_loader 0.3.1 / PyInstaller 6.22.3",
+      "version": "6.2.1 / 3.2.1 / 0.3.1 / 6.22.3",
+      "spdx": "BSD-3-Clause AND MIT AND GPL-2.0-or-later WITH Bootloader-exception",
+      "upstream_repo": "https://github.com/r0x0r/pywebview",
+      "upstream_tag": "6.2.1",
+      "files": [
+        {
+          "path": "desktop/pywebview/LICENSE",
+          "bytes": 1518,
+          "sha256": "4a988dd3598832cd3653de20dc33cb677d0fb53ab5551c879ca31280ae653675",
+          "source": "runtime/python314 pywebview-6.2.1 dist-info"
+        },
+        {
+          "path": "desktop/pythonnet/LICENSE",
+          "bytes": 1104,
+          "sha256": "e1dc3a6ff017a6800dc27a7220500f512b95fbcd996d38ebbbff85c693245369",
+          "source": "runtime/python314 pythonnet-3.2.1 dist-info"
+        },
+        {
+          "path": "desktop/clr_loader/LICENSE",
+          "bytes": 1079,
+          "sha256": "dd6bdca10cdc3b24c6b0b6cef5fd611b7feb6917f127833283ddcdb310d3b453",
+          "source": "runtime/python314 clr_loader-0.3.1 dist-info"
+        },
+        {
+          "path": "desktop/pyinstaller/COPYING.txt",
+          "bytes": 32604,
+          "sha256": "0598064c7d2718e38d7914a7d08343b2fa008e3bea9ebba2aa7a6ffa5900dd64",
+          "source": "runtime/python314 pyinstaller-6.22.3 dist-info"
+        }
+      ]
+    },
+    {
+      "id": "weasyprint",
+      "kind": "runtime-library",
+      "name": "WeasyPrint",
+      "version": "70.0",
+      "spdx": "BSD-3-Clause",
+      "upstream_repo": "https://github.com/Kozea/WeasyPrint",
+      "upstream_tag": "v70.0",
+      "files": [
+        {
+          "path": "pdf/weasyprint/LICENSE",
+          "bytes": 1534,
+          "sha256": "bfd14eccfa6100575460e685556b183399d4bd335904e3c9521b0116d21c54da",
+          "source": "runtime/pdf weasyprint-70.0 dist-info"
+        }
+      ]
+    },
+    {
+      "id": "trivy-db",
+      "kind": "data",
+      "name": "Trivy vulnerability database (schema 2)",
+      "version": "rolling snapshot 2026-12-22",
+      "spdx": "Apache-2.0",
+      "upstream_repo": "https://github.com/aquasecurity/trivy-db",
+      "upstream_tag": "main",
+      "files": [
+        {
+          "path": "data/trivy-db/LICENSE",
+          "bytes": 11357,
+          "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+          "source": "https://raw.githubusercontent.com/aquasecurity/trivy-db/main/LICENSE"
+        }
+      ]
+    },
+    {
+      "id": "osv-data",
+      "kind": "data",
+      "name": "OSV offline PyPI advisory snapshot",
+      "version": "2026-12-22 snapshot",
+      "spdx": "Apache-2.0",
+      "upstream_repo": "https://github.com/google/osv.dev",
+      "upstream_tag": "master",
+      "files": [
+        {
+          "path": "data/osv/LICENSE",
+          "bytes": 11358,
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+          "source": "https://raw.githubusercontent.com/google/osv.dev/master/LICENSE"
+        }
+      ]
+    },
+    {
+      "id": "retire-db",
+      "kind": "data",
+      "name": "Retire.js jsrepository.json",
+      "version": "6.1.3",
+      "spdx": "Apache-2.0",
+      "upstream_repo": "https://github.com/RetireJS/retire.js",
+      "upstream_tag": "6.1.3",
+      "files": [
+        {
+          "path": "data/retire-db/LICENSE.md",
+          "bytes": 11344,
+          "sha256": "2ff18fa9f273519cc9ebd6775b63b4c7b4925b4b91215bc9bbff43ea65d2640c",
+          "source": "retire.js 6.1.3 LICENSE.md (copied)"
+        },
+        {
+          "path": "data/retire-db/NOTICE.md",
+          "bytes": 551,
+          "sha256": "5da1d2ddffe2c8286afc6d11fa6e6a0e6327ee7bc8f415771824081d81561d8e",
+          "source": "retire.js 6.1.3 NOTICE.md (copied)"
+        }
+      ]
+    },
+    {
+      "id": "pip-audit-pypi-snapshot",
+      "kind": "data",
+      "name": "pip-audit offline PyPI snapshot",
+      "version": "2 pinned records",
+      "spdx": "Apache-2.0",
+      "upstream_repo": "https://github.com/pypa/pip-audit",
+      "upstream_tag": "v2.10.1",
+      "files": [
+        {
+          "path": "data/pip-audit-pypi/LICENSE",
+          "bytes": 10174,
+          "sha256": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594",
+          "source": "pip-audit 2.10.1 LICENSE (copied)"
+        },
+        {
+          "path": "data/pip-audit-pypi/NOTICE.txt",
+          "bytes": 428,
+          "sha256": "156178a6a84955ed33da8ffb0871e320b39848507da46ae357630430853a32aa",
+          "source": "SecureOrNot provenance notice for the offline PyPI snapshot"
+        }
+      ]
+    },
+    {
+      "id": "semgrep-rules",
+      "kind": "data",
+      "name": "Internal Semgrep rule packs (13 files)",
+      "version": "v1.1.0",
+      "spdx": "MIT",
+      "upstream_repo": "https://github.com/semgrep/semgrep",
+      "upstream_tag": "internal-rules",
+      "files": [
+        {
+          "path": "data/semgrep-rules/LICENSE",
+          "bytes": 1086,
+          "sha256": "e45f6b3c1b9b070be8d6fe317a341a3ec71da5d401affe2e77354ddf31135377",
+          "source": "SOURCE/LICENSE (SecureOrNot MIT)"
+        },
+        {
+          "path": "data/semgrep-rules/NOTICE.txt",
+          "bytes": 432,
+          "sha256": "4c4d5d5833fb13320de2c07bddb631e38b6e7c0c07817492caec4a91ebdbe275",
+          "source": "SecureOrNot provenance notice for internal Semgrep rules"
+        }
+      ]
+    },
+    {
+      "id": "nuclei-templates",
+      "kind": "data",
+      "name": "Reviewed safe Nuclei template subset",
+      "version": "v1.1.0",
+      "spdx": "MIT",
+      "upstream_repo": "https://github.com/projectdiscovery/nuclei-templates",
+      "upstream_tag": "v1.1.0-local",
+      "files": [
+        {
+          "path": "data/nuclei-templates/LICENSE",
+          "bytes": 1086,
+          "sha256": "e45f6b3c1b9b070be8d6fe317a341a3ec71da5d401affe2e77354ddf31135377",
+          "source": "SOURCE/LICENSE (SecureOrNot MIT)"
+        },
+        {
+          "path": "data/nuclei-templates/NOTICE.txt",
+          "bytes": 432,
+          "sha256": "839cb672d134e28559e677917a56536505aa30337c87ce1a8e22f0b172283192",
+          "source": "SecureOrNot provenance notice for the local Nuclei template"
+        },
+        {
+          "path": "data/nuclei-templates/LICENSE.upstream.md",
+          "bytes": 1079,
+          "sha256": "5fa6644d2dd1987a79c06f4af210d2cf8cfc4ee799999029d0f9980c9cf95a2c",
+          "source": "https://raw.githubusercontent.com/projectdiscovery/nuclei-templates/main/LICENSE.md"
+        }
+      ]
+    }
+  ]
+}

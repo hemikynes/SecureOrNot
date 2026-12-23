@@ -1,0 +1,78 @@
+:root{scroll-behavior:smooth}body{min-width:320px}.navbar-brand{font-weight:650}.nav-tabs{overflow-x:auto;flex-wrap:nowrap}.nav-tabs .nav-link{white-space:nowrap}.view-section{min-height:1px}.hidden{display:none!important}.table td{vertical-align:middle}.table code{word-break:break-word}.btn{transition:transform .12s ease,box-shadow .12s ease}.btn:active{transform:translateY(1px) scale(.985)}.htmx-indicator{display:none}.htmx-request .htmx-indicator{display:inline-flex}.progress-bar-indeterminate{min-width:24%;animation:scanner-progress 1.4s ease-in-out infinite alternate}@keyframes scanner-progress{from{transform:translateX(-55%)}to{transform:translateX(300%)}}.finding-evidence{white-space:pre-wrap;overflow-wrap:anywhere}.risk-card{border-top:3px solid var(--tblr-border-color)}.risk-critical{border-top-color:var(--tblr-danger)}.risk-high{border-top-color:var(--tblr-orange)}.risk-medium{border-top-color:var(--tblr-yellow)}.risk-low{border-top-color:var(--tblr-info)}.risk-info{border-top-color:var(--tblr-secondary)}.modal.show{display:block}.scanner-confirm-backdrop{position:fixed;inset:0;background:rgba(24,36,51,.55);z-index:1040}.scanner-confirm-dialog{z-index:1050}@media(max-width:767.98px){.container-fluid{padding-left:.75rem!important;padding-right:.75rem!important}.nav-tabs .nav-link{padding:.6rem .7rem}.table-responsive{font-size:.875rem}}@media print{.navbar,.nav-tabs,.no-print,button,.pagination{display:none!important}.container-fluid{padding:0!important}.page-wrapper{padding:0!important}.card{box-shadow:none!important;border:0!important}.card-body{padding:.25rem 0!important}.risk-card{break-inside:avoid}.table-responsive{overflow:visible}.table{font-size:9pt}}
+
+/* Desktop workspaces: keep forms comfortably readable, aligned to the left. */
+#new-scan{max-width:1120px}
+#settings{max-width:860px}
+#engine-settings{max-width:1280px}
+#new-scan .card-header,#settings .card-header{padding-block:.75rem}
+#new-scan .card-body,#settings .card-body{padding:1rem}
+#scan-progress-hint:empty{display:none}
+.finding-row>summary{cursor:pointer}
+.finding-chevron{flex:none;transition:transform .12s ease}
+.finding-row[open]>summary .finding-chevron{transform:rotate(90deg)}
+.finding-row[hidden],#finding-pagination[hidden],#findings-empty[hidden]{display:none!important}
+@media print{.finding-row[hidden]{display:block!important}}
+
+/* Tabler light-dark() tokens follow color-scheme, not a data attribute alone. */
+:root[data-bs-theme="light"] { color-scheme: light; }
+:root[data-bs-theme="dark"] { color-scheme: dark; }
+.navbar .nav-link, .nav-tabs.menu .nav-link { --tblr-nav-link-color: var(--tblr-body-color); }
+.nav-tabs.menu { --tblr-nav-tabs-link-active-bg: var(--tblr-bg-surface); }
+.nav-tabs.menu .nav-link.active { font-weight: 650; }
+.brand-lockup { min-width: 0; margin-right: .5rem; }
+.product-navbar { padding-block: 3px; }
+.product-navbar .brand-lockup { padding-block: 0; }
+.product-navbar > .container-fluid { min-height: 68px; align-items: center; }
+.brand-lockup img { display: block; width: 208px; height: auto; max-width: 100%; object-fit: contain; object-position: left center; }
+.brand-lockup img.brand-mobile { width: 38px; height: 38px; }
+.brand-lockup .brand-dark, .brand-lockup .brand-mobile,
+[data-bs-theme="dark"] .brand-lockup .brand-light { display: none; }
+[data-bs-theme="dark"] .brand-lockup .brand-dark { display: block; }
+@media(max-width:480px) {
+  .product-navbar > .container-fluid { min-height: 44px; }
+  .nav-tabs.menu .nav-link { flex: 1 0 auto; padding-inline: .38rem; text-align: center; }
+  .brand-lockup .brand-light, [data-bs-theme="dark"] .brand-lockup .brand-dark { display: none; }
+  .brand-lockup .brand-mobile { display: block; }
+}
+
+/* SecureOrNot RC.3 compact engines and settings */
+.engine-overview-table,.engine-admin-table{font-size:.82rem;table-layout:fixed;width:100%;margin-bottom:0}
+.engine-overview-table th,.engine-overview-table td,.engine-admin-table th,.engine-admin-table td{padding:.34rem .42rem!important;vertical-align:top;overflow-wrap:anywhere;word-break:break-word;white-space:normal}
+.engine-overview-table th,.engine-admin-table th{font-size:.72rem;text-transform:uppercase;letter-spacing:.03em;color:var(--tblr-secondary);white-space:normal}
+.engine-overview-table th:nth-child(1),.engine-overview-table td:nth-child(1){width:15%}
+.engine-overview-table th:nth-child(2),.engine-overview-table td:nth-child(2){width:9%}
+.engine-overview-table th:nth-child(3),.engine-overview-table td:nth-child(3){width:24%}
+.engine-overview-table th:nth-child(4),.engine-overview-table td:nth-child(4){width:20%}
+.engine-overview-table th:nth-child(5),.engine-overview-table td:nth-child(5){width:32%}
+.engine-admin-table .col-check{width:34px;text-align:center}
+.engine-admin-table th:nth-child(1){width:34px}
+.engine-admin-table th:nth-child(2){width:17%}
+.engine-admin-table th:nth-child(3){width:11%}
+.engine-admin-table th:nth-child(4){width:15%}
+.engine-admin-table th:nth-child(5){width:22%}
+.engine-admin-table th:nth-child(6){width:17%}
+.engine-admin-table th:nth-child(7){width:18%}
+.engine-admin-table .btn,.engine-overview-table .badge{font-size:.72rem}
+.engine-overview-table .table-responsive,.engine-admin-table .table-responsive{overflow-x:auto}
+.engine-admin-table .engine-actions{white-space:normal}
+.engine-admin-table .engine-actions .btn{display:inline-block;margin:0 .2rem .2rem 0!important}
+#engine-settings .card-header,#engines .card-header{padding-block:.55rem}
+#engine-settings .card-body{padding:.65rem .75rem}
+@media(max-width:767.98px){
+  .engine-overview-table,.engine-admin-table{font-size:.76rem}
+  .engine-overview-table th,.engine-overview-table td,.engine-admin-table th,.engine-admin-table td{padding:.28rem .26rem!important}
+  .engine-overview-table th,.engine-admin-table th{font-size:.64rem}
+  .engine-admin-table th:nth-child(3),.engine-admin-table td:nth-child(3){display:none}
+  .engine-overview-table th:nth-child(2),.engine-overview-table td:nth-child(2){width:12%}
+  .engine-overview-table th:nth-child(1),.engine-overview-table td:nth-child(1){width:20%}
+  .engine-overview-table th:nth-child(3),.engine-overview-table td:nth-child(3){width:22%}
+  .engine-overview-table th:nth-child(4),.engine-overview-table td:nth-child(4){width:20%}
+  .engine-overview-table th:nth-child(5),.engine-overview-table td:nth-child(5){width:26%}
+  #new-scan .card-header,#settings .card-header{padding-block:.55rem}
+  #new-scan .card-body,#settings .card-body{padding:.7rem}
+}
+
+/* SecureOrNot RC.2 UI polish */
+select.form-select { -webkit-appearance: none; -moz-appearance: none; appearance: none; }
+.nav-tabs { scrollbar-width: none; overflow-y: hidden; }
+.nav-tabs::-webkit-scrollbar { display: none; }

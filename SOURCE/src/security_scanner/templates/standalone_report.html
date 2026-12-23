@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="{{ lang|e }}">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{% block title %}{{ product_name }}{% endblock %}</title>
+<style>
+:root{color-scheme:light dark;--tblr-border-color:#a5adb9;}
+body{font:16px/1.55 system-ui,sans-serif;margin:0;}
+main{max-width:80rem;margin:auto;padding:1.25rem;overflow-wrap:anywhere;}
+h1,h2,h3{line-height:1.25;}
+.alert{border:1px solid #7586a1;padding:.75rem;border-radius:.4rem;}
+table{border-collapse:collapse;width:100%;font-size:.88rem;}
+th,td{text-align:left;vertical-align:top;padding:.4rem;border-bottom:1px solid var(--tblr-border-color);}
+pre{font-size:.85rem;white-space:pre-wrap;}a{color:#2861ac;}
+@media screen and (prefers-color-scheme:dark){
+ a{color:#96c3ff;}
+ html:not([data-bs-theme]) .report{--ink:#dce8f3;--blue:#a9cbff;--muted:#a9b8c9;--line:#54708d;--pale:#263446}
+ html:not([data-bs-theme]) .report h1,html:not([data-bs-theme]) .report .metric strong,html:not([data-bs-theme]) .report th,html:not([data-bs-theme]) .report a{color:#a9cbff}
+ html:not([data-bs-theme]) .report .report-logo:not(.report-logo-dark){display:none}
+ html:not([data-bs-theme]) .report .report-logo-dark{display:block}
+}
+@media print{a{color:black;}main{max-width:none;padding:0;}}
+</style>
+{% block head %}{% endblock %}
+</head><body><main>{% block content %}{% endblock %}</main><script>(()=>{const fmt=new Intl.DateTimeFormat(document.documentElement.lang==='en'?'en-GB':'tr-TR',{dateStyle:'medium',timeStyle:'medium'});const local=()=>document.querySelectorAll('time.local-dt[datetime]').forEach(x=>{const date=new Date(x.dateTime);if(!isNaN(date))x.textContent=fmt.format(date)});local();document.addEventListener('htmx:afterSwap',local);})();</script></body>
+</html>

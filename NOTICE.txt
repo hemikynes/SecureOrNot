@@ -1,0 +1,39 @@
+SecureOrNot? Windows Native 1.1.0-win-native — NOTICE / Lisans Kapsamı
+======================================================================
+
+ENGLISH
+-------
+The `LICENSE` file in this installation directory contains the MIT License that
+applies to SecureOrNot?'s original source code and original documentation only.
+It does not replace, extend, or relicense any third-party component.
+
+Third-party engines, runtimes, libraries, fonts, rules and databases remain under
+their own upstream licenses. Their complete, verbatim license and NOTICE texts are
+installed under `licenses/`. A machine-readable index is provided in
+`licenses/INDEX.json`; the component-by-component inventory is
+`LICENSE_INVENTORY.md`; notices are summarized in `THIRD_PARTY_NOTICES.txt`.
+
+Copyleft (GPL/LGPL/AGPL/MPL) source availability is documented in
+`CORRESPONDING_SOURCE_OFFER.txt` and `SOURCE_MANIFEST.json`. SSLyze (AGPL-3.0-only)
+runs only as a separate subprocess and is never linked into SecureOrNot?'s own code.
+Foxguard is integrated in offline SAST mode only; its SCA/secrets/PQC modes are not
+invoked, so no external OSV lookup or hidden network call is made by that engine.
+
+TÜRKÇE
+------
+Bu kurulum dizinindeki `LICENSE` dosyası yalnızca SecureOrNot?'ın özgün kaynak
+kodunu ve özgün belgelerini kapsayan MIT Lisansı'nı içerir. Üçüncü parti hiçbir
+bileşeni yeniden lisanslamaz veya onların lisanslarının yerine geçmez.
+
+Üçüncü parti motorlar, çalışma ortamları, kütüphaneler, yazı tipleri, kurallar ve
+veritabanları kendi yukarı akış lisanslarına tabidir. Tam ve kısaltılmamış lisans
+ve NOTICE metinleri `licenses/` altında kurulur. Makine okunabilir dizin
+`licenses/INDEX.json`; bileşen envanteri `LICENSE_INVENTORY.md`; özet bildirimler
+`THIRD_PARTY_NOTICES.txt` içindedir.
+
+Copyleft (GPL/LGPL/AGPL/MPL) kaynak erişimi `CORRESPONDING_SOURCE_OFFER.txt` ve
+`SOURCE_MANIFEST.json` belgelerinde açıklanır. SSLyze (AGPL-3.0-only) yalnızca ayrı
+bir alt süreç (subprocess) olarak çalışır ve SecureOrNot?'ın kendi koduna bağlanmaz.
+Foxguard yalnızca çevrimdışı SAST kipinde entegre edilmiştir; SCA/secrets/PQC
+kipleri çağrılmaz ve bu motor tarafından dış OSV sorgusu veya gizli ağ çağrısı
+yapılmaz.

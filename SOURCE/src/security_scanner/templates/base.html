@@ -1,0 +1,47 @@
+<!doctype html>
+{% set _s = settings|default({}) %}
+<html lang="{{ lang|default(_s.get('default_language','tr')) }}" data-bs-theme="{% if _s.get('default_theme') == 'dark' %}dark{% else %}light{% endif %}" data-app-timezone="{{ _s.get('timezone','Europe/Istanbul') }}" data-default-theme="{{ _s.get('default_theme','light') }}">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{% block title %}{{ product_name }}{% endblock %}</title>
+  <link rel="stylesheet" href="/static/vendor/tabler/tabler.min.css">
+  <link rel="stylesheet" href="/static/vendor/tabler-icons/tabler-icons.min.css">
+  <link rel="stylesheet" href="/static/app.css">
+  <link rel="icon" type="image/x-icon" sizes="16x16 24x24 32x32 48x48 64x64" href="/static/branding/favicon-b9d67e844739.ico">
+  <script>(function(){var s=localStorage.getItem('theme');if(!s){var d=document.documentElement.getAttribute('data-default-theme');s=(d==='dark'||(d==='system'&&window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches))?'dark':'light';}document.documentElement.setAttribute('data-bs-theme',s);})();</script>
+  <link rel="icon" type="image/png" sizes="32x32" href="/static/branding/favicon-32-5064773e7d25.png">
+  <link rel="apple-touch-icon" sizes="192x192" href="/static/branding/favicon-192-f213adbe1107.png">
+  <script src="/static/htmx.min.js" defer></script>
+  {% block head %}{% endblock %}
+</head>
+<body>
+<header class="navbar navbar-expand-md product-navbar d-print-none border-bottom">
+  <div class="container-fluid px-3 px-lg-4">
+    <a class="navbar-brand brand-lockup" href="/?lang={{ lang|default('tr') }}" aria-label="{{ product_name }}">
+      <img class="brand-light" src="/static/branding/nav-light.png" alt="" width="208">
+      <img class="brand-dark" src="/static/branding/nav-dark.png" alt="" width="208">
+      <img class="brand-mobile" src="/static/branding/shield.png" alt="" width="38" height="38">
+    </a>
+    <div class="navbar-nav flex-row order-md-last align-items-center gap-2">
+      <a class="nav-link px-2" href="{{ request.url.path }}?lang={% if lang == 'en' %}tr{% else %}en{% endif %}" aria-label="{% if lang == 'en' %}Switch language{% else %}Dili değiştirin{% endif %}"><i class="ti ti-language me-1"></i>{% if lang == 'en' %}TR{% else %}EN{% endif %}</a>
+      <button class="btn btn-icon btn-ghost-secondary" type="button" onclick="toggleTheme()" aria-label="{% if lang == 'en' %}Toggle theme{% else %}Temayı değiştirin{% endif %}"><i id="theme-icon" class="ti ti-moon"></i></button>
+      <button class="btn btn-icon btn-ghost-secondary" type="button" onclick="fullShutdown()" aria-label="{% if lang == 'en' %}Stop scanner{% else %}Tarayıcıyı durdurun{% endif %}"><i class="ti ti-power"></i></button>
+    </div>
+  </div>
+</header>
+<div class="container-fluid px-3 px-lg-4">
+  {% block navigation %}{% endblock %}
+  <main class="page-wrapper py-3 py-lg-4">{% block content %}{% endblock %}</main>
+  <footer class="small text-secondary border-top py-2 d-print-none">{{ product_name }} · v{{ product_release }} · {{ product_taglines.get(lang, product_taglines['tr']) }}</footer>
+</div>
+<div id="app-toast-container" class="toast-container position-fixed top-0 end-0 p-3" aria-live="polite" aria-atomic="true" style="z-index:1080"></div>
+<div id="scanner-confirm" class="modal" tabindex="-1" aria-labelledby="scanner-confirm-title" aria-hidden="true" role="dialog" aria-modal="true"><div class="modal-dialog modal-dialog-centered scanner-confirm-dialog"><div class="modal-content"><div class="modal-header"><h2 id="scanner-confirm-title" class="modal-title">{% if lang == 'en' %}Please confirm{% else %}Onay gerekli{% endif %}</h2><button type="button" class="btn-close" data-confirm-cancel aria-label="{% if lang == 'en' %}Close{% else %}Kapatın{% endif %}"></button></div><div id="scanner-confirm-message" class="modal-body"></div><div class="modal-footer"><button type="button" class="btn btn-outline-secondary" data-confirm-cancel>{% if lang == 'en' %}Cancel{% else %}Vazgeçin{% endif %}</button><button type="button" class="btn btn-danger" id="scanner-confirm-accept">{% if lang == 'en' %}Continue{% else %}Devam edin{% endif %}</button></div></div></div></div>
+<script>
+function showToast(message,type='info'){const root=document.getElementById('app-toast-container'),toast=document.createElement('div');const color={success:'bg-success text-white',warning:'bg-warning',danger:'bg-danger text-white',info:'bg-primary text-white'}[type]||'bg-primary text-white';toast.className='toast align-items-center '+color+' border-0 show mb-2';toast.setAttribute('role',type==='danger'?'alert':'status');toast.innerHTML='<div class="d-flex"><div class="toast-body"></div><button type="button" class="btn-close '+(color.includes('white')?'btn-close-white':'')+' me-2 m-auto" aria-label="{% if lang == 'en' %}Close{% else %}Kapatın{% endif %}"></button></div>';toast.querySelector('.toast-body').textContent=message;toast.querySelector('button').addEventListener('click',()=>toast.remove());root.appendChild(toast);setTimeout(()=>toast.remove(),5000);}
+function scannerConfirm(message){return new Promise(resolve=>{const returnFocus=document.activeElement;const modal=document.getElementById('scanner-confirm'),body=document.getElementById('scanner-confirm-message'),accept=document.getElementById('scanner-confirm-accept');body.textContent=message;modal.classList.add('show');modal.setAttribute('aria-hidden','false');modal.style.display='block';document.body.classList.add('modal-open');const shade=document.createElement('div');shade.className='scanner-confirm-backdrop';shade.dataset.confirmShade='';document.body.appendChild(shade);const finish=value=>{modal.classList.remove('show');modal.style.display='none';modal.setAttribute('aria-hidden','true');document.body.classList.remove('modal-open');shade.remove();returnFocus?.focus?.();accept.removeEventListener('click',yes);modal.removeEventListener('click',outside);document.removeEventListener('keydown',key);modal.querySelectorAll('[data-confirm-cancel]').forEach(x=>x.removeEventListener('click',no));resolve(value);};const yes=()=>finish(true),no=()=>finish(false),outside=e=>{if(e.target===modal)no()},key=e=>{if(e.key==='Escape')no();if(e.key==='Tab'){const items=[...modal.querySelectorAll('button:not([disabled])')],first=items[0],last=items[items.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}}};accept.addEventListener('click',yes,{once:true});modal.querySelectorAll('[data-confirm-cancel]').forEach(x=>x.addEventListener('click',no,{once:true}));modal.addEventListener('click',outside);document.addEventListener('keydown',key);accept.focus();});}
+function toggleTheme(){const e=document.documentElement,n=e.getAttribute('data-bs-theme')==='dark'?'light':'dark';e.setAttribute('data-bs-theme',n);localStorage.setItem('theme',n);document.getElementById('theme-icon')?.classList.toggle('ti-moon',n==='light');document.getElementById('theme-icon')?.classList.toggle('ti-sun',n==='dark');}
+(function(){const s=localStorage.getItem('theme')||document.documentElement.getAttribute('data-bs-theme');if(document.getElementById('theme-icon')&&s==='dark'){document.getElementById('theme-icon').classList.remove('ti-moon');document.getElementById('theme-icon').classList.add('ti-sun');}})();
+async function fullShutdown(){if(!await scannerConfirm({% if lang == 'en' %}'This stops this scanner service. Continue?'{% else %}'Bu Scanner servisi durdurulacak. Devam edilsin mi?'{% endif %}))return;fetch('/api/shutdown',{method:'POST'}).catch(()=>{});document.body.innerHTML='<main class="container py-5"><div class="alert alert-success">{% if lang == "en" %}{{ product_name }} stopped.{% else %}{{ product_name }} kapatıldı.{% endif %}</div></main>';}
+</script>
+{% block scripts %}{% endblock %}
+<script>(()=>{const tz=document.documentElement.getAttribute('data-app-timezone')||'Europe/Istanbul';let fmt;try{fmt=new Intl.DateTimeFormat(document.documentElement.lang==='en'?'en-GB':'tr-TR',{dateStyle:'medium',timeStyle:'medium',timeZone:tz});}catch(_){fmt=new Intl.DateTimeFormat(document.documentElement.lang==='en'?'en-GB':'tr-TR',{dateStyle:'medium',timeStyle:'medium'});}const local=()=>document.querySelectorAll('time.local-dt[datetime]').forEach(x=>{const date=new Date(x.dateTime);if(!isNaN(date))x.textContent=fmt.format(date)});local();document.addEventListener('htmx:afterSwap',local);})();</script></body></html>

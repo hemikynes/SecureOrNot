@@ -1,0 +1,7 @@
+SecureOrNot? offline pip-audit PyPI snapshot
+============================================
+The two pinned snapshot records (requests==2.25.1, idna==3.22) are an offline
+build-time capture of PyPI advisory data consumed by pip-audit 2.10.1; no
+advisory database is fetched at scan time. The snapshot files are covered by
+the pip-audit Apache-2.0 license in this directory and by the OSV data
+license in licenses/data/osv/LICENSE.

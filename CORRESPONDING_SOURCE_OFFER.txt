@@ -1,0 +1,120 @@
+SecureOrNot? Windows Native 1.1.0-win-native
+CORRESPONDING SOURCE OFFER / İLGİLİ KAYNAK KODU TEKLİFİ (TR + EN)
+================================================================
+
+ENGLISH
+-------
+This written offer accompanies binary distributions of SecureOrNot? Windows Native
+1.1.0-win-native and fulfils the corresponding-source obligations for the GPL,
+LGPL and AGPL components listed in `SOURCE_MANIFEST.json` (49 components, 30
+flagged copyleft; `SOURCE_MANIFEST.json` is the authoritative list and includes the
+exact version, SPDX license expression, upstream repository, upstream tag, complete
+source archive URL and verbatim license files under `licenses/` for every entry).
+
+Offer
+-----
+For at least three (3) years from the date the binary package was distributed, the
+distributor of this package will provide, on request and at no more than the cost of
+physically performing source distribution, a machine-readable copy of the complete
+corresponding source code for the copyleft components as built into this release.
+The source archives are the upstream release tags/archives recorded in
+`SOURCE_MANIFEST.json`; the distributor will supply them or equivalent exact copies.
+Requests should identify this product and version (SecureOrNot? 1.1.0-win-native)
+and the component id(s) from `SOURCE_MANIFEST.json`.
+
+Components covered
+------------------
+- GPL-3.0-or-later: ShellCheck 0.12.0; Cppcheck 2.23.0 (and its bundled
+  picojson/simplecpp/tinyxml2 license notices).
+- GPL-3.0-only: Hadolint 2.17.0.
+- GPL-2.0-only: Wapiti 3.3.8; MSYS2 jbigkit 2.2-1.
+- GPL-2.0-or-later: Flawfinder 2.0.20; MSYS2 freetype 2.15.0-1 (GPL-2.0-or-later
+  OR FTL), lzo2 2.10-3, xz 5.8.5-1 (GPL-2.0-or-later alternative), zstd 1.6.0-1
+  (BSD-3-Clause OR GPL-2.0-or-later alternative).
+- GPL-2.0-only WITH Classpath-exception-2.0: Eclipse Temurin JRE 21.0.13.1+2
+  (OpenJDK 21u tag jdk-21.0.13.1-ga; Adoptium release jdk-21.0.13.1+2).
+- AGPL-3.0-only: SSLyze 7.0.1. SSLyze is invoked only as a separate subprocess with
+  its own isolated Python 3.13 virtual environment; it is not linked into or
+  combined with SecureOrNot?'s code. Its complete corresponding source is available
+  at the upstream tag/archive listed in `SOURCE_MANIFEST.json`.
+- LGPL-2.1-or-later: Semgrep CE 1.190.0; MSYS2 Cairo 1.18.6-2 (LGPL-2.1-or-later
+  OR MPL-1.1), Fribidi 1.0.18-1, Gdk-Pixbuf 2.44.8-1, GLib 2.90.3-1, Graphite2
+  1.3.15-1, FreeType 2.15.0-1 (GPL-2.0-or-later OR FTL), HarfBuzz 15.2.0-2 (MIT), libdatrie 0.2.14-1, libiconv 1.19.1-1, libthai 0.1.30-1,
+  Pango 1.59.0-1, xz 5.8.5-1; MSYS2 gettext-runtime 1.0-1 (GPL-3.0-or-later AND
+  LGPL-2.1-or-later); pyphen 0.19.0 (GPL-2.0-or-later OR LGPL-2.1-or-later OR
+  MPL-1.1).
+- GCC runtime libraries with GCC exception: MSYS2 cc-libs, libgcc and libstdc++
+  16.2.0-7 (GPL-3.0-or-later WITH GCC-exception-3.1 AND GFDL-1.3-or-later); the
+  exception permits distribution of binaries that use these runtime libraries.
+- Other GPL/LGPL-adjacent components in the bundle: PyInstaller 6.22.3
+  (GPL-2.0-or-later WITH Bootloader-exception), PyInstaller Community Hooks
+  2026.11 (GPL-2.0-or-later AND Apache-2.0), certifi 2026.11.20 (MPL-2.0),
+  libffi 3.8.3-1 (MIT), HarfBuzz 15.2.0-2 (MIT).
+  All MSYS2 UCRT64 packages detected in `runtime\pdf` are listed in the manifest
+  with their exact MSYS2 source package `.src.tar.zst` archive URLs.
+
+No warranty / license text control
+----------------------------------
+The complete license texts distributed with this package are byte-for-byte copies
+from the installed packages or the pinned upstream release tags. No third-party
+license has been summarized or replaced. `licenses/INDEX.json` records each file's
+SHA-256 and byte size.
+
+TÜRKÇE
+-------
+Bu yazılı teklif, SecureOrNot? Windows Native 1.1.0-win-native ikili dağıtımlarına
+eşlik eder ve `SOURCE_MANIFEST.json` içinde listelenen GPL, LGPL ve AGPL
+bileşenleri için ilgili kaynak kodu yükümlülüklerini karşılar (49 bileşen; 30'u
+copyleft olarak işaretlidir; kesin sürüm, SPDX lisans ifadesi, yukarı akış deposu,
+sürüm etiketi, tam kaynak arşiv adresi ve `licenses/` altındaki tam lisans
+dosyaları her kayıt için `SOURCE_MANIFEST.json` içinde yer alır).
+
+Teklif
+------
+İkili paketin dağıtıldığı tarihten itibaren en az üç (3) yıl boyunca, bu paketi
+dağıtan taraf, talep üzerine ve kaynağın fiziksel olarak dağıtılması maliyetini
+aşmayan bir bedelle, bu sürüme derlenmiş copyleft bileşenlerin tam ilgili kaynak
+kodunun makine okunabilir bir kopyasını sağlayacaktır. Kaynak arşivleri
+`SOURCE_MANIFEST.json` içinde kayıtlı yukarı akış sürüm etiketleri/arşivleridir;
+dağıtıcı bunları veya birebir eşdeğer kopyalarını sunar. Talepler ürün ve sürümü
+(SecureOrNot? 1.1.0-win-native) ve `SOURCE_MANIFEST.json` içindeki bileşen
+kimliğini belirtmelidir.
+
+Kapsanan bileşenler
+-------------------
+- GPL-3.0-or-later: ShellCheck 0.12.0; Cppcheck 2.23.0 (ve paketli
+  picojson/simplecpp/tinyxml2 lisans bildirimleri).
+- GPL-3.0-only: Hadolint 2.17.0.
+- GPL-2.0-only: Wapiti 3.3.8; MSYS2 jbigkit 2.2-1.
+- GPL-2.0-or-later: Flawfinder 2.0.20; MSYS2 freetype 2.15.0-1 (GPL-2.0-or-later
+  OR FTL), lzo2 2.10-3, xz 5.8.5-1 (GPL-2.0-or-later alternative), zstd 1.6.0-1
+  (BSD-3-Clause OR GPL-2.0-or-later alternative).
+- GPL-2.0-only WITH Classpath-exception-2.0: Eclipse Temurin JRE 21.0.13.1+2
+  (OpenJDK 21u etiketi jdk-21.0.13.1-ga; Adoptium sürümü jdk-21.0.13.1+2).
+- AGPL-3.0-only: SSLyze 7.0.1. SSLyze yalnızca kendi izole Python 3.13 sanal
+  ortamıyla ayrı bir alt süreç olarak çalıştırılır; SecureOrNot? koduna bağlanmaz
+  veya onunla birleştirilmez. Tam ilgili kaynağı `SOURCE_MANIFEST.json` içindeki
+  yukarı akış etiketi/arşivinde mevcuttur.
+- LGPL-2.1-or-later: Semgrep CE 1.190.0; MSYS2 Cairo 1.18.6-2 (LGPL-2.1-or-later
+  OR MPL-1.1), Fribidi 1.0.18-1, Gdk-Pixbuf 2.44.8-1, GLib 2.90.3-1, Graphite2
+  1.3.15-1, FreeType 2.15.0-1 (GPL-2.0-or-later OR FTL), HarfBuzz 15.2.0-2 (MIT),
+  libdatrie 0.2.14-1, libiconv 1.19.1-1, libthai 0.1.30-1, Pango 1.59.0-1,
+  xz 5.8.5-1; MSYS2 gettext-runtime 1.0-1 (GPL-3.0-or-later AND
+  LGPL-2.1-or-later); pyphen 0.19.0 (GPL-2.0-or-later OR LGPL-2.1-or-later OR
+  MPL-1.1).
+- GCC istisnalı çalışma zamanı kütüphaneleri: MSYS2 cc-libs, libgcc ve libstdc++
+  16.2.0-7 (GPL-3.0-or-later WITH GCC-exception-3.1 AND GFDL-1.3-or-later); istisna
+  bu çalışma zamanı kütüphanelerini kullanan ikililerin dağıtımına izin verir.
+- Paketteki diğer GPL/LGPL ile ilişkili bileşenler: PyInstaller 6.22.3
+  (GPL-2.0-or-later WITH Bootloader-exception), PyInstaller Community Hooks
+  2026.11 (GPL-2.0-or-later AND Apache-2.0), certifi 2026.11.20 (MPL-2.0),
+  libffi 3.8.3-1 (MIT), HarfBuzz 15.2.0-2 (MIT). `runtime\pdf` altında tespit edilen
+  tüm MSYS2 UCRT64 paketleri, kesin MSYS2 kaynak paketi `.src.tar.zst` arşiv
+  adresleriyle manifestte listelenmiştir.
+
+Garanti yok / lisans metni bütünlüğü
+------------------------------------
+Bu paketle dağıtılan tam lisans metinleri, kurulu paketlerden veya sabitlenmiş
+yukarı akış sürüm etiketlerinden birebir kopyalanmıştır. Üçüncü parti hiçbir lisans
+özetlenmemiş veya değiştirilmemiştir. `licenses/INDEX.json` her dosyanın SHA-256
+ve bayt boyutunu kaydeder.
